@@ -155,7 +155,7 @@ body.dark .bar{background:#2a303b}body.dark .stat.link:hover{border-color:#4d6aa
 </style>
 </head>
 <body>
-<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.63</small></div><nav id="nav"></nav></aside>
+<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.64</small></div><nav id="nav"></nav></aside>
 <main class="main">
   <div class="head"><div><h1 id="title"></h1><div class="muted tiny" id="sub"></div></div>
     <div class="r"><div class="qs noprint"><input id="qs" type="search" autocomplete="off"><div class="qs-r" id="qsr" hidden></div></div><span class="tag labtag" id="lab"></span><div class="langsw" id="lang" role="group" aria-label="Language / ภาษา"></div></div></div>
@@ -3167,7 +3167,7 @@ const QR = (function () {
 })();
 window.SummitQR = QR;
 
-/* SUMMIT School ERP NEXT v0.63 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
+/* SUMMIT School ERP NEXT v0.64 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
 /* v0.49 ease-of-use texts */
 Object.assign(window.SummitI18n, {
   em_easy: ['โหมดง่าย', 'Simple mode'], em_full: ['โหมดเต็ม', 'Full mode'], em_toFull: ['แสดงทุกเมนู (โหมดเต็ม)', 'Show all menus (full mode)'], em_toEasy: ['กลับโหมดง่าย', 'Back to simple mode'],
@@ -3623,11 +3623,11 @@ Object.assign(window.SummitI18n, {
   ai_txVat: ['รายรับใกล้เกณฑ์ VAT 1.8 ล้าน — ตรวจใบอนุญาตโรงเรียน', 'Income near the ฿1.8M VAT level — check the school licence'],
   err_noPayee: ['เลือกผู้รับเงิน', 'Pick a payee'], err_badWht: ['ภาษีที่หักต้องเป็น 0 ถึงจำนวนเงินที่จ่าย', 'Tax must be between 0 and the amount paid'],
   err_taxIdLen: ['เลขประจำตัวผู้เสียภาษีต้องมี 13 หลัก', 'Tax ID must have 13 digits'], err_badKind: ['เลือกประเภทผู้รับเงิน', 'Pick a payee type'], err_nameRequired: ['กรอกชื่อ', 'Enter a name'],
-  cl_teacherNo: ['บัญชีครูแก้ส่วนนี้ไม่ได้ (เช็กชื่อได้อย่างเดียว)', 'Teacher accounts cannot change this (attendance only)'], tx_saved: ['บันทึกแล้ว — ภาษีที่หัก {a}', 'Saved — tax withheld {a}'], tx_warnCheck: ['บันทึกแล้ว แต่เลข 13 หลักอาจพิมพ์ผิด (เลขตรวจสอบไม่ตรง) — ตรวจกับบัตรอีกครั้ง', 'Saved, but the 13-digit number may be mistyped (check digit) — compare with the card'],
+  cl_teacherNo: ['บัญชีครูแก้ส่วนนี้ไม่ได้ (เช็กชื่อได้อย่างเดียว)', 'Teacher accounts cannot change this (attendance only)'], cl_adminNo: ['บัญชีแอดมินแก้ตั้งค่า ภาษี หรือบัญชี/รายจ่ายไม่ได้ — ให้เจ้าของทำ', 'Admin accounts cannot change settings, tax or accounts — ask the owner'], tx_saved: ['บันทึกแล้ว — ภาษีที่หัก {a}', 'Saved — tax withheld {a}'], tx_warnCheck: ['บันทึกแล้ว แต่เลข 13 หลักอาจพิมพ์ผิด (เลขตรวจสอบไม่ตรง) — ตรวจกับบัตรอีกครั้ง', 'Saved, but the 13-digit number may be mistyped (check digit) — compare with the card'],
   tx_voidQ: ['ยกเลิกรายการจ่ายนี้? (รายจ่ายที่ผูกไว้จะถูกยกเลิกด้วย) เหตุผล', 'Void this payment? (its linked expense is voided too) Reason'],
   rc_taxId: ['เลขประจำตัวผู้เสียภาษี', 'Tax ID'], rc_vatEx: ['ค่าเรียนได้รับยกเว้นภาษีมูลค่าเพิ่ม', 'Tuition is VAT-exempt'], rc_words: ['จำนวนเงิน (ตัวอักษร)', 'Amount in words']
 });
-/* SUMMIT School ERP NEXT v0.63 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
+/* SUMMIT School ERP NEXT v0.64 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
  * The app keeps working from localStorage exactly as before; this layer copies the data to Firestore and back.
  * Data is split into "parts" so roles can be enforced by Firestore Security Rules:
  *   settings (owner writes) · people · classes · money · misc (owner+admin) · acct (owner only) · att (everyone) · tview (teacher-safe copy).
@@ -3711,6 +3711,8 @@ window.SummitCloud = (function () {
   function applyPart(S, p, obj) { keysOf(p, S).forEach(k => { if (!(k in obj)) delete S[k]; }); Object.assign(S, JSON.parse(J(obj))); fillDefaults(S); }
   function fillDefaults(S) { const b = H.blank(); Object.keys(b).forEach(k => { if (S[k] === undefined) S[k] = b[k]; }); if (!S.settings) S.settings = b.settings; }
   const pick = (o, ks) => { const r = {}; ks.forEach(k => { if (o && o[k] !== undefined) r[k] = o[k]; }); return r; };
+  const SECRET = /price|total|amount|discount|fee|due|paid|pay|wallet|cost|rate|baht|money|note|phone|tel|address|parent|line|email|tax|bank/i;
+  const strip = o => { const r = {}; Object.keys(o || {}).forEach(k => { if (!SECRET.test(k)) r[k] = o[k]; }); return r; };
   /** What a teacher may see: names and timetable only — no money, phone numbers, addresses or notes. */
   function buildTview(S) {
     const set = pick(S.settings || {}, ['lang', 'schoolName', 'closedDates', 'demoToday', 'mode', 'attStart', 'creditOnLeave', 'creditOnAbsent', 'creditDays', 'offerHours', 'codePrefix', 'codeDigits', 'yearBE', 'logo', 'renewalDay']);
@@ -3719,8 +3721,8 @@ window.SummitCloud = (function () {
       students: (S.students || []).map(x => pick(x, ['id', 'code', 'name', 'nickname', 'level', 'status', 'active'])),
       teachers: (S.teachers || []).map(x => pick(x, ['id', 'name', 'nickname', 'active'])),
       rooms: (S.rooms || []).map(x => pick(x, ['id', 'name', 'capacity', 'active'])),
-      groups: (S.groups || []).map(x => pick(x, ['id', 'code', 'level', 'days', 'start', 'end', 'roomId', 'teacherId', 'capacity', 'active', 'from', 'until', 'name'])),
-      enrollments: (S.enrollments || []).map(e => Object.assign(pick(e, ['id', 'studentId', 'month', 'status', 'kind']), { sessions: (e.sessions || []).map(x => pick(x, ['date', 'groupId', 'makeup'])) })),
+      groups: (S.groups || []).map(strip),
+      enrollments: (S.enrollments || []).map(e => Object.assign(strip(e), { sessions: (e.sessions || []).map(x => (isObj(x) ? strip(x) : x)) })),
       cancelledClasses: S.cancelledClasses || [], subs: S.subs || [],
       leads: (S.leads || []).filter(l => l.trialDate).map(l => pick(l, ['id', 'name', 'nickname', 'level', 'status', 'trialDate', 'trialGroupId']))
     };
@@ -4091,6 +4093,8 @@ window.SummitCloud = (function () {
     allowPage: p => (p === 'cloud' ? true : role === 'teacher' ? TEACHER_PAGES.includes(p) : role === 'admin' ? !ADMIN_HIDE.includes(p) : true),
     homePage: () => (role === 'teacher' ? 'attendance' : 'dashboard'),
     teacherCan: act => TEACHER_ACTS.includes(act),
+    /** JSON of the data this role cannot change (admin: settings except language, tax and accounting); '' for the owner or local mode. */
+    lockedSnap: S => { if (role !== 'admin') return ''; const o = partOf(S, 'acct'); o.settings = Object.assign({}, S.settings, { lang: null, defaultKind: null, attStart: null }); return J(o); },
     _test: { merge3, mergeArr, split, buildTview, partOf, keysOf }
   };
 })();
@@ -6593,7 +6597,7 @@ window.SummitCloud = (function () {
     document.documentElement.lang = lang() ? 'en' : 'th';
     applyTheme();
     const hid = (PREF.hideNav || []).filter(p => !['dashboard', 'settings'].includes(p));
-    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.63</small>`;
+    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.64</small>`;
     const ai = allActions(), cnt = keys => ai.filter(i => keys.includes(i.key)).reduce((a, i) => a + i.n, 0), urgent = keys => ai.some(i => keys.includes(i.key) && i.sev === 3);
     const BADGE = { enroll: ['pending', 'review', 'offerSoon'], attendance: ['attendance'], leads: ['leadsNew', 'trialFollow', 'trialMoved', 'trialToday'], finance: ['overdue', 'refundLeft'], tax: ['txWht', 'txSso', 'txCert', 'txPnd1k', 'txPnd50', 'txPnd51', 'txVat', 'txSetup', 'txClose'], books: ['bkUnpaid', 'bkAccrOld', 'bkReview'] };
     const easy = isEasy(), EASY = ['dashboard', 'attendance', 'students', 'enroll', 'finance', 'shop', 'books', 'cloud'];
@@ -6634,9 +6638,10 @@ window.SummitCloud = (function () {
     const el = ev.target.closest('[data-act]'); if (!el || el.disabled) return;
     const fn = A[el.dataset.act]; if (!fn) return;
     if (el.tagName !== 'INPUT') ev.preventDefault();
-    const act = el.dataset.act, rev0 = S._rev, tch = CL.role() === 'teacher', snap = (NO_UNDO.has(act) || locked) && !tch ? null : JSON.stringify(S);
+    const act = el.dataset.act, rev0 = S._rev, tch = CL.role() === 'teacher', lk0 = CL.lockedSnap(S), snap = (NO_UNDO.has(act) || locked) && !tch && !lk0 ? null : JSON.stringify(S);
     fn(el.dataset, el);
     if (tch && S._rev !== rev0 && !CL.teacherCan(act)) { const r = storedRev(); S = JSON.parse(snap); S._rev = r; save(); toast(t('cl_teacherNo'), 'warn'); render(); return; }
+    if (lk0 && S._rev !== rev0 && CL.lockedSnap(S) !== lk0) { const r = storedRev(); S = JSON.parse(snap); S._rev = r; save(); toast(t('cl_adminNo'), 'warn'); render(); return; }
     render();
     if (snap && S._rev !== rev0 && !otherTabSaved) { undoSnap = snap; showUndo(); }
   });
