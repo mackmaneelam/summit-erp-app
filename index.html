@@ -126,7 +126,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:9px;text-align:left;bord
 .print-only{display:none}@media print{.print-only{display:block}}
 .rc-dates{margin:6px 0;font-size:13px;line-height:1.6}.rc-sign{margin-top:24px;text-align:right}
 #print-area.slip{max-width:300px;font-size:12px}#print-area.slip .rowline{gap:6px}
-@media print{#print-area.slip{width:72mm;max-width:72mm;font-size:11px;padding:0}aside,.head,.noprint,.toast{display:none!important}.main{margin:0}body.printing:not(.pr-tw):not(.pr-eb) .main>#view>*:not(#print-area){display:none!important}body.printing #print-area{border:0;box-shadow:none}}
+@media print{#print-area.slip{width:72mm;max-width:72mm;font-size:11px;padding:0}aside,.head,.noprint,.toast{display:none!important}.main{margin:0}body.printing:not(.pr-tw):not(.pr-eb):not(.pr-wb) .main>#view>*:not(#print-area){display:none!important}body.printing #print-area{border:0;box-shadow:none}}
 
 .cal.mk{background:#fff4dc;border:2px solid #d99a1e}.tag.mk{background:#fff4dc;color:#8a5a00}.mk-box{margin-top:12px;border-top:1px dashed #d6e1ee;padding-top:10px}.tt-item.lv-M46{border-color:#8a5cd6;background:#f3edfc}
 .del-row td{background:#fff8f8}
@@ -150,12 +150,29 @@ body.dark .bar{background:#2a303b}body.dark .stat.link:hover{border-color:#4d6aa
 .tw-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:6px}.tw-day{border:1px solid var(--line,#dfe3ea);border-radius:8px;padding:6px;min-height:60px}.tw-dh{font-weight:600;font-size:13px;margin-bottom:4px}
 .tw-item{border-left:3px solid var(--accent,#2f5be0);padding:3px 6px;margin-bottom:5px;font-size:13px;background:rgba(0,0,0,.02);border-radius:4px}.tw-item.dim{opacity:.55}.tw-sheet+.tw-sheet{margin-top:14px}
 @media (max-width:820px){.tw-grid{grid-template-columns:1fr}.tw-day{min-height:0}}
-@media print{body.printing:not(.pr-tw):not(.pr-eb) .main>#view>*:not(#print-area):not(#day-print){display:none!important}#day-print .pr-class:not(.pr-on){display:none!important}#day-print .pr-class{break-inside:avoid;border:0}#day-print .noprint{display:none!important}body.dark{--card:#fff;--ink:#000;background:#fff}}
+@media print{body.printing:not(.pr-tw):not(.pr-eb):not(.pr-wb) .main>#view>*:not(#print-area):not(#day-print){display:none!important}#day-print .pr-class:not(.pr-on){display:none!important}#day-print .pr-class{break-inside:avoid;border:0}#day-print .noprint{display:none!important}body.dark{--card:#fff;--ink:#000;background:#fff}}
 
+
+/* v0.65 weekly board */
+.wb-wrap{overflow-x:auto}.wb{display:grid;grid-template-columns:repeat(7,minmax(130px,1fr));gap:6px}
+.wb-col{border:1px solid #d6dce6;border-radius:8px;padding:6px;min-height:120px;background:#fff;display:flex;flex-direction:column}
+.wb-col.wb-today{border:2px solid var(--accent,#2f5be0)}
+.wb-dh{font-weight:700;text-align:center;border-bottom:2px solid #222;padding-bottom:4px;margin-bottom:6px}.wb-dh small{display:block;font-weight:400;color:#667;font-size:11px}
+.wb-cls{border-style:solid;border-width:1px 1px 1px 5px;border-radius:6px;padding:4px 6px;margin-bottom:6px;font-size:13px}
+.wb-cls{border-color:#d6a21e;background:#fffbea}.wb-cls.lv-M13{border-color:#5c7fd6;background:#eef3fd}.wb-cls.lv-UNI,.wb-cls.lv-ADULT{border-color:#3c9a8a;background:#ebf7f4}.wb-cls.lv-P46{border-color:#1d9b74;background:#eaf8f2}.wb-cls.lv-PRE{border-color:#d0861a;background:#fff5e5}.wb-cls.lv-M46{border-color:#8a5cd6;background:#f3edfc}.wb-cls.lv-P13{border-color:#2f5be0;background:#eef2ff}
+.wb-h{font-size:12.5px}.wb-sub{font-size:11px;color:#556;margin-bottom:3px}
+.wb-kid{font-size:14px;line-height:1.4;border-bottom:1px dotted #ccd}.wb-kid small{color:#667}
+.wb-leave{text-decoration:line-through;color:#999}.wb-ok{color:#1d9b74;font-weight:700}.wb-no{color:#d33;font-weight:700}
+.wb-n{margin-top:auto;text-align:right;font-size:12px;color:#556;padding-top:4px}.wb-cancel{opacity:.55}.wb-off,.wb-empty{color:#99a;text-align:center;padding:8px}
+.wb-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:10px}.wb-sum>div{border:1px solid #d6dce6;border-radius:8px;padding:6px 8px;font-size:13px}
+.wb-title{display:none}
+@media (max-width:700px){.wb{grid-template-columns:1fr}.wb-col{min-height:0}}
+@media print{.wb-title{display:block;font-size:15px;font-weight:700;margin-bottom:6px}.wb{grid-template-columns:repeat(7,1fr)!important}.wb-col{min-height:0;padding:3px}.wb-kid{font-size:10.5px}.wb-cls{font-size:9.5px;padding:2px 4px;break-inside:avoid}.wb-h{font-size:9.5px}.wb-sub{font-size:8.5px}.wb-sum>div{font-size:10px}.wb-col.wb-today{border:1px solid #999}}
+body.printing.pr-wb .main>#view>*:not(#wb-print){display:none!important}
 </style>
 </head>
 <body>
-<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.64</small></div><nav id="nav"></nav></aside>
+<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.65</small></div><nav id="nav"></nav></aside>
 <main class="main">
   <div class="head"><div><h1 id="title"></h1><div class="muted tiny" id="sub"></div></div>
     <div class="r"><div class="qs noprint"><input id="qs" type="search" autocomplete="off"><div class="qs-r" id="qsr" hidden></div></div><span class="tag labtag" id="lab"></span><div class="langsw" id="lang" role="group" aria-label="Language / ภาษา"></div></div></div>
@@ -3167,7 +3184,7 @@ const QR = (function () {
 })();
 window.SummitQR = QR;
 
-/* SUMMIT School ERP NEXT v0.64 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
+/* SUMMIT School ERP NEXT v0.65 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
 /* v0.49 ease-of-use texts */
 Object.assign(window.SummitI18n, {
   em_easy: ['โหมดง่าย', 'Simple mode'], em_full: ['โหมดเต็ม', 'Full mode'], em_toFull: ['แสดงทุกเมนู (โหมดเต็ม)', 'Show all menus (full mode)'], em_toEasy: ['กลับโหมดง่าย', 'Back to simple mode'],
@@ -3627,7 +3644,7 @@ Object.assign(window.SummitI18n, {
   tx_voidQ: ['ยกเลิกรายการจ่ายนี้? (รายจ่ายที่ผูกไว้จะถูกยกเลิกด้วย) เหตุผล', 'Void this payment? (its linked expense is voided too) Reason'],
   rc_taxId: ['เลขประจำตัวผู้เสียภาษี', 'Tax ID'], rc_vatEx: ['ค่าเรียนได้รับยกเว้นภาษีมูลค่าเพิ่ม', 'Tuition is VAT-exempt'], rc_words: ['จำนวนเงิน (ตัวอักษร)', 'Amount in words']
 });
-/* SUMMIT School ERP NEXT v0.64 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
+/* SUMMIT School ERP NEXT v0.65 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
  * The app keeps working from localStorage exactly as before; this layer copies the data to Firestore and back.
  * Data is split into "parts" so roles can be enforced by Firestore Security Rules:
  *   settings (owner writes) · people · classes · money · misc (owner+admin) · acct (owner only) · att (everyone) · tview (teacher-safe copy).
@@ -5018,6 +5035,44 @@ window.SummitCloud = (function () {
   }
 
   /* ---- Timetable ---- */
+  /** v0.65 weekly board, like the whiteboard: Mon–Sun, every class with the children who come. Prints on one A4 landscape page. */
+  function wbCard() {
+    const u = ui.timetable, from = u.wbW || monOf(today()), to = E.addDays(from, 6), lvF = u.wbLv || '', td = today();
+    const L2 = (th, en) => (lang() === 1 ? en : th), lvName = l => (D['lv_' + l] ? t('lv_' + l) : String(l || '')), sh = d => d.slice(8, 10) + '/' + d.slice(5, 7);
+    const wk = E.teacherWeek(S, '', from, 7).days;
+    const mark = k => (k.status === 'present' || k.status === 'late' ? ' <span class="wb-ok">✓</span>' : k.status === 'absent' ? ' <span class="wb-no">✗</span>' : '');
+    const cols = wk.map(d => {
+      const items = d.items.filter(x => !lvF || x.level === lvF);
+      const n = items.reduce((a, x) => a + (x.off ? 0 : x.kids.filter(k => !k.leave).length + x.trials.length), 0);
+      const body = d.closed ? `<div class="wb-off">${L2('ปิดเรียน', 'Closed')}</div>` : items.length ? items.map(x => `<div class="wb-cls lv-${esc(x.level)}${x.off ? ' wb-cancel' : ''}">
+          <div class="wb-h"><b>${esc(x.start)}–${esc(x.end)}</b> · ${esc(x.code)}</div>
+          <div class="wb-sub">${esc(lvName(x.level))}${x.teacherId ? ' · ' + esc(teacherName(x.teacherId)) : ''}${x.off ? ' · ' + L2('งดเรียน', 'cancelled') : ''}</div>
+          ${x.kids.map(k => `<div class="wb-kid${k.leave ? ' wb-leave' : ''}">${esc(k.name)}${k.level && k.level !== x.level ? ` <small>(${esc(lvName(k.level))})</small>` : ''}${k.makeup ? ` <span class="tag mk">${t('mk')}</span>` : ''}${k.leave ? ` <small>${t('a_leave')}</small>` : ''}${mark(k)}</div>`).join('')}
+          ${x.trials.map(nm => `<div class="wb-kid">${esc(nm)} <span class="tag">${L2('ทดลอง', 'trial')}</span></div>`).join('')}</div>`).join('') : `<div class="wb-empty">—</div>`;
+      return `<div class="wb-col${d.date === td ? ' wb-today' : ''}"><div class="wb-dh">${dl(d.dow)}<small>${sh(d.date)}</small></div>${body}<div class="wb-n">${n ? n + ' ' + L2('คน', 'kids') : ''}</div></div>`;
+    }).join('');
+    const all = wk.flatMap(d => d.items.filter(x => !x.off && (!lvF || x.level === lvF)).flatMap(x => x.kids.map(k => Object.assign({}, k, { date: d.date, code: x.code }))));
+    const trials = wk.flatMap(d => d.items.filter(x => !lvF || x.level === lvF).flatMap(x => x.trials.map(nm => ({ name: nm, date: d.date, code: x.code }))));
+    const list = arr => (arr.length ? arr.map(k => `${esc(k.name)} <small class="muted">${sh(k.date)} ${esc(k.code)}</small>`).join(', ') : '—');
+    const nick = id => { const st = S.students.find(x => x.id === id) || {}; return st.nickname || String(st.name || '').split(/\s+/)[0] || '—'; };
+    const paid = (S.payments || []).filter(p => !p.voided && p.method !== 'wallet' && p.date >= from && p.date <= to);
+    const money_ = CL.role() !== 'teacher';
+    const levels = [...new Set(S.groups.filter(g => g.active).map(g => g.level))];
+    return `<div class="card" id="wb-print"><div class="spaced noprint"><h3>📋 ${L2('กระดานประจำสัปดาห์', 'Weekly board')} · ${sh(from)} – ${dd(to)}</h3><div class="flex">
+      ${sel('timetable.wbLv', [['', L2('ทุกระดับ', 'All levels')]].concat(levels.map(l => [l, lvName(l)])))}
+      <button class="btn sm" data-act="wbWeek" data-n="-7">◀ ${L2('สัปดาห์ก่อน', 'Prev')}</button><button class="btn sm" data-act="wbWeek" data-n="0">${L2('สัปดาห์นี้', 'This week')}</button><button class="btn sm" data-act="wbWeek" data-n="7">${L2('สัปดาห์หน้า', 'Next')} ▶</button>
+      <button class="btn sm primary" data-act="wbPrint">🖨 ${L2('พิมพ์', 'Print')}</button></div></div>
+      <div class="wb-title">${esc(S.settings.schoolName || 'SUMMIT')} · ${L2('กระดานประจำสัปดาห์', 'Weekly board')} ${sh(from)} – ${dd(to)}${lvF ? ' · ' + esc(lvName(lvF)) : ''}</div>
+      <div class="wb-wrap"><div class="wb">${cols}</div></div>
+      <div class="wb-sum">
+        <div>👧 ${L2('เด็กมาเรียนสัปดาห์นี้', 'Children this week')}: <b>${new Set(all.filter(k => !k.leave).map(k => k.id)).size}</b> ${L2('คน', '')} · ${all.filter(k => !k.leave).length} ${L2('คาบ', 'seats')}</div>
+        <div><span class="wb-no">✗</span> ${L2('ขาด', 'Absent')}: ${list(all.filter(k => k.status === 'absent'))}</div>
+        <div>🚫 ${t('a_leave')}: ${list(all.filter(k => k.leave))}</div>
+        <div>🔁 ${t('mk')}: ${list(all.filter(k => k.makeup))}</div>
+        <div>⭐ ${L2('ทดลองเรียน', 'Trials')}: ${list(trials)}</div>
+        ${money_ ? `<div>💰 ${L2('ชำระแล้วสัปดาห์นี้', 'Paid this week')}: ${paid.length ? paid.map(p => `${esc(nick(p.studentId))} <small class="muted">${sh(p.date)} ${money(p.amount)}</small>`).join(', ') : '—'}</div>` : ''}
+      </div><p class="note noprint">✓ ${L2('มาแล้ว', 'present')} · ✗ ${L2('ขาด', 'absent')} · ${L2('ขีดฆ่า = ลา', 'struck = leave')} · ${L2('ชื่อในวงเล็บ = ระดับของเด็กเมื่อต่างจากระดับของคลาส', '(level) = child\'s level when different from the class')}</p></div>`;
+  }
   pages.timetable = () => {
     const u = ui.timetable;
     const gs = S.groups.filter(g => g.active && (!u.room || g.roomId === u.room) && (!u.teacher || g.teacherId === u.teacher)).sort((a, b) => a.start.localeCompare(b.start));
@@ -5025,7 +5080,7 @@ window.SummitCloud = (function () {
     const grid = `<div class="tt">${cols.map(d => { const list = gs.filter(g => g.days.includes(d));
       return `<div class="tt-col"><div class="tt-h">${dl(d)}</div>${list.length ? list.map(g => `<div class="tt-item lv-${g.level}"><b>${esc(g.code)}</b><span>${g.start}–${g.end}</span><small>${esc(roomName(g.roomId))}</small><small>${esc(teacherName(g.teacherId))}</small></div>`).join('') : `<div class="tt-empty">${t('t_closed')}</div>`}</div>`; }).join('')}</div>`;
     const sched = u.studentId ? E.studentSchedule(S, u.studentId, u.month) : [];
-    return teacherWeekCard() + dayCalendar() + `<div class="card"><div class="spaced"><h3>${t('t_week')}</h3><div class="flex">
+    return wbCard() + teacherWeekCard() + dayCalendar() + `<div class="card"><div class="spaced"><h3>${t('t_week')}</h3><div class="flex">
       ${sel('timetable.room', [['', t('all') + ' ' + t('room')]].concat(S.rooms.map(r => [r.id, r.name])))}
       ${sel('timetable.teacher', [['', t('all') + ' ' + t('teacher')]].concat(S.teachers.map(r => [r.id, r.name])))}</div></div>${grid}</div>
       <div class="card"><div class="spaced"><h3>${t('t_student')}</h3><div class="flex">
@@ -6442,6 +6497,8 @@ window.SummitCloud = (function () {
     dcPhone: () => { PREF.rosterPhone = !PREF.rosterPhone; savePref(); },
     dcPrint: d => { ui.timetable.prGid = d.id || 'all'; render(); setTimeout(() => { printNow('@page{size:A4;margin:12mm}'); setTimeout(() => { ui.timetable.prGid = null; render(); }, 900); }, 60); },
     twWeek: d => { const u = ui.timetable; u.twW = +d.n ? E.addDays(u.twW || twStart(), +d.n) : twStart(); },
+    wbWeek: d => { const u = ui.timetable, n = +d.n; u.wbW = n === 0 ? monOf(today()) : E.addDays(u.wbW || monOf(today()), n); },
+    wbPrint: () => { document.body.classList.add('pr-wb'); render(); setTimeout(() => { printNow('@page{size:A4 landscape;margin:8mm}'); setTimeout(() => { document.body.classList.remove('pr-wb'); render(); }, 900); }, 60); },
     twNames: () => { ui.timetable.twNames = ui.timetable.twNames === false; },
     twPrint: () => { const u = ui.timetable; u.twPrAll = (u.twT ?? 'x') === ''; document.body.classList.add('pr-tw'); render(); setTimeout(() => { printNow('@page{size:A4 landscape;margin:10mm}'); setTimeout(() => { document.body.classList.remove('pr-tw'); u.twPrAll = false; render(); }, 900); }, 60); },
     dcAttend: d => { ui.page = 'attendance'; ui.attendance.date = ui.timetable.day || today(); window.scrollTo(0, 0); },
@@ -6597,7 +6654,7 @@ window.SummitCloud = (function () {
     document.documentElement.lang = lang() ? 'en' : 'th';
     applyTheme();
     const hid = (PREF.hideNav || []).filter(p => !['dashboard', 'settings'].includes(p));
-    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.64</small>`;
+    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.65</small>`;
     const ai = allActions(), cnt = keys => ai.filter(i => keys.includes(i.key)).reduce((a, i) => a + i.n, 0), urgent = keys => ai.some(i => keys.includes(i.key) && i.sev === 3);
     const BADGE = { enroll: ['pending', 'review', 'offerSoon'], attendance: ['attendance'], leads: ['leadsNew', 'trialFollow', 'trialMoved', 'trialToday'], finance: ['overdue', 'refundLeft'], tax: ['txWht', 'txSso', 'txCert', 'txPnd1k', 'txPnd50', 'txPnd51', 'txVat', 'txSetup', 'txClose'], books: ['bkUnpaid', 'bkAccrOld', 'bkReview'] };
     const easy = isEasy(), EASY = ['dashboard', 'attendance', 'students', 'enroll', 'finance', 'shop', 'books', 'cloud'];
