@@ -155,7 +155,7 @@ body.dark .bar{background:#2a303b}body.dark .stat.link:hover{border-color:#4d6aa
 </style>
 </head>
 <body>
-<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.62</small></div><nav id="nav"></nav></aside>
+<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.63</small></div><nav id="nav"></nav></aside>
 <main class="main">
   <div class="head"><div><h1 id="title"></h1><div class="muted tiny" id="sub"></div></div>
     <div class="r"><div class="qs noprint"><input id="qs" type="search" autocomplete="off"><div class="qs-r" id="qsr" hidden></div></div><span class="tag labtag" id="lab"></span><div class="langsw" id="lang" role="group" aria-label="Language / ภาษา"></div></div></div>
@@ -3167,7 +3167,7 @@ const QR = (function () {
 })();
 window.SummitQR = QR;
 
-/* SUMMIT School ERP NEXT v0.62 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
+/* SUMMIT School ERP NEXT v0.63 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
 /* v0.49 ease-of-use texts */
 Object.assign(window.SummitI18n, {
   em_easy: ['โหมดง่าย', 'Simple mode'], em_full: ['โหมดเต็ม', 'Full mode'], em_toFull: ['แสดงทุกเมนู (โหมดเต็ม)', 'Show all menus (full mode)'], em_toEasy: ['กลับโหมดง่าย', 'Back to simple mode'],
@@ -3627,7 +3627,7 @@ Object.assign(window.SummitI18n, {
   tx_voidQ: ['ยกเลิกรายการจ่ายนี้? (รายจ่ายที่ผูกไว้จะถูกยกเลิกด้วย) เหตุผล', 'Void this payment? (its linked expense is voided too) Reason'],
   rc_taxId: ['เลขประจำตัวผู้เสียภาษี', 'Tax ID'], rc_vatEx: ['ค่าเรียนได้รับยกเว้นภาษีมูลค่าเพิ่ม', 'Tuition is VAT-exempt'], rc_words: ['จำนวนเงิน (ตัวอักษร)', 'Amount in words']
 });
-/* SUMMIT School ERP NEXT v0.62 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
+/* SUMMIT School ERP NEXT v0.63 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
  * The app keeps working from localStorage exactly as before; this layer copies the data to Firestore and back.
  * Data is split into "parts" so roles can be enforced by Firestore Security Rules:
  *   settings (owner writes) · people · classes · money · misc (owner+admin) · acct (owner only) · att (everyone) · tview (teacher-safe copy).
@@ -3661,6 +3661,11 @@ window.SummitCloud = (function () {
   const ADMIN_HIDE = ['tax', 'books', 'settings'];
   const TEACHER_PAGES = ['attendance', 'timetable', 'cloud'];
   const TEACHER_ACTS = ['mark', 'allPresent'];
+  const USER_DOMAIN = 'summit-sea.app'; // username "ann" signs in as ann@summit-sea.app (no real mailbox)
+  const toLogin = v => { v = String(v || '').trim().toLowerCase(); return !v ? '' : v.includes('@') ? v : v + '@' + USER_DOMAIN; };
+  const isUserName = e => String(e || '').toLowerCase().endsWith('@' + USER_DOMAIN);
+  const showLogin = e => (isUserName(e) ? String(e).split('@')[0] : String(e || ''));
+  const badName = v => { v = String(v || '').trim(); return !v.includes('@') && !/^[a-z0-9][a-z0-9._-]{2,29}$/i.test(v); };
   const CH = 250000; // characters per Firestore document (≤ ~750 KB even if every character is Thai)
   const PKEY = 'summit_next_cloud';
 
@@ -3968,7 +3973,7 @@ window.SummitCloud = (function () {
   function wipeLocal() { try { localStorage.removeItem(H.key); } catch (e) { /* ignore */ } idb.del(baseKey()).then(() => location.reload()); }
   const authMsg = e => ({ 'auth/invalid-credential': L('อีเมลหรือรหัสผ่านไม่ถูกต้อง', 'Wrong email or password'), 'auth/wrong-password': L('รหัสผ่านไม่ถูกต้อง', 'Wrong password'), 'auth/user-not-found': L('ไม่พบบัญชีนี้', 'No such account'),
     'auth/invalid-email': L('รูปแบบอีเมลไม่ถูกต้อง', 'Invalid email'), 'auth/too-many-requests': L('ลองผิดหลายครั้ง รอสักครู่แล้วลองใหม่', 'Too many tries — wait a little'), 'auth/network-request-failed': L('ไม่มีอินเทอร์เน็ต', 'No internet'),
-    'auth/email-already-in-use': L('อีเมลนี้มีบัญชีแล้ว — ใส่ UID ของบัญชีนั้นแทน', 'This email already has an account — enter its UID instead'), 'auth/weak-password': L('รหัสผ่านต้องยาวอย่างน้อย 6 ตัว', 'Password must be at least 6 characters') }[e && e.code] || (e && (e.code || e.message)) || String(e));
+    'auth/email-already-in-use': L('อีเมล/ชื่อผู้ใช้นี้มีบัญชีอยู่แล้ว — ใช้ชื่ออื่น หรือใส่ UID ของบัญชีนั้น', 'This email/username already exists — pick another or enter its UID'), 'auth/weak-password': L('รหัสผ่านต้องยาวอย่างน้อย 6 ตัว', 'Password must be at least 6 characters') }[e && e.code] || (e && (e.code || e.message)) || String(e));
 
   /* ---------- screens ---------- */
   const f = () => (H.ui.cl = H.ui.cl || {});
@@ -3976,7 +3981,7 @@ window.SummitCloud = (function () {
   function loginCard() {
     return `<div class="card" style="max-width:420px;margin:30px auto"><h3>☁️ ${L('เข้าสู่ระบบ SUMMIT', 'Sign in to SUMMIT')}</h3>
       <p class="note">${L('ข้อมูลนักเรียนและผู้ปกครองเป็นข้อมูลส่วนบุคคล — เฉพาะผู้ที่ได้รับสิทธิ์เท่านั้น', 'Student and parent data is personal data — authorised staff only')}</p>
-      <div class="field"><label>${L('อีเมล', 'Email')}</label>${inp('email', 'email')}</div>
+      <div class="field"><label>${L('อีเมล หรือ ชื่อผู้ใช้', 'Email or username')}</label>${inp('email', 'text')}</div>
       <div class="field"><label>${L('รหัสผ่าน', 'Password')}</label>${inp('pw', 'password')}</div>
       ${f().err ? `<div class="alert err">${esc(f().err)}</div>` : ''}${f().msg ? `<div class="alert info">${esc(f().msg)}</div>` : ''}
       <div class="flex"><button class="btn primary" data-act="clSignIn">${L('เข้าสู่ระบบ', 'Sign in')}</button><button class="btn sm" data-act="clReset">${L('ลืมรหัสผ่าน', 'Forgot password')}</button></div></div>`;
@@ -3985,7 +3990,7 @@ window.SummitCloud = (function () {
     if (!P.on) return '';
     if (st.phase === 'signedOut') return loginCard();
     if (st.phase === 'loading') return `<div class="card" style="max-width:420px;margin:30px auto"><p>☁️ ${L('กำลังเชื่อมต่อ…', 'Connecting…')}</p></div>`;
-    if (st.phase === 'norole') return `<div class="card" style="max-width:460px;margin:30px auto"><h3>⛔ ${L('บัญชีนี้ยังไม่ได้รับสิทธิ์', 'This account has no access yet')}</h3><p class="note">${esc(user ? user.email : '')}</p><p>${L('ขอให้เจ้าของโรงเรียนเพิ่มบัญชีนี้ในหน้า ☁️ Cloud', 'Ask the owner to add this account on the ☁️ Cloud page')}</p><button class="btn" data-act="clSignOut">${L('ออกจากระบบ', 'Sign out')}</button></div>`;
+    if (st.phase === 'norole') return `<div class="card" style="max-width:460px;margin:30px auto"><h3>⛔ ${L('บัญชีนี้ยังไม่ได้รับสิทธิ์', 'This account has no access yet')}</h3><p class="note">${esc(user ? showLogin(user.email) : '')}</p><p>${L('ขอให้เจ้าของโรงเรียนเพิ่มบัญชีนี้ในหน้า ☁️ Cloud', 'Ask the owner to add this account on the ☁️ Cloud page')}</p><button class="btn" data-act="clSignOut">${L('ออกจากระบบ', 'Sign out')}</button></div>`;
     if (st.phase === 'choice' || st.phase === 'waitOwner') return pageHtml();
     return '';
   }
@@ -4009,7 +4014,7 @@ window.SummitCloud = (function () {
       h += `<p class="note">${L('เข้าสู่ระบบเพื่อให้ทุกเครื่อง (Mac, iPad, มือถือ) เห็นข้อมูลชุดเดียวกัน', 'Sign in so every device sees the same data')}</p></div>` + loginCard();
       return h;
     }
-    if (user) h += `<p>${esc(user.email)} · <b>${roleName(role)}</b> · ${L('ส่งข้อมูลล่าสุด', 'Last sync')}: ${fmt(s.lastSync)}${s.pending ? ' · ' + L('มีข้อมูลรอส่ง', 'changes waiting') : ''}</p>`;
+    if (user) h += `<p>${esc(showLogin(user.email))} · <b>${roleName(role)}</b> · ${L('ส่งข้อมูลล่าสุด', 'Last sync')}: ${fmt(s.lastSync)}${s.pending ? ' · ' + L('มีข้อมูลรอส่ง', 'changes waiting') : ''}</p>`;
     if (s.err) h += `<div class="alert err">⚠ ${esc(s.err)}</div>`;
     if (s.phase === 'offline') h += `<div class="alert warn">📴 ${L('ไม่มีอินเทอร์เน็ต — ใช้งานต่อได้ตามปกติ ข้อมูลจะถูกส่งขึ้นเองเมื่อต่อเน็ตได้ (อย่าล้างข้อมูลเบราว์เซอร์ระหว่างนี้)', 'Offline — keep working; changes upload by themselves when back online (do not clear browser data meanwhile)')}</div>`;
     if (s.phase === 'waitOwner') h += `<div class="alert warn">${L('ยังไม่มีข้อมูลบน Cloud — รอให้เจ้าของอัปโหลดจากเครื่องหลักก่อน', 'The cloud is empty — wait for the owner to upload from the main computer')}</div>`;
@@ -4039,16 +4044,16 @@ window.SummitCloud = (function () {
       const T = H.getS().teachers || [];
       h += `<div class="card"><h3>👥 ${L('ผู้ใช้และสิทธิ์', 'Users and roles')}</h3>
         <p class="note">${L('แอดมิน: ทำได้ทุกอย่าง ยกเว้นหน้าตั้งค่า ภาษี และบัญชี · ครู: เช็กชื่อและดูตารางสอน ไม่เห็นเงิน เบอร์โทร หรือที่อยู่', 'Admin: everything except settings, tax and books · Teacher: attendance and timetable only — no money, phones or addresses')}</p>
-        ${s.users ? `<table><thead><tr><th>${L('ชื่อ', 'Name')}</th><th>${L('อีเมล', 'Email')}</th><th>${L('สิทธิ์', 'Role')}</th><th></th></tr></thead><tbody>${s.users.map(u => `<tr><td>${esc(u.name || '')}</td><td>${esc(u.email || '')}<br><span class="tiny muted">${esc(u.uid)}</span></td><td>${roleName(u.role)}</td><td class="flex">
+        ${s.users ? `<table><thead><tr><th>${L('ชื่อ', 'Name')}</th><th>${L('อีเมล / ชื่อผู้ใช้', 'Email / username')}</th><th>${L('สิทธิ์', 'Role')}</th><th></th></tr></thead><tbody>${s.users.map(u => `<tr><td>${esc(u.name || '')}</td><td>${isUserName(u.email) ? '👤 ' : '✉️ '}${esc(showLogin(u.email))}<br><span class="tiny muted">${esc(u.uid)}</span></td><td>${roleName(u.role)}</td><td class="flex">
           <button class="btn sm" data-act="clRole" data-uid="${esc(u.uid)}" data-r="${u.role === 'admin' ? 'teacher' : 'admin'}">→ ${roleName(u.role === 'admin' ? 'teacher' : 'admin')}</button><button class="btn sm danger" data-act="clDelUser" data-uid="${esc(u.uid)}">${L('ยกเลิกสิทธิ์', 'Remove')}</button></td></tr>`).join('') || `<tr><td colspan="4" class="muted">${L('ยังไม่มีผู้ใช้อื่น', 'No other users yet')}</td></tr>`}</tbody></table>`
           : `<button class="btn sm" data-act="clUsers">${L('แสดงรายชื่อผู้ใช้', 'Show users')}</button>`}
         <h4>${L('เพิ่มผู้ใช้ใหม่', 'Add a user')}</h4>
         <div class="fields two"><div class="field"><label>${L('ชื่อ', 'Name')}</label>${inp('nName')}</div><div class="field"><label>${L('สิทธิ์', 'Role')}</label><select data-bind="cl.nRole"><option value="teacher" ${F.nRole !== 'admin' ? 'selected' : ''}>${roleName('teacher')}</option><option value="admin" ${F.nRole === 'admin' ? 'selected' : ''}>${roleName('admin')}</option></select></div>
-        <div class="field"><label>${L('อีเมล', 'Email')}</label>${inp('nEmail', 'email')}</div><div class="field"><label>${L('รหัสผ่านเริ่มต้น (อย่างน้อย 8 ตัว)', 'Starting password (8+ characters)')}</label>${inp('nPw', 'text')}</div>
+        <div class="field"><label>${L('อีเมล หรือ ชื่อผู้ใช้ (อังกฤษ/ตัวเลข เช่น ann)', 'Email or username (letters/digits, e.g. ann)')}</label>${inp('nEmail', 'text')}</div><div class="field"><label>${L('รหัสผ่านเริ่มต้น (อย่างน้อย 8 ตัว)', 'Starting password (8+ characters)')}</label>${inp('nPw', 'text')}</div>
         <div class="field"><label>${L('เป็นครูคนไหนในระบบ (ไม่บังคับ)', 'Which teacher in the app (optional)')}</label><select data-bind="cl.nTeacher"><option value="">—</option>${T.map(x => `<option value="${esc(x.id)}" ${F.nTeacher === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>
         <div class="field"><label>${L('หรือ UID ของบัญชีที่สร้างไว้แล้ว (ไม่บังคับ)', 'Or the UID of an existing account (optional)')}</label>${inp('nUid')}</div></div>
         ${F.uErr ? `<div class="alert err">${esc(F.uErr)}</div>` : ''}<button class="btn primary" data-act="clAddUser" ${s.busy ? 'disabled' : ''}>${L('เพิ่มผู้ใช้', 'Add user')}</button>
-        <p class="tiny muted">${L('ส่งอีเมลและรหัสผ่านเริ่มต้นให้คนนั้นทาง LINE ส่วนตัว และให้เปลี่ยนรหัสด้วยปุ่ม "ลืมรหัสผ่าน" ในหน้าเข้าสู่ระบบ', 'Send the email and starting password privately; they can change it with "Forgot password"')}</p></div>
+        <p class="tiny muted">${L('ส่งชื่อผู้ใช้/อีเมลและรหัสผ่านเริ่มต้นทาง LINE ส่วนตัว · บัญชีอีเมลเปลี่ยนรหัสเองได้ด้วยปุ่ม "ลืมรหัสผ่าน" · บัญชีชื่อผู้ใช้ถ้าลืมรหัส ให้กดยกเลิกสิทธิ์แล้วเพิ่มใหม่ด้วยชื่ออื่น (เช่น ann2)', 'Send the login and starting password privately · email accounts can use "Forgot password" · if a username account forgets, remove it and add a new name (e.g. ann2)')}</p></div>
         <div class="card"><h3>🕘 ${L('ประวัติย้อนหลัง 14 วัน', '14-day history')}</h3><p class="note">${L('เครื่องของเจ้าของเก็บสำเนาข้อมูลทั้งหมดบน Cloud วันละ 1 ชุดโดยอัตโนมัติ ใช้กู้คืนเมื่อมีคนลบหรือแก้ผิด', 'The owner device keeps one full copy a day in the cloud, for recovery after a mistake')}</p>
         ${s.hist ? `<table><thead><tr><th>${L('วันที่', 'Date')}</th><th>${L('นักเรียน', 'Students')}</th><th>${L('ยอดรับ', 'Received')}</th><th></th></tr></thead><tbody>${s.hist.map(x => `<tr><td>${esc(x.date)}</td><td>${(x.stats || {}).students ?? ''}</td><td>${H.money((x.stats || {}).income || 0)}</td><td><button class="btn sm" data-act="clRestore" data-slot="${x.slot}" data-date="${esc(x.date)}">${L('กู้คืนชุดนี้', 'Restore')}</button></td></tr>`).join('') || `<tr><td colspan="4" class="muted">${L('ยังไม่มี (จะเริ่มเก็บวันนี้)', 'None yet (starts today)')}</td></tr>`}</tbody></table>`
           : `<button class="btn sm" data-act="clHist" ${s.busy ? 'disabled' : ''}>${L('แสดงประวัติ', 'Show history')}</button>`}</div>`;
@@ -4059,8 +4064,10 @@ window.SummitCloud = (function () {
   /* ---------- actions (wired into the app's data-act click handler) ---------- */
   const run = (fn, done) => { enqueue(async () => { try { await fn(); if (done) H.toast(done); } catch (e) { const F = f(); F.uErr = authMsg(e); st.busy = ''; fail(e); } refresh(); }); };
   const actions = {
-    clSignIn: () => { const F = f(); F.err = ''; F.msg = ''; fb && fb.au.signInWithEmailAndPassword(fb.auth, String(F.email || '').trim(), String(F.pw || '')).then(() => { F.pw = ''; }, e => { F.err = authMsg(e); refresh(); }); },
-    clReset: () => { const F = f(); F.err = ''; if (!F.email) { F.err = L('พิมพ์อีเมลก่อน แล้วกดอีกครั้ง', 'Type your email first'); return; } fb.au.sendPasswordResetEmail(fb.auth, String(F.email).trim()).then(() => { F.msg = L('ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมลแล้ว (ดูในกล่องจดหมายขยะด้วย)', 'Reset link sent (check spam too)'); refresh(); }, e => { F.err = authMsg(e); refresh(); }); },
+    clSignIn: () => { const F = f(); F.err = ''; F.msg = ''; fb && fb.au.signInWithEmailAndPassword(fb.auth, toLogin(F.email), String(F.pw || '')).then(() => { F.pw = ''; }, e => { F.err = authMsg(e); refresh(); }); },
+    clReset: () => { const F = f(); F.err = ''; F.msg = ''; if (!F.email) { F.err = L('พิมพ์อีเมลก่อน แล้วกดอีกครั้ง', 'Type your email first'); return; }
+      if (isUserName(toLogin(F.email))) { F.err = L('บัญชีแบบชื่อผู้ใช้ตั้งรหัสใหม่เองไม่ได้ — ติดต่อเจ้าของโรงเรียน', 'Username accounts cannot reset by email — ask the owner'); return; }
+      fb.au.sendPasswordResetEmail(fb.auth, toLogin(F.email)).then(() => { F.msg = L('ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมลแล้ว (ดูในกล่องจดหมายขยะด้วย)', 'Reset link sent (check spam too)'); refresh(); }, e => { F.err = authMsg(e); refresh(); }); },
     clSignOut: () => { stopListeners(); st.choice = null; fb && fb.au.signOut(fb.auth); },
     clSignOutWipe: () => { if (!confirm(L('ลบข้อมูลทั้งหมดในเครื่องนี้และออกจากระบบ? (ข้อมูลบน Cloud ยังอยู่ — ถ้ามีข้อมูลที่ยังไม่ได้ส่งขึ้น จะหาย)', 'Erase this device and sign out? (the cloud copy stays; unsent changes are lost)'))) return; stopListeners(); const go = () => wipeLocal(); fb ? fb.au.signOut(fb.auth).then(go, go) : go(); },
     clUpload: () => { if (!confirm(L('อัปโหลดข้อมูลของเครื่องนี้ขึ้นเป็นข้อมูลกลาง? ทำบนเครื่องหลัก (Mac) เท่านั้น', 'Upload this device as the shared data? Main computer only'))) return; run(uploadFirst, L('อัปโหลดเสร็จ', 'Upload done')); },
@@ -4069,7 +4076,8 @@ window.SummitCloud = (function () {
     clVerify: () => run(verify),
     clUsers: () => run(loadUsers),
     clAddUser: () => { const F = f(); F.uErr = ''; if (!F.nUid && (!F.nEmail || String(F.nPw || '').length < 8)) { F.uErr = L('ใส่อีเมลและรหัสผ่านอย่างน้อย 8 ตัว', 'Enter an email and a password of 8+ characters'); return; }
-      run(async () => { await addUser({ email: F.nEmail, pw: F.nPw, name: F.nName, role: F.nRole, teacherId: F.nTeacher, uid: F.nUid }); Object.assign(F, { nEmail: '', nPw: '', nName: '', nUid: '', nTeacher: '' }); }, L('เพิ่มผู้ใช้แล้ว', 'User added')); },
+      if (!F.nUid && badName(F.nEmail)) { F.uErr = L('ชื่อผู้ใช้ใช้ได้เฉพาะภาษาอังกฤษ ตัวเลข . _ - ยาว 3–30 ตัว (เช่น ann, kru.bee)', 'Username: 3–30 letters, digits . _ -'); return; }
+      run(async () => { await addUser({ email: toLogin(F.nEmail), pw: F.nPw, name: F.nName, role: F.nRole, teacherId: F.nTeacher, uid: F.nUid }); Object.assign(F, { nEmail: '', nPw: '', nName: '', nUid: '', nTeacher: '' }); }, L('เพิ่มผู้ใช้แล้ว', 'User added')); },
     clRole: d => run(() => setRole(d.uid, d.r), L('เปลี่ยนสิทธิ์แล้ว', 'Role changed')),
     clDelUser: d => { if (confirm(L('ยกเลิกสิทธิ์ของผู้ใช้นี้? เขาจะเข้าดูข้อมูลไม่ได้อีก', 'Remove this user\'s access?'))) run(() => removeUser(d.uid), L('ยกเลิกสิทธิ์แล้ว', 'Access removed')); },
     clHist: () => run(listHistory),
@@ -6585,7 +6593,7 @@ window.SummitCloud = (function () {
     document.documentElement.lang = lang() ? 'en' : 'th';
     applyTheme();
     const hid = (PREF.hideNav || []).filter(p => !['dashboard', 'settings'].includes(p));
-    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.62</small>`;
+    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.63</small>`;
     const ai = allActions(), cnt = keys => ai.filter(i => keys.includes(i.key)).reduce((a, i) => a + i.n, 0), urgent = keys => ai.some(i => keys.includes(i.key) && i.sev === 3);
     const BADGE = { enroll: ['pending', 'review', 'offerSoon'], attendance: ['attendance'], leads: ['leadsNew', 'trialFollow', 'trialMoved', 'trialToday'], finance: ['overdue', 'refundLeft'], tax: ['txWht', 'txSso', 'txCert', 'txPnd1k', 'txPnd50', 'txPnd51', 'txVat', 'txSetup', 'txClose'], books: ['bkUnpaid', 'bkAccrOld', 'bkReview'] };
     const easy = isEasy(), EASY = ['dashboard', 'attendance', 'students', 'enroll', 'finance', 'shop', 'books', 'cloud'];
