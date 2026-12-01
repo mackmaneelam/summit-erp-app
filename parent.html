@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตารางเรียนของน้อง · Summit English Academy</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--ink:#16213a;--muted:#5b6478;--line:#d9dee8;--accent:#2f5be0;--bg:#f4f6fb;--ok:#1d9b74;--err:#c8382f;--warn:#b45309}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Sarabun","Noto Sans Thai",Segoe UI,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+.langs{display:flex;justify-content:flex-end;margin-bottom:6px}.langs button{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;background:#fff;color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.langs button:first-child{border-radius:999px 0 0 999px}.langs button:last-child{border-radius:0 999px 999px 0}.langs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+header{text-align:center;margin:4px 0 14px}header h1{font-size:24px;margin:0}header p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}.card h2{font-size:16px;margin:0 0 8px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #eef0f5}.row:first-of-type{border-top:0}
+.big{font-size:20px;font-weight:700}.ok{color:var(--ok)}.warn{color:var(--warn)}.err{color:var(--err)}.muted{color:var(--muted);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;background:#eef2ff;color:var(--accent);margin-left:4px}.tag.off{background:#fde8e7;color:var(--err)}
+.off-row{opacity:.6;text-decoration:line-through}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}.sum div{background:#f7f8fc;border-radius:10px;padding:8px;text-align:center}.sum b{display:block;font-size:20px}
+.center{text-align:center;padding:40px 16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langs"><button type="button" data-l="th">ไทย</button><button type="button" data-l="en">EN</button><button type="button" data-l="both">ไทย/EN</button></div>
+  <div id="app"><div class="card center muted" data-t="loading"></div></div>
+</div>
+<script type="module">
+const CFG = { apiKey: 'AIzaSyCJifFL1CmnBT-w7HMlvvX_60MsotaJqno', authDomain: 'summit-erp-29937.firebaseapp.com', projectId: 'summit-erp-29937', appId: '1:567051153300:web:9229122f2667466c712981' };
+const V = '12.18.0';
+const T = {
+  loading: ['กำลังโหลด…', 'Loading…'], bad: ['ลิงก์นี้ไม่ถูกต้อง หรือถูกยกเลิกแล้ว กรุณาขอลิงก์ใหม่จากครูทาง LINE', 'This link is not valid or has been replaced. Please ask the teacher for a new one on LINE.'],
+  fail: ['โหลดข้อมูลไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่', 'Could not load. Check your internet and try again.'],
+  student: ['น้อง', ''], code: ['รหัสนักเรียน', 'Student code'], asOf: ['ข้อมูล ณ วันที่', 'Updated'],
+  todo: ['สิ่งที่ต้องทำ', 'To do'], due: ['ยอดที่ต้องชำระ', 'Amount due'], nothingDue: ['ไม่มียอดค้างชำระ', 'Nothing to pay'],
+  renew: ['ต่อเรียนเดือน {m}', 'Book {m}'], renewBy: ['ภายในวันที่ {d}', 'by {d}'], renewed: ['ต่อแล้ว ✓', 'Booked ✓'], notYet: ['ยังไม่ต่อ', 'Not yet'], late: ['เลยกำหนดแล้ว ติดต่อครู', 'Past the date — contact the teacher'],
+  plans: ['คาบเรียนที่เหลือ', 'Classes left'], left: ['เหลือ {n} ครั้ง', '{n} left'], of: ['จาก {n} ครั้ง', 'of {n}'], lastDay: ['เรียนครั้งสุดท้าย {d}', 'Last class {d}'],
+  kMonth: ['รายเดือน {m}', 'Monthly · {m}'], kPack: ['แพ็กเกจ', 'Package'], kSpan: ['ช่วง {a} – {b}', '{a} – {b}'], noPlan: ['ยังไม่มีคอร์สที่กำลังเรียน', 'No active course'],
+  up: ['ตารางเรียนที่จะถึง (5 สัปดาห์)', 'Coming classes (5 weeks)'], noUp: ['ยังไม่มีคาบเรียนที่จะถึง', 'No classes booked yet'], mk: ['เรียนแทน', 'make-up'], off: ['งดเรียน', 'cancelled'], room: ['ห้อง', 'Room'],
+  att: ['ประวัติการมาเรียน (2 เดือนล่าสุด)', 'Attendance (last 2 months)'], present: ['มา', 'Present'], late2: ['มาสาย', 'Late'], absent: ['ขาด', 'Absent'], leave: ['ลา', 'Leave'], noAtt: ['ยังไม่มีการเช็กชื่อ', 'No records yet'],
+  help: ['สอบถามหรือแจ้งลา ติดต่อครูทาง LINE ของโรงเรียนได้เลยครับ', 'Questions or leave requests: message the school on LINE.'], keep: ['ลิงก์นี้สำหรับครอบครัวของน้องเท่านั้น กรุณาอย่าส่งต่อ', 'This link is for your family only — please do not share it.']
+};
+let L = (() => { try { return localStorage.getItem('sea_reg_lang') || 'th'; } catch (e) { return 'th'; } })();
+const tx = (k, p) => { const v = T[k] || [k, k]; let s = L === 'en' ? v[1] : L === 'both' && v[1] && v[0] !== v[1] ? v[0] + ' / ' + v[1] : v[0];
+  Object.keys(p || {}).forEach(x => { s = s.split('{' + x + '}').join(p[x]); }); return s; };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const dt = (iso, opt) => { const d = new Date(iso + 'T12:00:00'); if (isNaN(d)) return iso || ''; const th = d.toLocaleDateString('th-TH', opt), en = d.toLocaleDateString('en-GB', opt); return L === 'en' ? en : L === 'both' ? th + ' / ' + en : th; };
+const dayD = iso => dt(iso, { weekday: 'short', day: 'numeric', month: 'short' }), fullD = iso => dt(iso, { day: 'numeric', month: 'short', year: 'numeric' }), monthL = m => dt(m + '-01', { month: 'long', year: 'numeric' });
+const baht = n => '฿' + Number(n || 0).toLocaleString('th-TH', { maximumFractionDigits: 2 });
+let data = null, state = 'loading';
+function view() {
+  document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+  document.documentElement.lang = L === 'en' ? 'en' : 'th';
+  const app = document.getElementById('app');
+  if (state !== 'ok') { app.innerHTML = `<div class="card center ${state === 'loading' ? 'muted' : 'err'}">${esc(tx(state === 'loading' ? 'loading' : state))}</div>`; return; }
+  const x = data, td = x.asOf;
+  const renew = x.renew ? `<div class="row"><span>${esc(tx('renew', { m: monthL(x.renew.m) }))}<br><span class="muted">${esc(tx('renewBy', { d: fullD(x.renew.by) }))}</span></span>
+      <b class="${x.renew.done ? 'ok' : td > x.renew.by ? 'err' : 'warn'}">${esc(x.renew.done ? tx('renewed') : td > x.renew.by ? tx('late') : tx('notYet'))}</b></div>` : '';
+  const plans = (x.plans || []).map(p => `<div class="row"><span>${esc(p.k === 'pack' ? tx('kPack') : p.k === 'span' ? tx('kSpan', { a: fullD(p.from), b: fullD(p.to) }) : tx('kMonth', { m: monthL(p.m) }))}<br><span class="muted">${esc(tx('lastDay', { d: fullD(p.to) }))}</span></span>
+      <span style="text-align:right"><b class="big ${p.left <= 2 ? 'warn' : ''}">${esc(tx('left', { n: p.left }))}</b><br><span class="muted">${esc(tx('of', { n: p.n }))}</span></span></div>`).join('') || `<p class="muted">${esc(tx('noPlan'))}</p>`;
+  const up = (x.up || []).map(c => `<div class="row ${c.off ? 'off-row' : ''}"><span><b>${esc(dayD(c.d))}</b>${c.mk ? `<span class="tag">${esc(tx('mk'))}</span>` : ''}${c.off ? `<span class="tag off">${esc(tx('off'))}</span>` : ''}</span><span style="text-align:right">${esc(c.s)}–${esc(c.e)}<br><span class="muted">${esc(c.c)}${c.r ? ' · ' + esc(c.r) : ''}</span></span></div>`).join('') || `<p class="muted">${esc(tx('noUp'))}</p>`;
+  const cnt = k => (x.att || []).filter(a => a.st === k).length;
+  const lab = st => tx(st === 'present' ? 'present' : st === 'late' ? 'late2' : st === 'absent' ? 'absent' : st === 'leave' ? 'leave' : st);
+  const att = (x.att || []).length ? `<div class="sum"><div><b class="ok">${cnt('present') + cnt('late')}</b>${esc(tx('present'))}</div><div><b class="err">${cnt('absent')}</b>${esc(tx('absent'))}</div><div><b class="warn">${cnt('leave')}</b>${esc(tx('leave'))}</div></div>`
+    + x.att.map(a => `<div class="row"><span>${esc(dayD(a.d))} <span class="muted">${esc(a.c)}</span></span><b class="${a.st === 'absent' ? 'err' : a.st === 'leave' ? 'warn' : 'ok'}">${esc(lab(a.st))}</b></div>`).join('') : `<p class="muted">${esc(tx('noAtt'))}</p>`;
+  app.innerHTML = `<header><h1>${esc(L === 'en' ? '' : tx('student'))}${L === 'en' ? '' : ' '}${esc(x.nick)}</h1><p>${esc(tx('code'))} ${esc(x.code)} · ${esc(x.school)}</p><p class="muted">${esc(tx('asOf'))} ${esc(fullD(x.asOf))}</p></header>
+    <div class="card"><h2>📌 ${esc(tx('todo'))}</h2><div class="row"><span>${esc(tx('due'))}</span><b class="${x.due > 0 ? 'err big' : 'ok'}">${x.due > 0 ? baht(x.due) : esc(tx('nothingDue'))}</b></div>${renew}</div>
+    <div class="card"><h2>🎟 ${esc(tx('plans'))}</h2>${plans}</div>
+    <div class="card"><h2>📅 ${esc(tx('up'))}</h2>${up}</div>
+    <div class="card"><h2>✅ ${esc(tx('att'))}</h2>${att}</div>
+    <p class="muted" style="text-align:center">${esc(tx('help'))}<br>🔒 ${esc(tx('keep'))}</p>`;
+}
+document.querySelector('.langs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; L = b.dataset.l; try { localStorage.setItem('sea_reg_lang', L); } catch (er) { /* ignore */ } view(); });
+view();
+const key = new URLSearchParams(location.search).get('k') || '';
+if (!/^[A-Za-z0-9]{20,40}$/.test(key)) { state = 'bad'; view(); }
+else {
+  try {
+    const [{ initializeApp }, fs] = await Promise.all([import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`), import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`)]);
+    const snap = await fs.getDoc(fs.doc(fs.getFirestore(initializeApp(CFG)), 'schools', 'sea', 'portal', key));
+    if (snap.exists()) { data = snap.data(); state = 'ok'; } else state = 'bad';
+  } catch (e) { state = e && e.code === 'permission-denied' ? 'bad' : 'fail'; }
+  view();
+}
+</script>
+</body>
+</html>
