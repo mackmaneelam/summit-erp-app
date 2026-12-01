@@ -177,7 +177,7 @@ body.printing.pr-wb .main>#view>*:not(#wb-print){display:none!important}
 </style>
 </head>
 <body>
-<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.67</small></div><nav id="nav"></nav></aside>
+<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.68</small></div><nav id="nav"></nav></aside>
 <main class="main">
   <div class="head"><div><h1 id="title"></h1><div class="muted tiny" id="sub"></div></div>
     <div class="r"><div class="qs noprint"><input id="qs" type="search" autocomplete="off"><div class="qs-r" id="qsr" hidden></div></div><span class="tag labtag" id="lab"></span><div class="langsw" id="lang" role="group" aria-label="Language / ภาษา"></div></div></div>
@@ -3189,7 +3189,7 @@ const QR = (function () {
 })();
 window.SummitQR = QR;
 
-/* SUMMIT School ERP NEXT v0.67 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
+/* SUMMIT School ERP NEXT v0.68 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
 /* v0.49 ease-of-use texts */
 Object.assign(window.SummitI18n, {
   em_easy: ['โหมดง่าย', 'Simple mode'], em_full: ['โหมดเต็ม', 'Full mode'], em_toFull: ['แสดงทุกเมนู (โหมดเต็ม)', 'Show all menus (full mode)'], em_toEasy: ['กลับโหมดง่าย', 'Back to simple mode'],
@@ -3645,11 +3645,11 @@ Object.assign(window.SummitI18n, {
   ai_txVat: ['รายรับใกล้เกณฑ์ VAT 1.8 ล้าน — ตรวจใบอนุญาตโรงเรียน', 'Income near the ฿1.8M VAT level — check the school licence'],
   err_noPayee: ['เลือกผู้รับเงิน', 'Pick a payee'], err_badWht: ['ภาษีที่หักต้องเป็น 0 ถึงจำนวนเงินที่จ่าย', 'Tax must be between 0 and the amount paid'],
   err_taxIdLen: ['เลขประจำตัวผู้เสียภาษีต้องมี 13 หลัก', 'Tax ID must have 13 digits'], err_badKind: ['เลือกประเภทผู้รับเงิน', 'Pick a payee type'], err_nameRequired: ['กรอกชื่อ', 'Enter a name'],
-  li_title: ['สลิปจาก LINE รอจับคู่', 'Slips from LINE to match'], li_hint: ['ผู้ปกครองส่งสลิปเข้า LINE OA แล้วมาอยู่ที่นี่ · เลือกนักเรียน แล้วกด "รับเงิน" ระบบจะแนบสลิปให้ในใบเสร็จเอง', 'Parents sent these to the LINE OA · pick the student, then "Receive" — the slip is attached to the receipt'], li_pickStu: ['— เลือกนักเรียน —', '— pick a student —'], li_linked: ['ผูกกับ', 'Linked to'], li_noLink: ['ยังไม่ผูกนักเรียน', 'Not linked yet'], li_pay: ['รับเงิน', 'Receive'], li_owe: ['ค้าง', 'due'], li_noDue: ['ไม่มียอดค้าง — ถ้าไม่ต้องทำอะไร กด "จัดการแล้ว"', 'Nothing due — press "Done" if nothing to do'], li_done: ['จัดการแล้ว (ซ่อน)', 'Done (hide)'], li_doneQ: ['ซ่อนสลิปนี้ออกจากรายการ? (รูปยังอยู่ใน Google Drive)', 'Hide this slip? (the picture stays in Google Drive)'], li_drive: ['เปิดรูปใน Google Drive', 'Open in Google Drive'], li_rules: ['ยังอ่านสลิปจาก LINE ไม่ได้ — ต้องอัปเดตกฎสิทธิ์ใน Firebase', 'Cannot read LINE slips yet — update the Firestore rules'], cl_teacherNo: ['บัญชีครูแก้ส่วนนี้ไม่ได้ (เช็กชื่อได้อย่างเดียว)', 'Teacher accounts cannot change this (attendance only)'], cl_adminNo: ['บัญชีแอดมินแก้ตั้งค่า ภาษี หรือบัญชี/รายจ่ายไม่ได้ — ให้เจ้าของทำ', 'Admin accounts cannot change settings, tax or accounts — ask the owner'], tx_saved: ['บันทึกแล้ว — ภาษีที่หัก {a}', 'Saved — tax withheld {a}'], tx_warnCheck: ['บันทึกแล้ว แต่เลข 13 หลักอาจพิมพ์ผิด (เลขตรวจสอบไม่ตรง) — ตรวจกับบัตรอีกครั้ง', 'Saved, but the 13-digit number may be mistyped (check digit) — compare with the card'],
+  ap_title: ['ข้อมูลจากฟอร์มผู้ปกครอง', 'Forms from parents'], ap_copyLink: ['คัดลอกลิงก์ฟอร์ม', 'Copy form link'], ap_open: ['เปิดดูฟอร์ม', 'Open form'], ap_copyMsg: ['คัดลอกข้อความ', 'Copy message'], ap_empty: ['ยังไม่มีข้อมูลใหม่ · ส่งลิงก์ฟอร์มให้ผู้ปกครองทาง LINE ได้เลย', 'Nothing new · send the form link to parents on LINE'], ap_rules: ['ยังอ่านข้อมูลฟอร์มไม่ได้ — ต้องอัปเดตกฎสิทธิ์ใน Firebase', 'Cannot read forms yet — update the Firestore rules'], ap_tNew: ['สมัครใหม่', 'New'], ap_tUpdate: ['นักเรียนเดิม · อัปเดตข้อมูล', 'Current student · update'], ap_doUpdate: ['อัปเดตข้อมูลให้นักเรียนคนนี้', 'Update this student'], ap_toLead: ['เพิ่มเป็นผู้สนใจ', 'Add as lead'], ap_toStudent: ['รับเป็นนักเรียนเลย', 'Make a student now'], ap_doneQ: ['ซ่อนข้อมูลนี้โดยไม่บันทึกอะไร?', 'Hide this form without saving anything?'], ap_leadOk: ['เพิ่มเป็นผู้สนใจแล้ว', 'Added as a lead'], ap_stuOk: ['เพิ่มนักเรียนแล้ว รหัส {c}', 'Student added, code {c}'], ap_dupGo: ['ยังต้องการเพิ่มเป็นนักเรียนใหม่อยู่ไหม?', 'Add as a new student anyway?'], ap_updQ: ['อัปเดตข้อมูลผู้ปกครองของ {n} ({c}) ตามฟอร์มนี้?', 'Update {n} ({c}) with this form?'], ap_codeMsg: ['สวัสดีครับ รหัสนักเรียนของน้อง {n} คือ {c} ครับ เก็บไว้ใช้ติดต่อโรงเรียนได้เลยครับ 🙏', 'Hello, the student code for {n} is {c}.'], src_form: ['ฟอร์มออนไลน์', 'Online form'], li_title: ['สลิปจาก LINE รอจับคู่', 'Slips from LINE to match'], li_hint: ['ผู้ปกครองส่งสลิปเข้า LINE OA แล้วมาอยู่ที่นี่ · เลือกนักเรียน แล้วกด "รับเงิน" ระบบจะแนบสลิปให้ในใบเสร็จเอง', 'Parents sent these to the LINE OA · pick the student, then "Receive" — the slip is attached to the receipt'], li_pickStu: ['— เลือกนักเรียน —', '— pick a student —'], li_linked: ['ผูกกับ', 'Linked to'], li_noLink: ['ยังไม่ผูกนักเรียน', 'Not linked yet'], li_pay: ['รับเงิน', 'Receive'], li_owe: ['ค้าง', 'due'], li_noDue: ['ไม่มียอดค้าง — ถ้าไม่ต้องทำอะไร กด "จัดการแล้ว"', 'Nothing due — press "Done" if nothing to do'], li_done: ['จัดการแล้ว (ซ่อน)', 'Done (hide)'], li_doneQ: ['ซ่อนสลิปนี้ออกจากรายการ? (รูปยังอยู่ใน Google Drive)', 'Hide this slip? (the picture stays in Google Drive)'], li_drive: ['เปิดรูปใน Google Drive', 'Open in Google Drive'], li_rules: ['ยังอ่านสลิปจาก LINE ไม่ได้ — ต้องอัปเดตกฎสิทธิ์ใน Firebase', 'Cannot read LINE slips yet — update the Firestore rules'], cl_teacherNo: ['บัญชีครูแก้ส่วนนี้ไม่ได้ (เช็กชื่อได้อย่างเดียว)', 'Teacher accounts cannot change this (attendance only)'], cl_adminNo: ['บัญชีแอดมินแก้ตั้งค่า ภาษี หรือบัญชี/รายจ่ายไม่ได้ — ให้เจ้าของทำ', 'Admin accounts cannot change settings, tax or accounts — ask the owner'], tx_saved: ['บันทึกแล้ว — ภาษีที่หัก {a}', 'Saved — tax withheld {a}'], tx_warnCheck: ['บันทึกแล้ว แต่เลข 13 หลักอาจพิมพ์ผิด (เลขตรวจสอบไม่ตรง) — ตรวจกับบัตรอีกครั้ง', 'Saved, but the 13-digit number may be mistyped (check digit) — compare with the card'],
   tx_voidQ: ['ยกเลิกรายการจ่ายนี้? (รายจ่ายที่ผูกไว้จะถูกยกเลิกด้วย) เหตุผล', 'Void this payment? (its linked expense is voided too) Reason'],
   rc_taxId: ['เลขประจำตัวผู้เสียภาษี', 'Tax ID'], rc_vatEx: ['ค่าเรียนได้รับยกเว้นภาษีมูลค่าเพิ่ม', 'Tuition is VAT-exempt'], rc_words: ['จำนวนเงิน (ตัวอักษร)', 'Amount in words']
 });
-/* SUMMIT School ERP NEXT v0.67 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
+/* SUMMIT School ERP NEXT v0.68 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
  * The app keeps working from localStorage exactly as before; this layer copies the data to Firestore and back.
  * Data is split into "parts" so roles can be enforced by Firestore Security Rules:
  *   settings (owner writes) · people · classes · money · misc (owner+admin) · acct (owner only) · att (everyone) · tview (teacher-safe copy).
@@ -3691,7 +3691,7 @@ window.SummitCloud = (function () {
   const CH = 250000; // characters per Firestore document (≤ ~750 KB even if every character is Thai)
   const PKEY = 'summit_next_cloud';
 
-  let H = null, fb = null, user = null, role = null, linked = false, inbox = [], inboxErr = '', base = { parts: {} }, unsub = [], tm = null, retryT = null, myRev = {};
+  let H = null, fb = null, user = null, role = null, linked = false, inbox = [], inboxErr = '', apps = [], appsErr = '', base = { parts: {} }, unsub = [], tm = null, retryT = null, myRev = {};
   const st = { phase: 'loading', err: '', lastSync: null, pending: false, needUpload: false, choice: null, verify: null, users: null, hist: null, busy: '', sdk: '' };
   let P = (() => { try { return JSON.parse(localStorage.getItem(PKEY)) || {}; } catch (e) { return {}; } })();
   if (!P.dev) P.dev = Math.random().toString(36).slice(2, 10);
@@ -3871,7 +3871,7 @@ window.SummitCloud = (function () {
     base.parts[p] = { rev: h.rev, json: rj }; await saveBase();
     st.lastSync = new Date(); if (p !== 'tview' || role === 'teacher') H.commit(); refresh();
   }
-  function stopListeners() { linked = false; inbox = []; unsub.forEach(u => { try { u(); } catch (e) { /* ignore */ } }); unsub = []; }
+  function stopListeners() { linked = false; inbox = []; apps = []; unsub.forEach(u => { try { u(); } catch (e) { /* ignore */ } }); unsub = []; }
   function startListeners() {
     stopListeners(); linked = true;
     ACCESS[role].read.forEach(p => unsub.push(fb.fs.onSnapshot(hdrRef(p), { includeMetadataChanges: false }, snap => enqueue(() => onRemote(p, snap)), e => fail(e))));
@@ -3882,6 +3882,10 @@ window.SummitCloud = (function () {
       const qy = fb.fs.query(fb.fs.collection(fb.db, 'schools', SCHOOL, 'inbox'), fb.fs.where('status', '==', 'new'));
       unsub.push(fb.fs.onSnapshot(qy, snap => { inbox = snap.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((a, b) => String(b.at).localeCompare(String(a.at))); inboxErr = ''; refresh(); },
         e => { inbox = []; inboxErr = (e && e.code) || 'error'; refresh(); }));
+      // v0.68 forms parents filled in on register.html
+      const qa = fb.fs.query(fb.fs.collection(fb.db, 'schools', SCHOOL, 'applications'), fb.fs.where('status', '==', 'new'));
+      unsub.push(fb.fs.onSnapshot(qa, snap => { apps = snap.docs.map(d => { const x = d.data(); return Object.assign({ id: d.id }, x, { at: x.at && x.at.toDate ? x.at.toDate().toISOString() : String(x.at || '') }); }).sort((a, b) => String(b.at).localeCompare(String(a.at))); appsErr = ''; refresh(); },
+        e => { apps = []; appsErr = (e && e.code) || 'error'; refresh(); }));
     }
   }
 
@@ -4134,7 +4138,8 @@ window.SummitCloud = (function () {
     homePage: () => (role === 'teacher' ? 'attendance' : 'dashboard'),
     teacherCan: act => TEACHER_ACTS.includes(act),
     /** JSON of the data this role cannot change (admin: settings except language, tax and accounting); '' for the owner or local mode. */
-    inbox: () => inbox, inboxErr: () => inboxErr,
+    inbox: () => inbox, inboxErr: () => inboxErr, apps: () => apps, appsErr: () => appsErr, staffOnline: () => !!user && (role === 'owner' || role === 'admin'),
+    appDone: (id, how) => { if (fb && user) fb.fs.updateDoc(fb.fs.doc(fb.db, 'schools', SCHOOL, 'applications', id), { status: 'done', how: how || '', doneAt: new Date().toISOString(), doneBy: user.uid }).catch(e => fail(e)); },
     inboxDone: id => { if (fb && user) fb.fs.updateDoc(fb.fs.doc(fb.db, 'schools', SCHOOL, 'inbox', id), { status: 'done', doneAt: new Date().toISOString(), doneBy: user.uid }).catch(e => fail(e)); },
     lockedSnap: S => { if (role !== 'admin') return ''; const o = partOf(S, 'acct'); o.settings = Object.assign({}, S.settings, { lang: null, defaultKind: null, attStart: null }); return J(o); },
     _test: { merge3, mergeArr, split, buildTview, partOf, keysOf }
@@ -5396,6 +5401,41 @@ window.SummitCloud = (function () {
   }
   /* ---- Leads / trials ---- */
   const SRC = ['walkin', 'facebook', 'line', 'tiktok', 'friend', 'sign', 'other'];
+  /** v0.68 forms parents send from register.html (new students and updates for current ones). Nothing changes until the owner/admin presses a button. */
+  const AP_DAY = { mon: 'จ', tue: 'อ', wed: 'พ', thu: 'พฤ', fri: 'ศ', sat: 'ส', sun: 'อา' };
+  function gradeLevel(g) {
+    g = String(g || ''); if (/อนุบาล/.test(g)) return 'PRE'; const m = /([ปม])\.(\d)/.exec(g);
+    if (m) return m[1] === 'ป' ? (+m[2] <= 3 ? 'P13' : 'P46') : (+m[2] <= 3 ? 'M13' : 'M46');
+    return /มหาวิทยาลัย/.test(g) ? 'UNI' : /ผู้ใหญ่/.test(g) ? 'ADULT' : 'P13';
+  }
+  const apExtra = x => [x.grade && 'ชั้น ' + x.grade, x.schoolName && 'โรงเรียน ' + x.schoolName, x.birthDate && 'เกิด ' + x.birthDate, x.lineId && 'LINE: ' + x.lineId,
+    (x.days || []).length && 'สะดวก: ' + x.days.map(d => AP_DAY[d] || d).join(',') + (x.timeNote ? ' ' + x.timeNote : ''), x.address && 'ที่อยู่: ' + x.address,
+    x.photoConsent ? 'ยินยอมใช้รูป' : 'ไม่ยินยอมใช้รูป', x.note && 'ข้อความ: ' + x.note].filter(Boolean).join(' · ');
+  const apMsg = st => t('ap_codeMsg', { n: st.nickname || st.name, c: st.code });
+  function apMatch(x) {
+    const ph = String(x.phone || '').replace(/\D/g, ''), nk = String(x.nickname || '').trim().toLowerCase(), nm = String(x.childName || '').trim().toLowerCase();
+    return S.students.filter(st => (ph && String(st.parentPhone || '').replace(/\D/g, '') === ph) || (nk && String(st.nickname || '').toLowerCase() === nk) || (nm && String(st.name || '').toLowerCase() === nm));
+  }
+  function appsCard() {
+    if (!CL.staffOnline()) return '';
+    const list = CL.apps(), u = ui.leads; u.apPick = u.apPick || {};
+    const link = location.origin + location.pathname.replace(/[^/]*$/, '') + 'register.html';
+    const head = `<div class="spaced"><h3>📝 ${t('ap_title')}${list.length ? ' (' + list.length + ')' : ''}</h3><div class="flex"><button class="btn sm" data-act="copyText" data-txt="${esc(link)}">🔗 ${t('ap_copyLink')}</button><a class="btn sm" href="${esc(link)}" target="_blank" rel="noopener">${t('ap_open')}</a></div></div>`;
+    const msg = u.apMsg ? `<div class="alert info"><div class="spaced"><span>${esc(u.apMsg)}</span><span class="flex"><button class="btn sm primary" data-act="copyText" data-txt="${esc(u.apMsg)}">📋 ${t('ap_copyMsg')}</button><button class="btn sm" data-act="apMsgClose">${t('close')}</button></span></div></div>` : '';
+    if (!list.length) return `<div class="card">${head}<p class="note">${CL.appsErr() === 'permission-denied' ? t('ap_rules') : t('ap_empty')}</p>${msg}</div>`;
+    return `<div class="card">${head}${msg}${list.map(x => {
+      const lv = gradeLevel(x.grade), cands = apMatch(x), pick = u.apPick[x.id] || (x.type === 'update' && cands.length === 1 ? cands[0].id : '');
+      if (pick && !u.apPick[x.id]) u.apPick[x.id] = pick;
+      const opts = [['', t('li_pickStu')]].concat(cands.map(st => [st.id, '★ ' + (st.nickname || st.name) + ' · ' + st.code]), S.students.filter(st => !cands.includes(st)).map(st => [st.id, (st.nickname || st.name) + ' · ' + st.code]));
+      return `<div class="li-row" style="grid-template-columns:1fr"><div>
+        <span class="tag ${x.type === 'update' ? '' : 'b-approved'}">${x.type === 'update' ? t('ap_tUpdate') : t('ap_tNew')}</span> <b>${esc(x.childName)}</b> (${esc(x.nickname)}) · ${esc(t('lv_' + lv))} <span class="tiny muted">${fmtTs(x.at)}</span><br>
+        <span class="tiny">👤 ${esc(x.parentName)} · 📞 ${esc(x.phone)}</span><br><span class="tiny muted">${esc(apExtra(x))}</span>
+        ${x.type === 'update' ? `<div style="margin:6px 0">${sel('leads.apPick.' + x.id, opts)}</div>` : ''}
+        <div class="flex wrap" style="margin-top:6px">${x.type === 'update'
+          ? `<button class="btn sm primary" data-act="apUpdate" data-id="${esc(x.id)}" ${pick ? '' : 'disabled'}>${t('ap_doUpdate')}</button>`
+          : `<button class="btn sm" data-act="apLead" data-id="${esc(x.id)}">☎ ${t('ap_toLead')}</button><button class="btn sm primary" data-act="apStudent" data-id="${esc(x.id)}">☺ ${t('ap_toStudent')}</button>`}
+          <button class="btn sm" data-act="apDone" data-id="${esc(x.id)}">✓ ${t('li_done')}</button></div></div></div>`; }).join('')}</div>`;
+  }
   pages.leads = () => {
     const u = ui.leads, f = u.f, td = today(), m = td.slice(0, 7), fn = E.leadFunnel(S, m), fnAll = E.leadFunnel(S);
     const open = l => !['enrolled', 'lost'].includes(l.status);
@@ -5404,7 +5444,7 @@ window.SummitCloud = (function () {
     const tr = u.trial ? (S.leads || []).find(x => x.id === u.trial.id) : null;
     const lvGroups = tr ? S.groups.filter(g => g.active && g.level === tr.level) : [];
     const b = (act, id, lab, cls) => `<button class="btn sm ${cls || ''}" data-act="${act}" data-id="${id}">${lab}</button>`;
-    return `<div class="card"><h3>☎ ${t('ld_title')}</h3><div class="alert info">${t('ld_funnel', { a: fn.total, b: fn.contacted, c: fn.trial, d: fn.enrolled, p: fn.total ? Math.round(fn.enrolled * 100 / fn.total) : 0 })}</div>
+    return appsCard() + `<div class="card"><h3>☎ ${t('ld_title')}</h3><div class="alert info">${t('ld_funnel', { a: fn.total, b: fn.contacted, c: fn.trial, d: fn.enrolled, p: fn.total ? Math.round(fn.enrolled * 100 / fn.total) : 0 })}</div>
       <div class="fields">${fld(t('ld_name'), `<input data-bind="leads.f.name" value="${esc(f.name || '')}">`)}${fld(t('s_nick'), `<input data-bind="leads.f.nickname" value="${esc(f.nickname || '')}">`)}
         ${fld(t('ld_parent'), `<input data-bind="leads.f.parentName" value="${esc(f.parentName || '')}">`)}${fld(t('s_phone'), `<input data-bind="leads.f.phone" inputmode="tel" value="${esc(f.phone || '')}">`)}
         ${fld(t('level'), sel('leads.f.level', levels()))}${fld(t('ld_source'), `<select data-bind="leads.f.source">${SRC.map(x => `<option value="${x}" ${f.source === x ? 'selected' : ''}>${t('src_' + x)}</option>`).join('')}</select>`)}
@@ -6461,6 +6501,26 @@ window.SummitCloud = (function () {
     // finance
     savePay: () => { const u = ui.finance; const r = E.recordPayment(S, { enrollmentId: u.payFor, ...u.pay }, today()); if (r.ok) { save(); u.payFor = null; u.receipt = r.payment.id; if (u.lineInbox) { CL.inboxDone(u.lineInbox); u.lineInbox = null; } if (u.slipPending && r.payment.method !== 'cash') attachSlip(r.payment.id, u.slipPending); u.slipPending = null; toast(r.heldForRequest ? t('w_held2') : r.toWallet > 0 ? t('w_toWallet', { a: money(r.toWallet) }) : t('saved')); } else u.payErr = r.errors; },
     closePay: () => { ui.finance.payFor = null; ui.finance.slipPending = null; ui.finance.lineInbox = null; },
+    apMsgClose: () => { ui.leads.apMsg = ''; },
+    apDone: d => { if (confirm(t('ap_doneQ'))) CL.appDone(d.id, 'hidden'); },
+    apLead: d => { const x = CL.apps().find(v => v.id === d.id); if (!x) return;
+      const r = E.addLead(S, { name: x.childName, nickname: x.nickname, parentName: x.parentName, phone: x.phone, level: gradeLevel(x.grade), source: 'form', note: apExtra(x) }, today());
+      if (r.ok) { save(); CL.appDone(x.id, 'lead:' + r.lead.id); toast(t('ap_leadOk')); } },
+    apStudent: d => { const x = CL.apps().find(v => v.id === d.id); if (!x) return;
+      const du = E.findDuplicates ? E.findDuplicates(S, { name: x.childName, nickname: x.nickname, parentPhone: x.phone }) : [];
+      if (du.length && !confirm(t('du_warn', { n: du.map(v => v.name + ' (' + v.code + ')').join(', ') }) + '\n\n' + t('ap_dupGo'))) return;
+      const r = E.addLead(S, { name: x.childName, nickname: x.nickname, parentName: x.parentName, phone: x.phone, level: gradeLevel(x.grade), source: 'form', note: apExtra(x) }, today()); if (!r.ok) return;
+      const c = E.convertLead(S, r.lead.id, today()); if (!c.ok) return; const st = STU(c.studentId);
+      Object.assign(st, { lineId: x.lineId || st.lineId || '', schoolName: x.schoolName || st.schoolName || '', address: x.address || st.address || '', note: apExtra(x).slice(0, 300) });
+      if (/^\d{4}-\d{2}-\d{2}$/.test(x.birthDate || '') && x.birthDate < today()) st.birthDate = x.birthDate;
+      save(); CL.appDone(x.id, 'student:' + st.id); ui.leads.apMsg = apMsg(st); toast(t('ap_stuOk', { c: st.code })); },
+    apUpdate: d => { const x = CL.apps().find(v => v.id === d.id), st = x && STU(ui.leads.apPick[x.id]); if (!x || !st || !st.id) return;
+      if (!confirm(t('ap_updQ', { n: st.nickname || st.name, c: st.code }))) return;
+      if (x.parentName) st.parentName = x.parentName; if (/^[0-9+]{9,15}$/.test(x.phone || '')) st.parentPhone = x.phone;
+      ['lineId', 'schoolName', 'address'].forEach(k => { if (x[k]) st[k] = x[k]; }); if (!st.nickname && x.nickname) st.nickname = x.nickname;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(x.birthDate || '') && x.birthDate < today()) st.birthDate = x.birthDate;
+      st.photoConsent = !!x.photoConsent; st.pdpaConsentAt = today();
+      save(); CL.appDone(x.id, 'update:' + st.id); ui.leads.apMsg = apMsg(st); toast(t('saved')); },
     liZoom: d => { ui.finance.liZoom = d.id || null; window.scrollTo(0, 0); },
     liDone: d => { if (confirm(t('li_doneQ'))) CL.inboxDone(d.id); },
     liPay: d => { const x = CL.inbox().find(v => v.id === d.id); if (!x) return; A.payReq({ id: d.e }); ui.finance.lineInbox = x.id; ui.finance.slipPending = null;
@@ -6704,7 +6764,7 @@ window.SummitCloud = (function () {
     document.documentElement.lang = lang() ? 'en' : 'th';
     applyTheme();
     const hid = (PREF.hideNav || []).filter(p => !['dashboard', 'settings'].includes(p));
-    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.67</small>`;
+    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.68</small>`;
     const ai = allActions(), cnt = keys => ai.filter(i => keys.includes(i.key)).reduce((a, i) => a + i.n, 0), urgent = keys => ai.some(i => keys.includes(i.key) && i.sev === 3);
     const BADGE = { enroll: ['pending', 'review', 'offerSoon'], attendance: ['attendance'], leads: ['leadsNew', 'trialFollow', 'trialMoved', 'trialToday'], finance: ['overdue', 'refundLeft'], tax: ['txWht', 'txSso', 'txCert', 'txPnd1k', 'txPnd50', 'txPnd51', 'txVat', 'txSetup', 'txClose'], books: ['bkUnpaid', 'bkAccrOld', 'bkReview'] };
     const easy = isEasy(), EASY = ['dashboard', 'attendance', 'students', 'enroll', 'finance', 'shop', 'books', 'cloud'];

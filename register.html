@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ลงทะเบียนนักเรียน · Summit English Academy</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#16213a;--muted:#5b6478;--line:#d9dee8;--accent:#2f5be0;--bg:#f4f6fb;--ok:#1d9b74;--err:#c8382f}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Sarabun","Noto Sans Thai",Segoe UI,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:18px 14px 40px}
+header{text-align:center;margin:8px 0 16px}header h1{font-size:22px;margin:0}header p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 10px}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}label .req{color:var(--err)}label small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label{margin:0;border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;font-weight:600;text-align:center}
+.seg input{display:none}.seg input:checked+span{color:var(--accent)}.seg label:has(input:checked){border-color:var(--accent);background:#eef2ff}
+.days{display:flex;flex-wrap:wrap;gap:6px}.days label{margin:0;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:600;cursor:pointer}
+.days input{display:none}.days label:has(input:checked){border-color:var(--accent);background:#eef2ff;color:var(--accent)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}.check input{margin-top:4px;width:18px;height:18px;flex:none}
+.consent{font-size:13px;color:var(--muted);background:#f7f8fc;border-radius:10px;padding:10px 12px;margin:8px 0}
+button{width:100%;font:inherit;font-weight:700;font-size:17px;padding:14px;border:0;border-radius:12px;background:var(--accent);color:#fff;cursor:pointer}button:disabled{opacity:.6}
+.err{color:var(--err);font-size:14px;margin-top:8px}.hp{position:absolute;left:-9999px}
+.done{text-align:center;padding:30px 16px}.done .big{font-size:52px}.done h2{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>📝 ลงทะเบียนนักเรียน</h1><p>Summit English Academy · ชัยนาท</p></header>
+
+  <form id="f" novalidate>
+    <div class="card">
+      <h2>ต้องการทำอะไร</h2>
+      <div class="seg">
+        <label><input type="radio" name="type" value="new" checked><span>สมัครเรียนใหม่</span></label>
+        <label><input type="radio" name="type" value="update"><span>เรียนอยู่แล้ว<br><small>อัปเดตข้อมูล / ขอรหัสนักเรียน</small></span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>ข้อมูลนักเรียน</h2>
+      <label>ชื่อ-นามสกุล นักเรียน <span class="req">*</span></label><input type="text" name="childName" maxlength="80" autocomplete="off">
+      <label>ชื่อเล่น <span class="req">*</span></label><input type="text" name="nickname" maxlength="30" autocomplete="off">
+      <label>วันเกิด <small>(ไม่บังคับ)</small></label><input type="date" name="birthDate">
+      <label>ชั้นเรียน <span class="req">*</span></label>
+      <select name="grade"><option value="">— เลือกชั้น —</option>
+        <option>อนุบาล 1</option><option>อนุบาล 2</option><option>อนุบาล 3</option>
+        <option>ป.1</option><option>ป.2</option><option>ป.3</option><option>ป.4</option><option>ป.5</option><option>ป.6</option>
+        <option>ม.1</option><option>ม.2</option><option>ม.3</option><option>ม.4</option><option>ม.5</option><option>ม.6</option>
+        <option>มหาวิทยาลัย</option><option>ผู้ใหญ่ / ทำงานแล้ว</option></select>
+      <label>โรงเรียน <small>(ไม่บังคับ)</small></label><input type="text" name="schoolName" maxlength="100" autocomplete="off">
+    </div>
+
+    <div class="card">
+      <h2>ข้อมูลผู้ปกครอง</h2>
+      <label>ชื่อผู้ปกครอง <span class="req">*</span></label><input type="text" name="parentName" maxlength="80" autocomplete="name">
+      <label>เบอร์โทร <span class="req">*</span></label><input type="tel" name="phone" maxlength="15" inputmode="tel" autocomplete="tel" placeholder="08x-xxx-xxxx">
+      <label>LINE ID <small>(ไม่บังคับ)</small></label><input type="text" name="lineId" maxlength="50" autocomplete="off">
+      <label>ที่อยู่ <small>(ไม่บังคับ · ใช้ออกใบเสร็จ)</small></label><textarea name="address" maxlength="300"></textarea>
+    </div>
+
+    <div class="card" id="whenCard">
+      <h2>วัน/เวลาที่สะดวกเรียน <small style="font-weight:400;color:var(--muted)">(เลือกได้หลายวัน)</small></h2>
+      <div class="days">
+        <label><input type="checkbox" name="days" value="mon">จันทร์</label><label><input type="checkbox" name="days" value="tue">อังคาร</label>
+        <label><input type="checkbox" name="days" value="wed">พุธ</label><label><input type="checkbox" name="days" value="thu">พฤหัส</label>
+        <label><input type="checkbox" name="days" value="fri">ศุกร์</label><label><input type="checkbox" name="days" value="sat">เสาร์</label>
+        <label><input type="checkbox" name="days" value="sun">อาทิตย์</label>
+      </div>
+      <label>ช่วงเวลา / หมายเหตุ <small>(ไม่บังคับ)</small></label><input type="text" name="timeNote" maxlength="120" placeholder="เช่น หลังเลิกเรียน 16:30 เป็นต้นไป">
+    </div>
+
+    <div class="card">
+      <label>ข้อความถึงครู <small>(ไม่บังคับ)</small></label><textarea name="note" maxlength="300"></textarea>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="consent">โรงเรียนจะเก็บข้อมูลนี้เพื่อจัดตารางเรียน ติดต่อผู้ปกครอง และออกใบเสร็จเท่านั้น เฉพาะเจ้าหน้าที่ที่ได้รับสิทธิ์จึงเห็นข้อมูล ไม่ขายหรือส่งต่อให้ผู้อื่น และขอดู แก้ไข หรือให้ลบข้อมูลได้ทุกเมื่อ</div>
+      <label class="check"><input type="checkbox" name="consent"><span>ยินยอมให้โรงเรียนเก็บและใช้ข้อมูลตามที่ระบุ <span class="req">*</span></span></label>
+      <label class="check"><input type="checkbox" name="photoConsent"><span>ยินยอมให้ใช้รูปถ่าย/วิดีโอของนักเรียนในสื่อของโรงเรียน (ไม่บังคับ)</span></label>
+    </div>
+
+    <button type="submit" id="go">ส่งข้อมูล</button>
+    <div class="err" id="err"></div>
+  </form>
+
+  <div class="card done" id="done" hidden><div class="big">✅</div><h2>ส่งข้อมูลเรียบร้อยแล้ว</h2><p id="doneMsg"></p><p style="color:var(--muted);font-size:14px">ขอบคุณครับ · Summit English Academy</p></div>
+</div>
+
+<script type="module">
+const CFG = { apiKey: 'AIzaSyCJifFL1CmnBT-w7HMlvvX_60MsotaJqno', authDomain: 'summit-erp-29937.firebaseapp.com', projectId: 'summit-erp-29937', appId: '1:567051153300:web:9229122f2667466c712981' };
+const V = '12.18.0';
+const $ = s => document.querySelector(s), form = $('#f');
+const val = n => String((form.elements[n] && form.elements[n].value) || '').trim();
+form.addEventListener('change', () => { $('#whenCard').hidden = form.elements.type.value === 'update'; });
+form.addEventListener('submit', async ev => {
+  ev.preventDefault(); $('#err').textContent = '';
+  if (val('website')) return; // bots fill hidden fields
+  const type = form.elements.type.value, phone = val('phone').replace(/[\s\-().]/g, '');
+  const miss = [];
+  if (!val('childName')) miss.push('ชื่อ-นามสกุลนักเรียน'); if (!val('nickname')) miss.push('ชื่อเล่น'); if (!val('grade')) miss.push('ชั้นเรียน');
+  if (!val('parentName')) miss.push('ชื่อผู้ปกครอง'); if (!/^[0-9+]{9,15}$/.test(phone)) miss.push('เบอร์โทร (ตัวเลข 9–10 หลัก)');
+  if (!form.elements.consent.checked) miss.push('ช่องยินยอมเก็บข้อมูล');
+  if (miss.length) { $('#err').textContent = 'กรุณากรอก: ' + miss.join(', '); return; }
+  const last = Number(localStorage.getItem('sea_reg_at') || 0); if (Date.now() - last < 30000) { $('#err').textContent = 'เพิ่งส่งไป รอสักครู่แล้วลองใหม่นะครับ'; return; }
+  $('#go').disabled = true; $('#go').textContent = 'กำลังส่ง…';
+  try {
+    const [{ initializeApp }, fs] = await Promise.all([import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`), import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`)]);
+    const db = fs.getFirestore(initializeApp(CFG));
+    const days = [...form.querySelectorAll('input[name=days]:checked')].map(x => x.value);
+    await fs.addDoc(fs.collection(db, 'schools', 'sea', 'applications'), {
+      type, status: 'new', at: fs.serverTimestamp(),
+      childName: val('childName'), nickname: val('nickname'), birthDate: val('birthDate'), grade: val('grade'), schoolName: val('schoolName'),
+      parentName: val('parentName'), phone, lineId: val('lineId'), address: val('address'),
+      days: type === 'update' ? [] : days, timeNote: type === 'update' ? '' : val('timeNote'), note: val('note'),
+      consent: true, photoConsent: !!form.elements.photoConsent.checked
+    });
+    localStorage.setItem('sea_reg_at', String(Date.now()));
+    form.hidden = true; $('#done').hidden = false;
+    $('#doneMsg').textContent = type === 'update' ? 'ครูจะตรวจสอบข้อมูล แล้วส่งรหัสนักเรียนให้ทาง LINE หรือโทรศัพท์ครับ' : 'ครูจะติดต่อกลับเพื่อนัดทดลองเรียนหรือแจ้งตารางเรียนครับ';
+    window.scrollTo(0, 0);
+  } catch (e) {
+    $('#err').textContent = 'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง หรือแจ้งครูทาง LINE ครับ (' + (e.code || e.message || e) + ')';
+    $('#go').disabled = false; $('#go').textContent = 'ส่งข้อมูล';
+  }
+});
+</script>
+</body>
+</html>
