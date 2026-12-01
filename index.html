@@ -184,7 +184,7 @@ body.printing.pr-poster .reg-poster{display:block}body.printing.pr-poster .main>
 </style>
 </head>
 <body>
-<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.71</small></div><nav id="nav"></nav></aside>
+<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.72</small></div><nav id="nav"></nav></aside>
 <main class="main">
   <div class="head"><div><h1 id="title"></h1><div class="muted tiny" id="sub"></div></div>
     <div class="r"><div class="qs noprint"><input id="qs" type="search" autocomplete="off"><div class="qs-r" id="qsr" hidden></div></div><span class="tag labtag" id="lab"></span><div class="langsw" id="lang" role="group" aria-label="Language / ภาษา"></div></div></div>
@@ -3196,7 +3196,7 @@ const QR = (function () {
 })();
 window.SummitQR = QR;
 
-/* SUMMIT School ERP NEXT v0.71 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
+/* SUMMIT School ERP NEXT v0.72 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
 /* v0.49 ease-of-use texts */
 Object.assign(window.SummitI18n, {
   em_easy: ['โหมดง่าย', 'Simple mode'], em_full: ['โหมดเต็ม', 'Full mode'], em_toFull: ['แสดงทุกเมนู (โหมดเต็ม)', 'Show all menus (full mode)'], em_toEasy: ['กลับโหมดง่าย', 'Back to simple mode'],
@@ -3656,7 +3656,7 @@ Object.assign(window.SummitI18n, {
   tx_voidQ: ['ยกเลิกรายการจ่ายนี้? (รายจ่ายที่ผูกไว้จะถูกยกเลิกด้วย) เหตุผล', 'Void this payment? (its linked expense is voided too) Reason'],
   rc_taxId: ['เลขประจำตัวผู้เสียภาษี', 'Tax ID'], rc_vatEx: ['ค่าเรียนได้รับยกเว้นภาษีมูลค่าเพิ่ม', 'Tuition is VAT-exempt'], rc_words: ['จำนวนเงิน (ตัวอักษร)', 'Amount in words']
 });
-/* SUMMIT School ERP NEXT v0.71 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
+/* SUMMIT School ERP NEXT v0.72 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
  * The app keeps working from localStorage exactly as before; this layer copies the data to Firestore and back.
  * Data is split into "parts" so roles can be enforced by Firestore Security Rules:
  *   settings (owner writes) · people · classes · money · misc (owner+admin) · acct (owner only) · att (everyone) · tview (teacher-safe copy).
@@ -3863,6 +3863,7 @@ window.SummitCloud = (function () {
   async function publishPortal() {
     if (!(role === 'owner' || role === 'admin') || !H.portals) return;
     const all = H.portals(); base.portal = base.portal || {};
+    if (role === 'owner' && H.brand) all.SummitBrandSEA0000000000 = H.brand(); // colours + logo for parent.html and register.html
     const batch = fb.fs.writeBatch(fb.db); let n = 0;
     Object.keys(all).forEach(k => { const j = J(all[k]); if (base.portal[k] !== j) { batch.set(fb.fs.doc(fb.db, 'schools', SCHOOL, 'portal', k), all[k]); base.portal[k] = j; n++; } });
     Object.keys(base.portal).forEach(k => { if (!(k in all)) { batch.delete(fb.fs.doc(fb.db, 'schools', SCHOOL, 'portal', k)); delete base.portal[k]; n++; } });
@@ -6827,7 +6828,7 @@ window.SummitCloud = (function () {
     document.documentElement.lang = lang() ? 'en' : 'th';
     applyTheme();
     const hid = (PREF.hideNav || []).filter(p => !['dashboard', 'settings'].includes(p));
-    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.71</small>`;
+    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.72</small>`;
     const ai = allActions(), cnt = keys => ai.filter(i => keys.includes(i.key)).reduce((a, i) => a + i.n, 0), urgent = keys => ai.some(i => keys.includes(i.key) && i.sev === 3);
     const BADGE = { enroll: ['pending', 'review', 'offerSoon'], attendance: ['attendance'], leads: ['leadsNew', 'trialFollow', 'trialMoved', 'trialToday'], finance: ['overdue', 'refundLeft'], tax: ['txWht', 'txSso', 'txCert', 'txPnd1k', 'txPnd50', 'txPnd51', 'txVat', 'txSetup', 'txClose'], books: ['bkUnpaid', 'bkAccrOld', 'bkReview'] };
     const easy = isEasy(), EASY = ['dashboard', 'attendance', 'students', 'enroll', 'finance', 'shop', 'books', 'cloud'];
@@ -6937,7 +6938,7 @@ window.SummitCloud = (function () {
   }, true);
   pages.cloud = () => CL.pageHtml();
   Object.assign(A, CL.actions);
-  CL.init({ portals: () => portals(), getS: () => S, setS: v => { S = v; }, commit: () => save(), render: () => render(), toast, lang, ui, key: KEY, storedRev, money, today: localToday,
+  CL.init({ portals: () => portals(), brand: () => { const th = THEMES[(PREF.theme || {}).preset] || THEMES.navy, b = th.dark ? THEMES.navy : th, logo = S.settings.logo || ''; return { brand: 1, school: S.settings.schoolName || '', logo: logo.length < 300000 ? logo : '', side: b.side, accent: b.accent, bg: b.bg, light: !!b.lightSide }; }, getS: () => S, setS: v => { S = v; }, commit: () => save(), render: () => render(), toast, lang, ui, key: KEY, storedRev, money, today: localToday,
     blank: () => window.SummitSeed.liveSeed(localToday().slice(0, 7)), restore: s => { restoreState(s); render(); } });
   render();
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
