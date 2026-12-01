@@ -126,8 +126,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:9px;text-align:left;bord
 .print-only{display:none}@media print{.print-only{display:block}}
 .rc-dates{margin:6px 0;font-size:13px;line-height:1.6}.rc-sign{margin-top:24px;text-align:right}
 #print-area.slip{max-width:300px;font-size:12px}#print-area.slip .rowline{gap:6px}
-@media print{#print-area.slip{width:72mm;max-width:72mm;font-size:11px;padding:0}
-@media print{body.pr-slip,body.pr-slip .main,body.pr-slip #view{margin:0!important;padding:0!important;background:#fff!important}body.pr-slip #print-area.slip{margin:0!important;border:0!important;box-shadow:none!important;padding:0!important;width:72mm!important;max-width:72mm!important}body.pr-slip #print-area.slip img{max-height:48px!important}body.pr-slip #print-area .noprint{display:none!important}}aside,.head,.noprint,.toast{display:none!important}.main{margin:0}body.printing:not(.pr-tw):not(.pr-eb) .main>#view>*:not(#print-area){display:none!important}body.printing #print-area{border:0;box-shadow:none}}
+@media print{#print-area.slip{width:72mm;max-width:72mm;font-size:11px;padding:0}aside,.head,.noprint,.toast{display:none!important}.main{margin:0}body.printing:not(.pr-tw):not(.pr-eb):not(.pr-wb) .main>#view>*:not(#print-area){display:none!important}body.printing #print-area{border:0;box-shadow:none}}
 
 .cal.mk{background:#fff4dc;border:2px solid #d99a1e}.tag.mk{background:#fff4dc;color:#8a5a00}.mk-box{margin-top:12px;border-top:1px dashed #d6e1ee;padding-top:10px}.tt-item.lv-M46{border-color:#8a5cd6;background:#f3edfc}
 .del-row td{background:#fff8f8}
@@ -151,12 +150,29 @@ body.dark .bar{background:#2a303b}body.dark .stat.link:hover{border-color:#4d6aa
 .tw-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:6px}.tw-day{border:1px solid var(--line,#dfe3ea);border-radius:8px;padding:6px;min-height:60px}.tw-dh{font-weight:600;font-size:13px;margin-bottom:4px}
 .tw-item{border-left:3px solid var(--accent,#2f5be0);padding:3px 6px;margin-bottom:5px;font-size:13px;background:rgba(0,0,0,.02);border-radius:4px}.tw-item.dim{opacity:.55}.tw-sheet+.tw-sheet{margin-top:14px}
 @media (max-width:820px){.tw-grid{grid-template-columns:1fr}.tw-day{min-height:0}}
-@media print{body.printing:not(.pr-tw):not(.pr-eb) .main>#view>*:not(#print-area):not(#day-print){display:none!important}#day-print .pr-class:not(.pr-on){display:none!important}#day-print .pr-class{break-inside:avoid;border:0}#day-print .noprint{display:none!important}body.dark{--card:#fff;--ink:#000;background:#fff}}
+@media print{body.printing:not(.pr-tw):not(.pr-eb):not(.pr-wb) .main>#view>*:not(#print-area):not(#day-print){display:none!important}#day-print .pr-class:not(.pr-on){display:none!important}#day-print .pr-class{break-inside:avoid;border:0}#day-print .noprint{display:none!important}body.dark{--card:#fff;--ink:#000;background:#fff}}
 
+
+/* v0.65 weekly board */
+.wb-wrap{overflow-x:auto}.wb{display:grid;grid-template-columns:repeat(7,minmax(130px,1fr));gap:6px}
+.wb-col{border:1px solid #d6dce6;border-radius:8px;padding:6px;min-height:120px;background:#fff;display:flex;flex-direction:column}
+.wb-col.wb-today{border:2px solid var(--accent,#2f5be0)}
+.wb-dh{font-weight:700;text-align:center;border-bottom:2px solid #222;padding-bottom:4px;margin-bottom:6px}.wb-dh small{display:block;font-weight:400;color:#667;font-size:11px}
+.wb-cls{border-style:solid;border-width:1px 1px 1px 5px;border-radius:6px;padding:4px 6px;margin-bottom:6px;font-size:13px}
+.wb-cls{border-color:#d6a21e;background:#fffbea}.wb-cls.lv-M13{border-color:#5c7fd6;background:#eef3fd}.wb-cls.lv-UNI,.wb-cls.lv-ADULT{border-color:#3c9a8a;background:#ebf7f4}.wb-cls.lv-P46{border-color:#1d9b74;background:#eaf8f2}.wb-cls.lv-PRE{border-color:#d0861a;background:#fff5e5}.wb-cls.lv-M46{border-color:#8a5cd6;background:#f3edfc}.wb-cls.lv-P13{border-color:#2f5be0;background:#eef2ff}
+.wb-h{font-size:12.5px}.wb-sub{font-size:11px;color:#556;margin-bottom:3px}
+.wb-kid{font-size:14px;line-height:1.4;border-bottom:1px dotted #ccd}.wb-kid small{color:#667}
+.wb-leave{text-decoration:line-through;color:#999}.wb-ok{color:#1d9b74;font-weight:700}.wb-no{color:#d33;font-weight:700}
+.wb-n{margin-top:auto;text-align:right;font-size:12px;color:#556;padding-top:4px}.wb-cancel{opacity:.55}.wb-off,.wb-empty{color:#99a;text-align:center;padding:8px}
+.wb-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:10px}.wb-sum>div{border:1px solid #d6dce6;border-radius:8px;padding:6px 8px;font-size:13px}
+.wb-title{display:none}
+@media (max-width:700px){.wb{grid-template-columns:1fr}.wb-col{min-height:0}}
+@media print{.wb-title{display:block;font-size:15px;font-weight:700;margin-bottom:6px}.wb{grid-template-columns:repeat(7,1fr)!important}.wb-col{min-height:0;padding:3px}.wb-kid{font-size:10.5px}.wb-cls{font-size:9.5px;padding:2px 4px;break-inside:avoid}.wb-h{font-size:9.5px}.wb-sub{font-size:8.5px}.wb-sum>div{font-size:10px}.wb-col.wb-today{border:1px solid #999}}
+body.printing.pr-wb .main>#view>*:not(#wb-print){display:none!important}
 </style>
 </head>
 <body>
-<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.62</small></div><nav id="nav"></nav></aside>
+<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.66</small></div><nav id="nav"></nav></aside>
 <main class="main">
   <div class="head"><div><h1 id="title"></h1><div class="muted tiny" id="sub"></div></div>
     <div class="r"><div class="qs noprint"><input id="qs" type="search" autocomplete="off"><div class="qs-r" id="qsr" hidden></div></div><span class="tag labtag" id="lab"></span><div class="langsw" id="lang" role="group" aria-label="Language / ภาษา"></div></div></div>
@@ -2924,7 +2940,7 @@ window.SummitI18n = {
   nav_dashboard: ['ภาพรวม', 'Dashboard'], nav_students: ['นักเรียน', 'Students'], nav_enroll: ['ลงทะเบียนอัจฉริยะ', 'Smart Enrollment'],
   nav_classes: ['กลุ่มเรียนและห้อง', 'Class & Room'], nav_timetable: ['ตารางเรียน', 'Timetable'], nav_attendance: ['เช็กชื่อ', 'Attendance'],
   nav_finance: ['ค่าเรียนและชำระเงิน', 'Tuition & Payments'], nav_parent: ['ผู้ปกครอง', 'Parent Portal'], nav_academic: ['วิชาการ', 'Academic'],
-  nav_reports: ['รายงาน', 'Reports'], nav_settings: ['ตั้งค่า', 'Settings'],
+  nav_reports: ['รายงาน', 'Reports'], nav_settings: ['ตั้งค่า', 'Settings'], nav_cloud: ['Cloud / ผู้ใช้', 'Cloud / users'],
   lab: ['OFFLINE LAB • ข้อมูลสมมติ • ไม่ใช่ระบบจริง', 'OFFLINE LAB • SYNTHETIC DATA • NOT PRODUCTION'],
   perWk: ['วัน/สัปดาห์', 'days/week'],
   sub: ['ระบบใหม่แยกจาก v37.27 — ไม่กระทบระบบเดิม', 'Independent from v37.27 — legacy untouched'],
@@ -3168,7 +3184,7 @@ const QR = (function () {
 })();
 window.SummitQR = QR;
 
-/* SUMMIT School ERP NEXT v0.62 — UI layer. State lives in localStorage (synthetic data only). */
+/* SUMMIT School ERP NEXT v0.66 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
 /* v0.49 ease-of-use texts */
 Object.assign(window.SummitI18n, {
   em_easy: ['โหมดง่าย', 'Simple mode'], em_full: ['โหมดเต็ม', 'Full mode'], em_toFull: ['แสดงทุกเมนู (โหมดเต็ม)', 'Show all menus (full mode)'], em_toEasy: ['กลับโหมดง่าย', 'Back to simple mode'],
@@ -3624,13 +3640,499 @@ Object.assign(window.SummitI18n, {
   ai_txVat: ['รายรับใกล้เกณฑ์ VAT 1.8 ล้าน — ตรวจใบอนุญาตโรงเรียน', 'Income near the ฿1.8M VAT level — check the school licence'],
   err_noPayee: ['เลือกผู้รับเงิน', 'Pick a payee'], err_badWht: ['ภาษีที่หักต้องเป็น 0 ถึงจำนวนเงินที่จ่าย', 'Tax must be between 0 and the amount paid'],
   err_taxIdLen: ['เลขประจำตัวผู้เสียภาษีต้องมี 13 หลัก', 'Tax ID must have 13 digits'], err_badKind: ['เลือกประเภทผู้รับเงิน', 'Pick a payee type'], err_nameRequired: ['กรอกชื่อ', 'Enter a name'],
-  tx_saved: ['บันทึกแล้ว — ภาษีที่หัก {a}', 'Saved — tax withheld {a}'], tx_warnCheck: ['บันทึกแล้ว แต่เลข 13 หลักอาจพิมพ์ผิด (เลขตรวจสอบไม่ตรง) — ตรวจกับบัตรอีกครั้ง', 'Saved, but the 13-digit number may be mistyped (check digit) — compare with the card'],
+  cl_teacherNo: ['บัญชีครูแก้ส่วนนี้ไม่ได้ (เช็กชื่อได้อย่างเดียว)', 'Teacher accounts cannot change this (attendance only)'], cl_adminNo: ['บัญชีแอดมินแก้ตั้งค่า ภาษี หรือบัญชี/รายจ่ายไม่ได้ — ให้เจ้าของทำ', 'Admin accounts cannot change settings, tax or accounts — ask the owner'], tx_saved: ['บันทึกแล้ว — ภาษีที่หัก {a}', 'Saved — tax withheld {a}'], tx_warnCheck: ['บันทึกแล้ว แต่เลข 13 หลักอาจพิมพ์ผิด (เลขตรวจสอบไม่ตรง) — ตรวจกับบัตรอีกครั้ง', 'Saved, but the 13-digit number may be mistyped (check digit) — compare with the card'],
   tx_voidQ: ['ยกเลิกรายการจ่ายนี้? (รายจ่ายที่ผูกไว้จะถูกยกเลิกด้วย) เหตุผล', 'Void this payment? (its linked expense is voided too) Reason'],
   rc_taxId: ['เลขประจำตัวผู้เสียภาษี', 'Tax ID'], rc_vatEx: ['ค่าเรียนได้รับยกเว้นภาษีมูลค่าเพิ่ม', 'Tuition is VAT-exempt'], rc_words: ['จำนวนเงิน (ตัวอักษร)', 'Amount in words']
 });
+/* SUMMIT School ERP NEXT v0.66 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
+ * The app keeps working from localStorage exactly as before; this layer copies the data to Firestore and back.
+ * Data is split into "parts" so roles can be enforced by Firestore Security Rules:
+ *   settings (owner writes) · people · classes · money · misc (owner+admin) · acct (owner only) · att (everyone) · tview (teacher-safe copy).
+ * Each part is stored as JSON text in schools/sea/parts/{part} (+ {part}~1, ~2 … when larger than ~250k characters).
+ * Every write is a transaction that checks the part's revision; if another device saved first, the two versions are
+ * merged record by record (by id/key), so two devices editing at the same time do not wipe each other's work. */
+window.SummitCloud = (function () {
+  'use strict';
+  const CFG = {
+    apiKey: 'AIzaSyCJifFL1CmnBT-w7HMlvvX_60MsotaJqno', authDomain: 'summit-erp-29937.firebaseapp.com', projectId: 'summit-erp-29937',
+    storageBucket: 'summit-erp-29937.firebasestorage.app', messagingSenderId: '567051153300', appId: '1:567051153300:web:9229122f2667466c712981'
+  };
+  const OWNER_UID = 'uOYMoWjklec887NnUZyRdVcf5ep2', SCHOOL = 'sea';
+  const SDK_VERS = ['12.18.0', '12.11.0', '12.4.0'];
+  const PARTS = {
+    settings: ['settings'],
+    people: ['students', 'leads', 'msgLog', 'reportNotes', 'assessments', 'stars'],
+    classes: ['rooms', 'teachers', 'groups', 'enrollments', 'waitlist', 'lessons', 'cancelledClasses', 'subs'],
+    att: ['attendance', 'credits', 'makeups'],
+    money: ['payments', 'refunds', 'refundSeq', 'sales', 'products', 'stockMoves', 'receiptSeq'],
+    acct: ['payees', 'taxPays', 'taxFiled', 'bills', 'expenses', 'accruals', 'loans', 'closes', 'vendorCats'],
+    misc: null // every other key (version, audit, archives, lastBackup …)
+  };
+  const LOCAL_ONLY = ['_rev', 'lastSeen'];
+  const DATA_PARTS = ['settings', 'people', 'classes', 'att', 'money', 'acct', 'misc'];
+  const ACCESS = {
+    owner: { read: DATA_PARTS.concat('tview'), write: DATA_PARTS.concat('tview') },
+    admin: { read: ['settings', 'people', 'classes', 'att', 'money', 'misc', 'tview'], write: ['people', 'classes', 'att', 'money', 'misc', 'tview'] },
+    teacher: { read: ['att', 'tview'], write: ['att'] }
+  };
+  const ADMIN_HIDE = ['tax', 'books', 'settings'];
+  const TEACHER_PAGES = ['attendance', 'timetable', 'cloud'];
+  const TEACHER_ACTS = ['mark', 'allPresent'];
+  const USER_DOMAIN = 'summit-sea.app'; // username "ann" signs in as ann@summit-sea.app (no real mailbox)
+  const toLogin = v => { v = String(v || '').trim().toLowerCase(); return !v ? '' : v.includes('@') ? v : v + '@' + USER_DOMAIN; };
+  const isUserName = e => String(e || '').toLowerCase().endsWith('@' + USER_DOMAIN);
+  const showLogin = e => (isUserName(e) ? String(e).split('@')[0] : String(e || ''));
+  const badName = v => { v = String(v || '').trim(); return !v.includes('@') && !/^[a-z0-9][a-z0-9._-]{2,29}$/i.test(v); };
+  const CH = 250000; // characters per Firestore document (≤ ~750 KB even if every character is Thai)
+  const PKEY = 'summit_next_cloud';
+
+  let H = null, fb = null, user = null, role = null, linked = false, base = { parts: {} }, unsub = [], tm = null, retryT = null, myRev = {};
+  const st = { phase: 'loading', err: '', lastSync: null, pending: false, needUpload: false, choice: null, verify: null, users: null, hist: null, busy: '', sdk: '' };
+  let P = (() => { try { return JSON.parse(localStorage.getItem(PKEY)) || {}; } catch (e) { return {}; } })();
+  if (!P.dev) P.dev = Math.random().toString(36).slice(2, 10);
+  const savePrefs = () => { try { localStorage.setItem(PKEY, JSON.stringify(P)); } catch (e) { /* ignore */ } };
+  savePrefs();
+
+  /* ---------- small helpers ---------- */
+  const L = (th, en) => (H && H.lang() === 1 ? en : th);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const J = v => JSON.stringify(v);
+  let q = Promise.resolve();
+  const enqueue = fn => (q = q.then(fn).catch(e => { console.warn('[cloud]', e); fail(e); }));
+  const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({ code: 'timeout' }), ms))]);
+  const refresh = () => { if (H) H.render(); };
+  const isOfflineErr = e => !!e && (['unavailable', 'timeout', 'auth/network-request-failed', 'deadline-exceeded'].includes(e.code) || !navigator.onLine);
+  function fail(e) {
+    if (isOfflineErr(e)) { if (linked) st.phase = 'offline'; clearTimeout(retryT); retryT = setTimeout(() => schedule(10), 30000); }
+    else { st.err = (e && (e.code || e.message)) || String(e); if (e && e.code === 'permission-denied') st.err = L('ไม่มีสิทธิ์ (permission-denied) — ตรวจกฎสิทธิ์ใน Firebase', 'permission-denied — check the Firestore rules'); }
+    refresh();
+  }
+
+  /* ---------- tiny IndexedDB store for the "last synced" copy of each part (needed to merge) ---------- */
+  const idb = (() => {
+    let dbp = null, mem = {};
+    const open = () => dbp || (dbp = new Promise(res => { try { const r = indexedDB.open('summit_cloud', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } }));
+    return {
+      async get(k) { const d = await open(); if (!d) return mem[k]; return new Promise(res => { try { const r = d.transaction('kv').objectStore('kv').get(k); r.onsuccess = () => res(r.result); r.onerror = () => res(mem[k]); } catch (e) { res(mem[k]); } }); },
+      async set(k, v) { mem[k] = v; const d = await open(); if (!d) return; return new Promise(res => { try { const tx = d.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = res; tx.onerror = res; } catch (e) { res(); } }); },
+      async del(k) { delete mem[k]; const d = await open(); if (!d) return; return new Promise(res => { try { const tx = d.transaction('kv', 'readwrite'); tx.objectStore('kv').delete(k); tx.oncomplete = res; tx.onerror = res; } catch (e) { res(); } }); }
+    };
+  })();
+  const baseKey = () => 'base|' + CFG.projectId + '|' + (user ? user.uid : '');
+  const saveBase = () => idb.set(baseKey(), base);
+
+  /* ---------- parts ---------- */
+  const fixedKeys = new Set(Object.values(PARTS).filter(Boolean).flat().concat(LOCAL_ONLY));
+  const keysOf = (p, S) => PARTS[p] || Object.keys(S).filter(k => !fixedKeys.has(k));
+  function partOf(S, p) { if (p === 'tview') return buildTview(S); const o = {}; keysOf(p, S).forEach(k => { if (S[k] !== undefined) o[k] = S[k]; }); return o; }
+  function applyPart(S, p, obj) { keysOf(p, S).forEach(k => { if (!(k in obj)) delete S[k]; }); Object.assign(S, JSON.parse(J(obj))); fillDefaults(S); }
+  function fillDefaults(S) { const b = H.blank(); Object.keys(b).forEach(k => { if (S[k] === undefined) S[k] = b[k]; }); if (!S.settings) S.settings = b.settings; }
+  const pick = (o, ks) => { const r = {}; ks.forEach(k => { if (o && o[k] !== undefined) r[k] = o[k]; }); return r; };
+  const SECRET = /price|total|amount|discount|fee|due|paid|pay|wallet|cost|rate|baht|money|note|phone|tel|address|parent|line|email|tax|bank/i;
+  const strip = o => { const r = {}; Object.keys(o || {}).forEach(k => { if (!SECRET.test(k)) r[k] = o[k]; }); return r; };
+  /** What a teacher may see: names and timetable only — no money, phone numbers, addresses or notes. */
+  function buildTview(S) {
+    const set = pick(S.settings || {}, ['lang', 'schoolName', 'closedDates', 'demoToday', 'mode', 'attStart', 'creditOnLeave', 'creditOnAbsent', 'creditDays', 'offerHours', 'codePrefix', 'codeDigits', 'yearBE', 'logo', 'renewalDay']);
+    return {
+      version: S.version, settings: set,
+      students: (S.students || []).map(x => pick(x, ['id', 'code', 'name', 'nickname', 'level', 'status', 'active'])),
+      teachers: (S.teachers || []).map(x => pick(x, ['id', 'name', 'nickname', 'active'])),
+      rooms: (S.rooms || []).map(x => pick(x, ['id', 'name', 'capacity', 'active'])),
+      groups: (S.groups || []).map(strip),
+      enrollments: (S.enrollments || []).map(e => Object.assign(strip(e), { sessions: (e.sessions || []).map(x => (isObj(x) ? strip(x) : x)) })),
+      cancelledClasses: S.cancelledClasses || [], subs: S.subs || [],
+      leads: (S.leads || []).filter(l => l.trialDate).map(l => pick(l, ['id', 'name', 'nickname', 'level', 'status', 'trialDate', 'trialGroupId']))
+    };
+  }
+  function teacherState(tv, att) { const s = H.blank(); Object.keys(tv || {}).forEach(k => { s[k] = tv[k]; }); s.settings = Object.assign(H.blank().settings, (tv || {}).settings || {}); Object.assign(s, att || {}); fillDefaults(s); return s; }
+
+  /* ---------- three-way merge (base = last synced, l = this device, r = cloud) ---------- */
+  const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+  const idOf = x => (isObj(x) ? (x.id ?? x.key ?? null) : null);
+  function merge3(b, l, r) {
+    b = b || {}; const out = {};
+    new Set(Object.keys(l).concat(Object.keys(r))).forEach(k => {
+      const bv = b[k], lv = l[k], rv = r[k]; let v;
+      if (J(lv) === J(bv)) v = rv; else if (J(rv) === J(bv)) v = lv;
+      else if (Array.isArray(lv) && Array.isArray(rv)) v = mergeArr(Array.isArray(bv) ? bv : [], lv, rv);
+      else if (isObj(lv) && isObj(rv)) v = merge3(isObj(bv) ? bv : {}, lv, rv);
+      else v = lv; // both changed the same single value: this device wins
+      if (v !== undefined) out[k] = v;
+    });
+    return out;
+  }
+  function mergeArr(b, l, r) {
+    const keyed = l.concat(r).every(x => idOf(x) !== null);
+    if (!keyed) { // plain lists (e.g. audit log, closed dates): keep cloud items, add what this device added, drop what it removed
+      const bs = new Set(b.map(J)), ls = new Set(l.map(J)), rs = new Set(r.map(J));
+      const added = l.filter(x => !bs.has(J(x)) && !rs.has(J(x))), keep = r.filter(x => ls.has(J(x)) || !bs.has(J(x)));
+      const front = added.filter(x => l.indexOf(x) < l.length / 2), back = added.filter(x => l.indexOf(x) >= l.length / 2);
+      return front.concat(keep, back);
+    }
+    const B = new Map(b.map(x => [idOf(x), x])), Lm = new Map(l.map(x => [idOf(x), x])), R = new Map(r.map(x => [idOf(x), x]));
+    const out = [];
+    r.forEach(x => {
+      const id = idOf(x), lx = Lm.get(id), bx = B.get(id);
+      if (lx === undefined) { if (bx !== undefined && J(bx) === J(x)) return; out.push(x); return; } // deleted here (and unchanged there) → stays deleted
+      if (bx === undefined || J(lx) === J(bx)) { out.push(x); return; }
+      if (J(x) === J(bx)) { out.push(lx); return; }
+      out.push(isObj(lx) && isObj(x) ? merge3(isObj(bx) ? bx : {}, lx, x) : lx); // both edited the same record: merge field by field
+    });
+    const fresh = l.filter(x => !R.has(idOf(x)) && (!B.has(idOf(x)) || J(B.get(idOf(x))) !== J(x)));
+    fresh.forEach(x => { if (l.indexOf(x) < l.length / 2) out.unshift(x); else out.push(x); });
+    return out;
+  }
+  function dupReceipts(S) {
+    const seen = {}, dup = [];
+    (S.payments || []).concat(S.sales || []).forEach(p => { if (!p || !p.receiptNo || p.voided) return; if (seen[p.receiptNo]) dup.push(p.receiptNo); seen[p.receiptNo] = 1; });
+    if (dup.length) H.toast('⚠ ' + L('เลขใบเสร็จซ้ำหลังรวมข้อมูล 2 เครื่อง: ', 'Duplicate receipt numbers after merging two devices: ') + dup.join(', '), 'warn');
+  }
+
+  /* ---------- Firestore plumbing ---------- */
+  const hdrRef = p => fb.fs.doc(fb.db, 'schools', SCHOOL, 'parts', p);
+  const chunkRef = (p, i) => fb.fs.doc(fb.db, 'schools', SCHOOL, 'parts', p + '~' + i);
+  const userRef = uid => fb.fs.doc(fb.db, 'schools', SCHOOL, 'users', uid);
+  function split(s) {
+    const out = []; let i = 0;
+    while (i < s.length) { let j = Math.min(s.length, i + CH); const c = s.charCodeAt(j - 1); if (j < s.length && c >= 0xd800 && c <= 0xdbff) j--; out.push(s.slice(i, j)); i = j; }
+    return out.length ? out : [''];
+  }
+  async function readFull(get, h, p) {
+    let s = h.d || ''; const n = h.n || 1;
+    for (let i = 1; i < n; i++) { const c = await get(chunkRef(p, i)); if (!c.exists() || c.data().rev !== h.rev) throw { code: 'stale' }; s += c.data().d || ''; }
+    return s;
+  }
+  const canRead = p => !!role && ACCESS[role].read.includes(p);
+  const canWrite = p => !!role && ACCESS[role].write.includes(p);
+
+  /** Safety: this device suddenly has none of something the cloud copy had (browser storage cleared, a reset …). Never push that. */
+  const COUNT_KEYS = { people: ['students'], classes: ['groups', 'enrollments'], money: ['payments'], att: ['attendance'] };
+  function wiped(p, localObj) {
+    const b = base.parts[p]; if (!b || !COUNT_KEYS[p]) return false;
+    let bo; try { bo = JSON.parse(b.json); } catch (e) { return false; }
+    return COUNT_KEYS[p].some(k => (bo[k] || []).length >= 3 && (localObj[k] || []).length === 0);
+  }
+  const anyWiped = () => { const S = H.getS(); return ACCESS[role].write.some(p => wiped(p, partOf(S, p))); };
+  async function pushPart(p) {
+    const S = H.getS(), localObj = partOf(S, p), lj = J(localObj), b = base.parts[p];
+    if (b && b.json === lj) return false;
+    if (wiped(p, localObj)) throw { code: 'wiped' };
+    const res = await withTimeout(fb.fs.runTransaction(fb.db, async tx => {
+      const hs = await tx.get(hdrRef(p)), h = hs.exists() ? hs.data() : null, rrev = h ? h.rev || 0 : 0;
+      let out = lj, merged = null;
+      if (h && p !== 'tview' && rrev !== (b ? b.rev : 0)) {
+        const rj = await readFull(r => tx.get(r), h, p);
+        if (!b || rj !== b.json) { merged = merge3(b ? JSON.parse(b.json) : {}, localObj, JSON.parse(rj)); out = J(merged); }
+      }
+      const ch = split(out), rev = rrev + 1;
+      tx.set(hdrRef(p), { rev, n: ch.length, d: ch[0], at: fb.fs.serverTimestamp(), by: user.uid, dev: P.dev });
+      for (let i = 1; i < ch.length; i++) tx.set(chunkRef(p, i), { rev, d: ch[i] });
+      for (let i = ch.length; i < (h ? h.n || 1 : 1); i++) tx.delete(chunkRef(p, i));
+      return { rev, json: out, merged };
+    }), 25000);
+    myRev[p] = res.rev; base.parts[p] = { rev: res.rev, json: res.json };
+    if (res.merged) { const S2 = H.getS(); applyPart(S2, p, res.merged); if (p === 'money') dupReceipts(S2); H.commit(); }
+    await saveBase();
+    return true;
+  }
+  async function syncNow() {
+    if (!user || !role || !linked || !['ready', 'offline'].includes(st.phase)) return;
+    st.pending = true; refresh();
+    try {
+      for (const p of ACCESS[role].write) await pushPart(p);
+      st.pending = false; st.lastSync = new Date(); st.err = ''; if (st.phase === 'offline' && navigator.onLine) st.phase = 'ready';
+    } catch (e) {
+      if (e && e.code === 'wiped') { H.toast(L('ข้อมูลในเครื่องนี้หายไป — โหลดข้อมูลจาก Cloud กลับมาให้แล้ว (ไม่ได้ส่งข้อมูลว่างไปทับ)', 'This device lost its data — reloaded from the cloud (nothing was overwritten)'), 'warn'); await adoptCloud(); return; }
+      st.pending = true; throw e;
+    } finally { refresh(); }
+  }
+  function schedule(ms) { clearTimeout(tm); tm = setTimeout(() => enqueue(syncNow), ms == null ? 1500 : ms); }
+
+  async function onRemote(p, snap) {
+    if (snap.metadata && snap.metadata.fromCache === false && st.phase === 'offline') st.phase = 'ready';
+    if (!snap.exists()) return;
+    const h = snap.data(), b = base.parts[p];
+    if (b && b.rev >= h.rev) return;
+    if (h.dev === P.dev && myRev[p] === h.rev) return;
+    let rj; try { rj = await readFull(r => fb.fs.getDoc(r), h, p); } catch (e) { return; } // next snapshot will retry
+    const remote = JSON.parse(rj), S = H.getS();
+    if (role === 'teacher' && p === 'tview') { H.setS(teacherState(remote, partOf(S, 'att'))); }
+    else if (p === 'tview') { /* owner/admin only keep track of the revision */ }
+    else {
+      const localObj = partOf(S, p), lj = J(localObj);
+      if (b && lj !== b.json && canWrite(p) && !wiped(p, localObj)) { applyPart(S, p, merge3(JSON.parse(b.json), localObj, remote)); if (p === 'money') dupReceipts(S); schedule(); }
+      else applyPart(S, p, remote);
+    }
+    base.parts[p] = { rev: h.rev, json: rj }; await saveBase();
+    st.lastSync = new Date(); if (p !== 'tview' || role === 'teacher') H.commit(); refresh();
+  }
+  function stopListeners() { linked = false; unsub.forEach(u => { try { u(); } catch (e) { /* ignore */ } }); unsub = []; }
+  function startListeners() {
+    stopListeners(); linked = true;
+    ACCESS[role].read.forEach(p => unsub.push(fb.fs.onSnapshot(hdrRef(p), { includeMetadataChanges: false }, snap => enqueue(() => onRemote(p, snap)), e => fail(e))));
+    if (role !== 'owner') unsub.push(fb.fs.onSnapshot(userRef(user.uid), snap => { const r = snap.exists() ? snap.data().role : null; if (r !== role) { if (!r) wipeLocal(); else { P.role = r; savePrefs(); location.reload(); } } }, () => {}));
+    st.phase = navigator.onLine ? 'ready' : 'offline'; schedule(300);
+    if (role === 'owner') setTimeout(() => enqueue(dailyHistory), 8000);
+  }
+
+  /* ---------- sign-in and first connection ---------- */
+  async function loadSdk() {
+    for (const v of SDK_VERS) {
+      try {
+        const u = 'https://www.gstatic.com/firebasejs/' + v + '/';
+        const [a, au, fs] = await Promise.all([import(u + 'firebase-app.js'), import(u + 'firebase-auth.js'), import(u + 'firebase-firestore.js')]);
+        st.sdk = v; return { a, au, fs };
+      } catch (e) { /* try the next version */ }
+    }
+    throw new Error('sdk');
+  }
+  async function boot() {
+    try { const m = await loadSdk(); const app = m.a.initializeApp(CFG); fb = { ...m, app, auth: m.au.getAuth(app), db: m.fs.getFirestore(app) }; }
+    catch (e) { st.phase = 'nosdk'; if (P.on && P.uid && P.role) role = P.role; refresh(); return; } // offline at start-up: keep working from this device's copy
+    fb.au.onAuthStateChanged(fb.auth, u => { user = u; if (!u) { stopListeners(); role = null; st.phase = 'signedOut'; refresh(); return; } enqueue(connect); });
+  }
+  async function connect() {
+    st.phase = 'connecting'; st.err = ''; refresh();
+    const uid = user.uid;
+    if (uid === OWNER_UID) role = 'owner';
+    else {
+      try { const s = await withTimeout(fb.fs.getDoc(userRef(uid)), 15000); role = s.exists() ? s.data().role : null; }
+      catch (e) { role = P.uid === uid ? P.role : null; if (!role) { fail(e); st.phase = 'offline'; return; } }
+      if (!['admin', 'teacher'].includes(role)) { role = null; st.phase = 'norole'; refresh(); return; }
+    }
+    const sameUser = P.uid === uid, prevTeacher = P.role === 'teacher';
+    base = (sameUser && await idb.get(baseKey())) || { parts: {} };
+    P.on = true; P.uid = uid; P.role = role; P.email = user.email || ''; savePrefs();
+    let heads = {};
+    try { for (const p of ACCESS[role].read) { const s = await withTimeout(fb.fs.getDoc(hdrRef(p)), 15000); heads[p] = s.exists() ? s.data() : null; } }
+    catch (e) { if (Object.keys(base.parts).length) { startListeners(); st.phase = 'offline'; refresh(); return; } fail(e); st.phase = 'offline'; return; }
+    const cloudHas = role === 'teacher' ? !!heads.tview : DATA_PARTS.some(p => heads[p]);
+    if (!cloudHas) { if (role === 'owner') { st.needUpload = true; st.phase = 'upload'; } else st.phase = 'waitOwner'; refresh(); return; }
+    if (!Object.keys(base.parts).length) {
+      const S = H.getS();
+      if (role !== 'teacher' && !prevTeacher && hasRealData(S)) { st.choice = { local: stats(S) }; st.phase = 'choice'; refresh(); return; }
+      await adoptCloud(); return;
+    }
+    if (anyWiped()) { await adoptCloud(); return; }
+    startListeners(); refresh();
+  }
+  const hasRealData = S => S.settings && S.settings.mode !== 'demo' && ((S.students || []).length > 0 || (S.payments || []).length > 0);
+  async function readAll(server) {
+    const out = {}, get = r => (server ? fb.fs.getDocFromServer(r) : fb.fs.getDoc(r));
+    for (const p of ACCESS[role].read) { const s = await get(hdrRef(p)); if (s.exists()) { const h = s.data(); out[p] = { rev: h.rev, json: await readFull(get, h, p) }; } }
+    return out;
+  }
+  function assemble(all) {
+    if (role === 'teacher') return teacherState(all.tview ? JSON.parse(all.tview.json) : {}, all.att ? JSON.parse(all.att.json) : {});
+    const S = H.blank(); DATA_PARTS.forEach(p => { if (all[p]) applyPart(S, p, JSON.parse(all[p].json)); }); return S;
+  }
+  async function adoptCloud() {
+    st.phase = 'connecting'; refresh();
+    const all = await withTimeout(readAll(true), 60000);
+    const S = assemble(all); S._rev = H.storedRev() + 1;
+    H.setS(S); base = { parts: {} }; Object.keys(all).forEach(p => { base.parts[p] = all[p]; }); await saveBase();
+    if (role === 'teacher') H.ui.page = 'attendance';
+    H.commit(); st.choice = null; startListeners(); H.toast(L('โหลดข้อมูลจาก Cloud แล้ว', 'Loaded data from the cloud')); refresh();
+  }
+  async function uploadFirst() {
+    st.busy = 'upload'; refresh();
+    try {
+      base = { parts: {} };
+      for (const p of ACCESS.owner.write) await pushPart(p);
+      st.needUpload = false; await verify(); startListeners();
+    } finally { st.busy = ''; refresh(); }
+  }
+
+  /* ---------- checks after moving the data ---------- */
+  function stats(S) {
+    const pays = (S.payments || []).filter(p => !p.voided && p.method !== 'wallet'), sales = (S.sales || []).filter(x => !x.voided);
+    return {
+      students: (S.students || []).length, groups: (S.groups || []).length, enroll: (S.enrollments || []).length,
+      receipts: pays.length + sales.length, income: pays.reduce((a, p) => a + Number(p.amount || 0), 0) + sales.reduce((a, x) => a + Number(x.total || 0), 0),
+      attendance: (S.attendance || []).length, expenses: (S.expenses || []).length
+    };
+  }
+  async function verify() {
+    st.busy = 'verify'; refresh();
+    try {
+      const all = await withTimeout(readAll(true), 60000), c = stats(assemble(all)), l = stats(H.getS());
+      const rows = [['students', L('นักเรียน', 'Students')], ['groups', L('กลุ่มเรียน/คอร์ส', 'Classes/courses')], ['enroll', L('รายการลงเรียน', 'Enrolments')], ['receipts', L('ใบเสร็จ (ไม่นับที่ยกเลิก)', 'Receipts (not voided)')], ['income', L('ยอดเงินรับรวม', 'Total received')], ['attendance', L('รายการเช็กชื่อ', 'Attendance marks')]]
+        .concat(role === 'owner' ? [['expenses', L('รายจ่าย', 'Expenses')]] : []).map(([k, n]) => ({ n, l: l[k], c: c[k], ok: l[k] === c[k], money: k === 'income' }));
+      st.verify = { rows, ok: rows.every(r => r.ok), at: new Date() };
+    } finally { st.busy = ''; refresh(); }
+  }
+
+  /* ---------- daily history (owner device, 14 rotating slots, no deletes needed) ---------- */
+  const dayNo = () => Math.floor((Date.now() + 7 * 3600e3) / 86400e3);
+  const histRef = id => fb.fs.doc(fb.db, 'schools', SCHOOL, 'history', id);
+  async function dailyHistory() {
+    if (role !== 'owner' || st.phase !== 'ready' || P.histDay === dayNo()) return;
+    const S = H.getS(); if (!hasRealData(S)) return;
+    const slot = 's' + (dayNo() % 14), old = await fb.fs.getDoc(histRef(slot)), oldParts = old.exists() ? old.data().parts || {} : {};
+    const batch = fb.fs.writeBatch(fb.db), parts = {};
+    DATA_PARTS.forEach(p => { const ch = split(J(partOf(S, p))); parts[p] = ch.length; ch.forEach((d, i) => batch.set(histRef(slot + '_' + p + '_' + i), { d }));
+      for (let i = ch.length; i < (oldParts[p] || 0); i++) batch.delete(histRef(slot + '_' + p + '_' + i)); });
+    batch.set(histRef(slot), { date: H.today(), at: fb.fs.serverTimestamp(), parts, stats: stats(S) });
+    await batch.commit(); P.histDay = dayNo(); savePrefs();
+  }
+  async function listHistory() {
+    st.busy = 'hist'; refresh();
+    try { const out = []; for (let i = 0; i < 14; i++) { const s = await fb.fs.getDoc(histRef('s' + i)); if (s.exists()) out.push({ slot: 's' + i, ...s.data() }); } out.sort((a, b) => String(b.date).localeCompare(String(a.date))); st.hist = out; }
+    finally { st.busy = ''; refresh(); }
+  }
+  async function restoreHistory(slot) {
+    const h = (await fb.fs.getDoc(histRef(slot))).data(), S = H.blank();
+    for (const p of DATA_PARTS) { let s = ''; for (let i = 0; i < (h.parts[p] || 0); i++) s += (await fb.fs.getDoc(histRef(slot + '_' + p + '_' + i))).data().d || ''; if (s) applyPart(S, p, JSON.parse(s)); }
+    H.restore(S); H.toast(L('กู้คืนข้อมูลวันที่ ', 'Restored the copy of ') + h.date);
+  }
+
+  /* ---------- staff accounts (owner) ---------- */
+  async function loadUsers() { const qs = await fb.fs.getDocs(fb.fs.collection(fb.db, 'schools', SCHOOL, 'users')); st.users = qs.docs.map(d => ({ uid: d.id, ...d.data() })); refresh(); }
+  async function addUser(f) {
+    let uid = String(f.uid || '').trim();
+    if (!uid) {
+      const aux = fb.a.getApps().find(a => a.name === 'staff') || fb.a.initializeApp(CFG, 'staff');
+      const aa = fb.au.initializeAuth ? (aux._sa || (aux._sa = fb.au.initializeAuth(aux, { persistence: fb.au.inMemoryPersistence }))) : fb.au.getAuth(aux);
+      const cred = await fb.au.createUserWithEmailAndPassword(aa, String(f.email || '').trim(), String(f.pw || ''));
+      uid = cred.user.uid; await fb.au.signOut(aa);
+    }
+    await fb.fs.setDoc(userRef(uid), { role: f.role === 'admin' ? 'admin' : 'teacher', name: String(f.name || ''), email: String(f.email || ''), teacherId: String(f.teacherId || ''), at: fb.fs.serverTimestamp() });
+    await loadUsers();
+  }
+  async function setRole(uid, r) { await fb.fs.setDoc(userRef(uid), { role: r }, { merge: true }); await loadUsers(); }
+  async function removeUser(uid) { await fb.fs.deleteDoc(userRef(uid)); await loadUsers(); }
+
+  function wipeLocal() { try { localStorage.removeItem(H.key); } catch (e) { /* ignore */ } idb.del(baseKey()).then(() => location.reload()); }
+  const authMsg = e => ({ 'auth/invalid-credential': L('อีเมลหรือรหัสผ่านไม่ถูกต้อง', 'Wrong email or password'), 'auth/wrong-password': L('รหัสผ่านไม่ถูกต้อง', 'Wrong password'), 'auth/user-not-found': L('ไม่พบบัญชีนี้', 'No such account'),
+    'auth/invalid-email': L('รูปแบบอีเมลไม่ถูกต้อง', 'Invalid email'), 'auth/too-many-requests': L('ลองผิดหลายครั้ง รอสักครู่แล้วลองใหม่', 'Too many tries — wait a little'), 'auth/network-request-failed': L('ไม่มีอินเทอร์เน็ต', 'No internet'),
+    'auth/email-already-in-use': L('อีเมล/ชื่อผู้ใช้นี้มีบัญชีอยู่แล้ว — ใช้ชื่ออื่น หรือใส่ UID ของบัญชีนั้น', 'This email/username already exists — pick another or enter its UID'), 'auth/weak-password': L('รหัสผ่านต้องยาวอย่างน้อย 6 ตัว', 'Password must be at least 6 characters') }[e && e.code] || (e && (e.code || e.message)) || String(e));
+
+  /* ---------- screens ---------- */
+  const f = () => (H.ui.cl = H.ui.cl || {});
+  const inp = (k, type, ph) => `<input data-bind="cl.${k}" type="${type || 'text'}" value="${esc(f()[k] || '')}" placeholder="${esc(ph || '')}" autocomplete="${type === 'password' ? 'current-password' : 'off'}" style="width:100%">`;
+  function loginCard() {
+    return `<div class="card" style="max-width:420px;margin:30px auto"><h3>☁️ ${L('เข้าสู่ระบบ SUMMIT', 'Sign in to SUMMIT')}</h3>
+      <p class="note">${L('ข้อมูลนักเรียนและผู้ปกครองเป็นข้อมูลส่วนบุคคล — เฉพาะผู้ที่ได้รับสิทธิ์เท่านั้น', 'Student and parent data is personal data — authorised staff only')}</p>
+      <div class="field"><label>${L('อีเมล หรือ ชื่อผู้ใช้', 'Email or username')}</label>${inp('email', 'text')}</div>
+      <div class="field"><label>${L('รหัสผ่าน', 'Password')}</label>${inp('pw', 'password')}</div>
+      ${f().err ? `<div class="alert err">${esc(f().err)}</div>` : ''}${f().msg ? `<div class="alert info">${esc(f().msg)}</div>` : ''}
+      <div class="flex"><button class="btn primary" data-act="clSignIn">${L('เข้าสู่ระบบ', 'Sign in')}</button><button class="btn sm" data-act="clReset">${L('ลืมรหัสผ่าน', 'Forgot password')}</button></div></div>`;
+  }
+  function gate() {
+    if (!P.on) return '';
+    if (st.phase === 'signedOut') return loginCard();
+    if (st.phase === 'loading') return `<div class="card" style="max-width:420px;margin:30px auto"><p>☁️ ${L('กำลังเชื่อมต่อ…', 'Connecting…')}</p></div>`;
+    if (st.phase === 'norole') return `<div class="card" style="max-width:460px;margin:30px auto"><h3>⛔ ${L('บัญชีนี้ยังไม่ได้รับสิทธิ์', 'This account has no access yet')}</h3><p class="note">${esc(user ? showLogin(user.email) : '')}</p><p>${L('ขอให้เจ้าของโรงเรียนเพิ่มบัญชีนี้ในหน้า ☁️ Cloud', 'Ask the owner to add this account on the ☁️ Cloud page')}</p><button class="btn" data-act="clSignOut">${L('ออกจากระบบ', 'Sign out')}</button></div>`;
+    if (st.phase === 'choice' || st.phase === 'waitOwner') return pageHtml();
+    return '';
+  }
+  function chip() {
+    const m = { loading: ['⏳', L('กำลังเปิด', 'Starting')], nosdk: ['📴', L('ออฟไลน์ (ใช้ข้อมูลในเครื่อง)', 'Offline (this device)')], signedOut: ['🔒', L('ยังไม่เข้าระบบ', 'Signed out')], connecting: ['⏳', L('กำลังเชื่อม', 'Connecting')],
+      ready: st.pending ? ['🔄', L('กำลังส่ง', 'Syncing')] : ['☁️', L('ตรงกันแล้ว', 'Synced')], offline: ['📴', L('ออฟไลน์ — จะส่งเมื่อมีเน็ต', 'Offline — will sync later')], upload: ['⬆️', L('รออัปโหลดครั้งแรก', 'Waiting for first upload')],
+      choice: ['❓', L('รอเลือก', 'Choose')], waitOwner: ['⏳', L('รอเจ้าของ', 'Waiting for owner')], norole: ['⛔', L('ไม่มีสิทธิ์', 'No access')] }[st.phase] || ['☁️', ''];
+    if (!P.on && !user) return `<button class="tag" data-act="go" data-page="cloud" title="Cloud">☁️ ${L('ยังไม่ใช้ Cloud', 'Cloud off')}</button>`;
+    return `<button class="tag ${st.err ? 'b-rejected' : ''}" data-act="go" data-page="cloud" title="Cloud">${m[0]} ${esc(m[1])}${st.err ? ' ⚠' : ''}</button>`;
+  }
+  const roleName = r => ({ owner: L('เจ้าของ', 'Owner'), admin: L('แอดมิน', 'Admin'), teacher: L('ครู', 'Teacher') }[r] || r || '—');
+  const fmt = d => (d ? new Date(d).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }) : '—');
+  function statTable(rows) {
+    return `<table><thead><tr><th></th><th>${L('ในเครื่องนี้', 'This device')}</th><th>Cloud</th><th></th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.n)}</td><td>${r.money ? H.money(r.l) : r.l}</td><td>${r.money ? H.money(r.c) : r.c}</td><td>${r.ok ? '✅' : '❌'}</td></tr>`).join('')}</tbody></table>`;
+  }
+  function pageHtml() {
+    const s = st, F = f();
+    let h = `<div class="card"><div class="spaced"><h3>☁️ ${L('ฐานข้อมูลกลาง (Cloud)', 'Shared database (cloud)')}</h3>${chip()}</div>`;
+    if (s.phase === 'nosdk') h += `<p>${L('โหลดตัวเชื่อม Cloud ไม่ได้ (ไม่มีเน็ต หรือเปิดในที่ที่ไม่อนุญาต) — ตอนนี้ใช้ข้อมูลในเครื่องนี้ไปก่อน เปิดแอปใหม่เมื่อมีเน็ต', 'Could not load the cloud library (offline or blocked) — using this device for now; reopen when online')}</p>`;
+    if (!user && s.phase !== 'nosdk') {
+      h += `<p class="note">${L('เข้าสู่ระบบเพื่อให้ทุกเครื่อง (Mac, iPad, มือถือ) เห็นข้อมูลชุดเดียวกัน', 'Sign in so every device sees the same data')}</p></div>` + loginCard();
+      return h;
+    }
+    if (user) h += `<p>${esc(showLogin(user.email))} · <b>${roleName(role)}</b> · ${L('ส่งข้อมูลล่าสุด', 'Last sync')}: ${fmt(s.lastSync)}${s.pending ? ' · ' + L('มีข้อมูลรอส่ง', 'changes waiting') : ''}</p>`;
+    if (s.err) h += `<div class="alert err">⚠ ${esc(s.err)}</div>`;
+    if (s.phase === 'offline') h += `<div class="alert warn">📴 ${L('ไม่มีอินเทอร์เน็ต — ใช้งานต่อได้ตามปกติ ข้อมูลจะถูกส่งขึ้นเองเมื่อต่อเน็ตได้ (อย่าล้างข้อมูลเบราว์เซอร์ระหว่างนี้)', 'Offline — keep working; changes upload by themselves when back online (do not clear browser data meanwhile)')}</div>`;
+    if (s.phase === 'waitOwner') h += `<div class="alert warn">${L('ยังไม่มีข้อมูลบน Cloud — รอให้เจ้าของอัปโหลดจากเครื่องหลักก่อน', 'The cloud is empty — wait for the owner to upload from the main computer')}</div>`;
+    if (s.phase === 'upload') {
+      const l = stats(H.getS());
+      h += `<div class="card gl-box"><h3>⬆️ ${L('ย้ายข้อมูลขึ้น Cloud ครั้งแรก', 'First upload to the cloud')}</h3>
+        <p>${L('Cloud ยังว่างอยู่ ทำขั้นนี้ <b>บนเครื่องหลัก (Mac) เท่านั้น</b> และควรกด "สำรองข้อมูล" ก่อน', 'The cloud is empty. Do this <b>on the main computer (Mac) only</b>, after a backup.')}</p>
+        <p>${L('ข้อมูลในเครื่องนี้', 'This device')}: ${L('นักเรียน', 'students')} ${l.students} · ${L('กลุ่มเรียน', 'classes')} ${l.groups} · ${L('ใบเสร็จ', 'receipts')} ${l.receipts} · ${L('ยอดรับ', 'received')} ${H.money(l.income)}</p>
+        ${H.getS().settings.mode === 'demo' ? `<div class="alert warn">${L('เครื่องนี้ยังเป็นโหมดตัวอย่าง (DEMO) — แน่ใจหรือว่าเป็นเครื่องหลัก?', 'This device is still in DEMO mode — is it really the main computer?')}</div>` : ''}
+        <div class="flex"><button class="btn" data-act="exportJson">💾 ${L('สำรองข้อมูลก่อน', 'Back up first')}</button><button class="btn primary" data-act="clUpload" ${s.busy ? 'disabled' : ''}>${s.busy === 'upload' ? '⏳ ' : ''}${L('อัปโหลดข้อมูลเครื่องนี้ขึ้น Cloud', 'Upload this device to the cloud')}</button></div></div>`;
+    }
+    if (s.phase === 'choice' && s.choice) {
+      const l = s.choice.local;
+      h += `<div class="card gl-box"><h3>❓ ${L('เครื่องนี้มีข้อมูลเดิมอยู่', 'This device already has data')}</h3>
+        <p>${L('ในเครื่องนี้', 'This device')}: ${L('นักเรียน', 'students')} ${l.students} · ${L('ใบเสร็จ', 'receipts')} ${l.receipts} · ${L('ยอดรับ', 'received')} ${H.money(l.income)}</p>
+        <p>${L('ตกลงใช้ข้อมูลจาก Cloud แทน (ข้อมูลกลางที่ทุกเครื่องใช้) — แนะนำให้กด "สำรองข้อมูลเครื่องนี้" เก็บไว้ก่อน', 'Use the cloud data instead (the shared copy) — back up this device first')}</p>
+        <div class="flex"><button class="btn" data-act="exportJson">💾 ${L('สำรองข้อมูลเครื่องนี้', 'Back up this device')}</button><button class="btn primary" data-act="clAdopt">${L('ใช้ข้อมูลจาก Cloud', 'Use the cloud data')}</button><button class="btn" data-act="clSignOut">${L('ยกเลิก / ออกจากระบบ', 'Cancel / sign out')}</button></div></div>`;
+    }
+    if (s.verify) h += `<div class="card"><h3>${s.verify.ok ? '✅ ' + L('ตรวจยอดแล้ว ตรงกันทุกรายการ', 'Checked — everything matches') : '❌ ' + L('ยอดไม่ตรง — อย่าเพิ่งใช้เครื่องอื่น แจ้งผู้ดูแล', 'Mismatch — do not use other devices yet')}</h3>${statTable(s.verify.rows)}<p class="tiny muted">${fmt(s.verify.at)}</p></div>`;
+    if (['ready', 'offline'].includes(s.phase)) {
+      h += `<div class="flex"><button class="btn sm" data-act="clSync">🔄 ${L('ส่ง/รับข้อมูลเดี๋ยวนี้', 'Sync now')}</button>${role !== 'teacher' ? `<button class="btn sm" data-act="clVerify" ${s.busy ? 'disabled' : ''}>🔎 ${L('ตรวจยอดเทียบกับ Cloud', 'Compare with the cloud')}</button>` : ''}</div>`;
+    }
+    if (user) h += `<div class="flex" style="margin-top:10px"><button class="btn sm" data-act="clSignOut">${L('ออกจากระบบ', 'Sign out')}</button><button class="btn sm danger" data-act="clSignOutWipe">${L('ออกจากระบบ + ลบข้อมูลในเครื่องนี้', 'Sign out + erase this device')}</button></div>
+      <p class="tiny muted">${L('ใช้เครื่องร่วมกับคนอื่น ให้กด "ออกจากระบบ + ลบข้อมูลในเครื่องนี้" ทุกครั้ง (ข้อมูลบน Cloud ไม่หาย)', 'On a shared device, always use "Sign out + erase" (the cloud copy stays)')}</p>`;
+    h += '</div>';
+    if (role === 'owner' && ['ready', 'offline'].includes(s.phase)) {
+      const T = H.getS().teachers || [];
+      h += `<div class="card"><h3>👥 ${L('ผู้ใช้และสิทธิ์', 'Users and roles')}</h3>
+        <p class="note">${L('แอดมิน: ทำได้ทุกอย่าง ยกเว้นหน้าตั้งค่า ภาษี และบัญชี · ครู: เช็กชื่อและดูตารางสอน ไม่เห็นเงิน เบอร์โทร หรือที่อยู่', 'Admin: everything except settings, tax and books · Teacher: attendance and timetable only — no money, phones or addresses')}</p>
+        ${s.users ? `<table><thead><tr><th>${L('ชื่อ', 'Name')}</th><th>${L('อีเมล / ชื่อผู้ใช้', 'Email / username')}</th><th>${L('สิทธิ์', 'Role')}</th><th></th></tr></thead><tbody>${s.users.map(u => `<tr><td>${esc(u.name || '')}</td><td>${isUserName(u.email) ? '👤 ' : '✉️ '}${esc(showLogin(u.email))}<br><span class="tiny muted">${esc(u.uid)}</span></td><td>${roleName(u.role)}</td><td class="flex">
+          <button class="btn sm" data-act="clRole" data-uid="${esc(u.uid)}" data-r="${u.role === 'admin' ? 'teacher' : 'admin'}">→ ${roleName(u.role === 'admin' ? 'teacher' : 'admin')}</button><button class="btn sm danger" data-act="clDelUser" data-uid="${esc(u.uid)}">${L('ยกเลิกสิทธิ์', 'Remove')}</button></td></tr>`).join('') || `<tr><td colspan="4" class="muted">${L('ยังไม่มีผู้ใช้อื่น', 'No other users yet')}</td></tr>`}</tbody></table>`
+          : `<button class="btn sm" data-act="clUsers">${L('แสดงรายชื่อผู้ใช้', 'Show users')}</button>`}
+        <h4>${L('เพิ่มผู้ใช้ใหม่', 'Add a user')}</h4>
+        <div class="fields two"><div class="field"><label>${L('ชื่อ', 'Name')}</label>${inp('nName')}</div><div class="field"><label>${L('สิทธิ์', 'Role')}</label><select data-bind="cl.nRole"><option value="teacher" ${F.nRole !== 'admin' ? 'selected' : ''}>${roleName('teacher')}</option><option value="admin" ${F.nRole === 'admin' ? 'selected' : ''}>${roleName('admin')}</option></select></div>
+        <div class="field"><label>${L('อีเมล หรือ ชื่อผู้ใช้ (อังกฤษ/ตัวเลข เช่น ann)', 'Email or username (letters/digits, e.g. ann)')}</label>${inp('nEmail', 'text')}</div><div class="field"><label>${L('รหัสผ่านเริ่มต้น (อย่างน้อย 8 ตัว)', 'Starting password (8+ characters)')}</label>${inp('nPw', 'text')}</div>
+        <div class="field"><label>${L('เป็นครูคนไหนในระบบ (ไม่บังคับ)', 'Which teacher in the app (optional)')}</label><select data-bind="cl.nTeacher"><option value="">—</option>${T.map(x => `<option value="${esc(x.id)}" ${F.nTeacher === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>
+        <div class="field"><label>${L('หรือ UID ของบัญชีที่สร้างไว้แล้ว (ไม่บังคับ)', 'Or the UID of an existing account (optional)')}</label>${inp('nUid')}</div></div>
+        ${F.uErr ? `<div class="alert err">${esc(F.uErr)}</div>` : ''}<button class="btn primary" data-act="clAddUser" ${s.busy ? 'disabled' : ''}>${L('เพิ่มผู้ใช้', 'Add user')}</button>
+        <p class="tiny muted">${L('ส่งชื่อผู้ใช้/อีเมลและรหัสผ่านเริ่มต้นทาง LINE ส่วนตัว · บัญชีอีเมลเปลี่ยนรหัสเองได้ด้วยปุ่ม "ลืมรหัสผ่าน" · บัญชีชื่อผู้ใช้ถ้าลืมรหัส ให้กดยกเลิกสิทธิ์แล้วเพิ่มใหม่ด้วยชื่ออื่น (เช่น ann2)', 'Send the login and starting password privately · email accounts can use "Forgot password" · if a username account forgets, remove it and add a new name (e.g. ann2)')}</p></div>
+        <div class="card"><h3>🕘 ${L('ประวัติย้อนหลัง 14 วัน', '14-day history')}</h3><p class="note">${L('เครื่องของเจ้าของเก็บสำเนาข้อมูลทั้งหมดบน Cloud วันละ 1 ชุดโดยอัตโนมัติ ใช้กู้คืนเมื่อมีคนลบหรือแก้ผิด', 'The owner device keeps one full copy a day in the cloud, for recovery after a mistake')}</p>
+        ${s.hist ? `<table><thead><tr><th>${L('วันที่', 'Date')}</th><th>${L('นักเรียน', 'Students')}</th><th>${L('ยอดรับ', 'Received')}</th><th></th></tr></thead><tbody>${s.hist.map(x => `<tr><td>${esc(x.date)}</td><td>${(x.stats || {}).students ?? ''}</td><td>${H.money((x.stats || {}).income || 0)}</td><td><button class="btn sm" data-act="clRestore" data-slot="${x.slot}" data-date="${esc(x.date)}">${L('กู้คืนชุดนี้', 'Restore')}</button></td></tr>`).join('') || `<tr><td colspan="4" class="muted">${L('ยังไม่มี (จะเริ่มเก็บวันนี้)', 'None yet (starts today)')}</td></tr>`}</tbody></table>`
+          : `<button class="btn sm" data-act="clHist" ${s.busy ? 'disabled' : ''}>${L('แสดงประวัติ', 'Show history')}</button>`}</div>`;
+    }
+    return h;
+  }
+
+  /* ---------- actions (wired into the app's data-act click handler) ---------- */
+  const run = (fn, done) => { enqueue(async () => { try { await fn(); if (done) H.toast(done); } catch (e) { const F = f(); F.uErr = authMsg(e); st.busy = ''; fail(e); } refresh(); }); };
+  const actions = {
+    clSignIn: () => { const F = f(); F.err = ''; F.msg = ''; fb && fb.au.signInWithEmailAndPassword(fb.auth, toLogin(F.email), String(F.pw || '')).then(() => { F.pw = ''; }, e => { F.err = authMsg(e); refresh(); }); },
+    clReset: () => { const F = f(); F.err = ''; F.msg = ''; if (!F.email) { F.err = L('พิมพ์อีเมลก่อน แล้วกดอีกครั้ง', 'Type your email first'); return; }
+      if (isUserName(toLogin(F.email))) { F.err = L('บัญชีแบบชื่อผู้ใช้ตั้งรหัสใหม่เองไม่ได้ — ติดต่อเจ้าของโรงเรียน', 'Username accounts cannot reset by email — ask the owner'); return; }
+      fb.au.sendPasswordResetEmail(fb.auth, toLogin(F.email)).then(() => { F.msg = L('ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมลแล้ว (ดูในกล่องจดหมายขยะด้วย)', 'Reset link sent (check spam too)'); refresh(); }, e => { F.err = authMsg(e); refresh(); }); },
+    clSignOut: () => { stopListeners(); st.choice = null; fb && fb.au.signOut(fb.auth); },
+    clSignOutWipe: () => { if (!confirm(L('ลบข้อมูลทั้งหมดในเครื่องนี้และออกจากระบบ? (ข้อมูลบน Cloud ยังอยู่ — ถ้ามีข้อมูลที่ยังไม่ได้ส่งขึ้น จะหาย)', 'Erase this device and sign out? (the cloud copy stays; unsent changes are lost)'))) return; stopListeners(); const go = () => wipeLocal(); fb ? fb.au.signOut(fb.auth).then(go, go) : go(); },
+    clUpload: () => { if (!confirm(L('อัปโหลดข้อมูลของเครื่องนี้ขึ้นเป็นข้อมูลกลาง? ทำบนเครื่องหลัก (Mac) เท่านั้น', 'Upload this device as the shared data? Main computer only'))) return; run(uploadFirst, L('อัปโหลดเสร็จ', 'Upload done')); },
+    clAdopt: () => run(adoptCloud),
+    clSync: () => { schedule(0); },
+    clVerify: () => run(verify),
+    clUsers: () => run(loadUsers),
+    clAddUser: () => { const F = f(); F.uErr = ''; if (!F.nUid && (!F.nEmail || String(F.nPw || '').length < 8)) { F.uErr = L('ใส่อีเมลและรหัสผ่านอย่างน้อย 8 ตัว', 'Enter an email and a password of 8+ characters'); return; }
+      if (!F.nUid && badName(F.nEmail)) { F.uErr = L('ชื่อผู้ใช้ใช้ได้เฉพาะภาษาอังกฤษ ตัวเลข . _ - ยาว 3–30 ตัว (เช่น ann, kru.bee)', 'Username: 3–30 letters, digits . _ -'); return; }
+      run(async () => { await addUser({ email: toLogin(F.nEmail), pw: F.nPw, name: F.nName, role: F.nRole, teacherId: F.nTeacher, uid: F.nUid }); Object.assign(F, { nEmail: '', nPw: '', nName: '', nUid: '', nTeacher: '' }); }, L('เพิ่มผู้ใช้แล้ว', 'User added')); },
+    clRole: d => run(() => setRole(d.uid, d.r), L('เปลี่ยนสิทธิ์แล้ว', 'Role changed')),
+    clDelUser: d => { if (confirm(L('ยกเลิกสิทธิ์ของผู้ใช้นี้? เขาจะเข้าดูข้อมูลไม่ได้อีก', 'Remove this user\'s access?'))) run(() => removeUser(d.uid), L('ยกเลิกสิทธิ์แล้ว', 'Access removed')); },
+    clHist: () => run(listHistory),
+    clRestore: d => { if (confirm(L('กู้คืนข้อมูลของวันที่ ', 'Restore the copy of ') + d.date + L(' ทับข้อมูลปัจจุบันในทุกเครื่อง? (ควรสำรองข้อมูลก่อน)', ' over the current data on every device? (back up first)'))) run(() => restoreHistory(d.slot)); }
+  };
+
+  return {
+    init(hooks) { H = hooks; window.addEventListener('online', () => { if (user && linked) { st.phase = st.phase === 'offline' ? 'ready' : st.phase; schedule(500); } }); boot(); },
+    onLocalSave() { if (user && role && linked && ['ready', 'offline'].includes(st.phase)) schedule(); },
+    role: () => role, signedIn: () => !!user, gate, chip, pageHtml, actions,
+    allowPage: p => (p === 'cloud' ? true : role === 'teacher' ? TEACHER_PAGES.includes(p) : role === 'admin' ? !ADMIN_HIDE.includes(p) : true),
+    homePage: () => (role === 'teacher' ? 'attendance' : 'dashboard'),
+    teacherCan: act => TEACHER_ACTS.includes(act),
+    /** JSON of the data this role cannot change (admin: settings except language, tax and accounting); '' for the owner or local mode. */
+    lockedSnap: S => { if (role !== 'admin') return ''; const o = partOf(S, 'acct'); o.settings = Object.assign({}, S.settings, { lang: null, defaultKind: null, attStart: null }); return J(o); },
+    _test: { merge3, mergeArr, split, buildTview, partOf, keysOf }
+  };
+})();
+
 (function () {
   'use strict';
   const E = window.SummitEngine, T = window.SummitTax, D = window.SummitI18n, KEY = 'summit_next_v06';
+  const CL = window.SummitCloud;
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = n => n === null || n === undefined ? '—' : '฿' + Number(n).toLocaleString('th-TH');
@@ -3745,7 +4247,8 @@ Object.assign(window.SummitI18n, {
       S._rev = (S._rev || 0) + 1; S.lastSeen = new Date().toISOString();
       const json = JSON.stringify(Object.assign({ _rev: S._rev }, S));
       localStorage.setItem(KEY, json); lastSize = json.length;
-    } catch (e) { toast('⚠ ' + (e && e.name === 'QuotaExceededError' ? t('st_warn') : 'Storage unavailable — data kept in memory only'), 'warn'); }
+      if (window.SummitCloud) window.SummitCloud.onLocalSave();
+    } catch (e) { if (window.SummitCloud) window.SummitCloud.onLocalSave(); toast('⚠ ' + (e && e.name === 'QuotaExceededError' ? t('st_warn') : 'Storage unavailable — data kept in memory only'), 'warn'); }
   }
   let lastSize = 0;
   window.addEventListener('storage', ev => { if (ev.key === KEY && ev.newValue) { try { S = migrate(JSON.parse(ev.newValue)); otherTabSaved = true; render(); toast(t('tab_other'), 'warn'); } catch (e) { /* ignore */ } } });
@@ -3854,8 +4357,8 @@ Object.assign(window.SummitI18n, {
 
   /* ---------- pages ---------- */
   const pages = {};
-  const NAV = ['dashboard', 'students', 'leads', 'enroll', 'classes', 'timetable', 'attendance', 'finance', 'messages', 'parent', 'academic', 'reports', 'books', 'shop', 'tax', 'settings'];
-  const ICON = { shop: '🛒', books: '≡', tax: '§', dashboard: '▦', students: '☺', enroll: '✎', classes: '▤', timetable: '▥', attendance: '☑', finance: '฿', messages: '✉', leads: '☎', parent: '⌂', academic: '✦', reports: '▨', settings: '⚙' };
+  const NAV = ['dashboard', 'students', 'leads', 'enroll', 'classes', 'timetable', 'attendance', 'finance', 'messages', 'parent', 'academic', 'reports', 'books', 'shop', 'tax', 'settings', 'cloud'];
+  const ICON = { cloud: '☁', shop: '🛒', books: '≡', tax: '§', dashboard: '▦', students: '☺', enroll: '✎', classes: '▤', timetable: '▥', attendance: '☑', finance: '฿', messages: '✉', leads: '☎', parent: '⌂', academic: '✦', reports: '▨', settings: '⚙' };
 
   function goLiveCard() {
     if (isLive()) return '';
@@ -4545,6 +5048,44 @@ Object.assign(window.SummitI18n, {
   }
 
   /* ---- Timetable ---- */
+  /** v0.65 weekly board, like the whiteboard: Mon–Sun, every class with the children who come. Prints on one A4 landscape page. */
+  function wbCard() {
+    const u = ui.timetable, from = u.wbW || monOf(today()), to = E.addDays(from, 6), lvF = u.wbLv || '', td = today();
+    const L2 = (th, en) => (lang() === 1 ? en : th), lvName = l => (D['lv_' + l] ? t('lv_' + l) : String(l || '')), sh = d => d.slice(8, 10) + '/' + d.slice(5, 7);
+    const wk = E.teacherWeek(S, '', from, 7).days;
+    const mark = k => (k.status === 'present' || k.status === 'late' ? ' <span class="wb-ok">✓</span>' : k.status === 'absent' ? ' <span class="wb-no">✗</span>' : '');
+    const cols = wk.map(d => {
+      const items = d.items.filter(x => !lvF || x.level === lvF);
+      const n = items.reduce((a, x) => a + (x.off ? 0 : x.kids.filter(k => !k.leave).length + x.trials.length), 0);
+      const body = d.closed ? `<div class="wb-off">${L2('ปิดเรียน', 'Closed')}</div>` : items.length ? items.map(x => `<div class="wb-cls lv-${esc(x.level)}${x.off ? ' wb-cancel' : ''}">
+          <div class="wb-h"><b>${esc(x.start)}–${esc(x.end)}</b> · ${esc(x.code)}</div>
+          <div class="wb-sub">${esc(lvName(x.level))}${x.teacherId ? ' · ' + esc(teacherName(x.teacherId)) : ''}${x.off ? ' · ' + L2('งดเรียน', 'cancelled') : ''}</div>
+          ${x.kids.map(k => `<div class="wb-kid${k.leave ? ' wb-leave' : ''}">${esc(k.name)}${k.level && k.level !== x.level ? ` <small>(${esc(lvName(k.level))})</small>` : ''}${k.makeup ? ` <span class="tag mk">${t('mk')}</span>` : ''}${k.leave ? ` <small>${t('a_leave')}</small>` : ''}${mark(k)}</div>`).join('')}
+          ${x.trials.map(nm => `<div class="wb-kid">${esc(nm)} <span class="tag">${L2('ทดลอง', 'trial')}</span></div>`).join('')}</div>`).join('') : `<div class="wb-empty">—</div>`;
+      return `<div class="wb-col${d.date === td ? ' wb-today' : ''}"><div class="wb-dh">${dl(d.dow)}<small>${sh(d.date)}</small></div>${body}<div class="wb-n">${n ? n + ' ' + L2('คน', 'kids') : ''}</div></div>`;
+    }).join('');
+    const all = wk.flatMap(d => d.items.filter(x => !x.off && (!lvF || x.level === lvF)).flatMap(x => x.kids.map(k => Object.assign({}, k, { date: d.date, code: x.code }))));
+    const trials = wk.flatMap(d => d.items.filter(x => !lvF || x.level === lvF).flatMap(x => x.trials.map(nm => ({ name: nm, date: d.date, code: x.code }))));
+    const list = arr => (arr.length ? arr.map(k => `${esc(k.name)} <small class="muted">${sh(k.date)} ${esc(k.code)}</small>`).join(', ') : '—');
+    const nick = id => { const st = S.students.find(x => x.id === id) || {}; return st.nickname || String(st.name || '').split(/\s+/)[0] || '—'; };
+    const paid = (S.payments || []).filter(p => !p.voided && p.method !== 'wallet' && p.date >= from && p.date <= to);
+    const money_ = CL.role() !== 'teacher';
+    const levels = [...new Set(S.groups.filter(g => g.active).map(g => g.level))];
+    return `<div class="card" id="wb-print"><div class="spaced noprint"><h3>📋 ${L2('กระดานประจำสัปดาห์', 'Weekly board')} · ${sh(from)} – ${dd(to)}</h3><div class="flex">
+      ${sel('timetable.wbLv', [['', L2('ทุกระดับ', 'All levels')]].concat(levels.map(l => [l, lvName(l)])))}
+      <button class="btn sm" data-act="wbWeek" data-n="-7">◀ ${L2('สัปดาห์ก่อน', 'Prev')}</button><button class="btn sm" data-act="wbWeek" data-n="0">${L2('สัปดาห์นี้', 'This week')}</button><button class="btn sm" data-act="wbWeek" data-n="7">${L2('สัปดาห์หน้า', 'Next')} ▶</button>
+      <button class="btn sm primary" data-act="wbPrint">🖨 ${L2('พิมพ์', 'Print')}</button></div></div>
+      <div class="wb-title">${esc(S.settings.schoolName || 'SUMMIT')} · ${L2('กระดานประจำสัปดาห์', 'Weekly board')} ${sh(from)} – ${dd(to)}${lvF ? ' · ' + esc(lvName(lvF)) : ''}</div>
+      <div class="wb-wrap"><div class="wb">${cols}</div></div>
+      <div class="wb-sum">
+        <div>👧 ${L2('เด็กมาเรียนสัปดาห์นี้', 'Children this week')}: <b>${new Set(all.filter(k => !k.leave).map(k => k.id)).size}</b> ${L2('คน', '')} · ${all.filter(k => !k.leave).length} ${L2('คาบ', 'seats')}</div>
+        <div><span class="wb-no">✗</span> ${L2('ขาด', 'Absent')}: ${list(all.filter(k => k.status === 'absent'))}</div>
+        <div>🚫 ${t('a_leave')}: ${list(all.filter(k => k.leave))}</div>
+        <div>🔁 ${t('mk')}: ${list(all.filter(k => k.makeup))}</div>
+        <div>⭐ ${L2('ทดลองเรียน', 'Trials')}: ${list(trials)}</div>
+        ${money_ ? `<div>💰 ${L2('ชำระแล้วสัปดาห์นี้', 'Paid this week')}: ${paid.length ? paid.map(p => `${esc(nick(p.studentId))} <small class="muted">${sh(p.date)} ${money(p.amount)}</small>`).join(', ') : '—'}</div>` : ''}
+      </div><p class="note noprint">✓ ${L2('มาแล้ว', 'present')} · ✗ ${L2('ขาด', 'absent')} · ${L2('ขีดฆ่า = ลา', 'struck = leave')} · ${L2('ชื่อในวงเล็บ = ระดับของเด็กเมื่อต่างจากระดับของคลาส', '(level) = child\'s level when different from the class')}</p></div>`;
+  }
   pages.timetable = () => {
     const u = ui.timetable;
     const gs = S.groups.filter(g => g.active && (!u.room || g.roomId === u.room) && (!u.teacher || g.teacherId === u.teacher)).sort((a, b) => a.start.localeCompare(b.start));
@@ -4552,7 +5093,7 @@ Object.assign(window.SummitI18n, {
     const grid = `<div class="tt">${cols.map(d => { const list = gs.filter(g => g.days.includes(d));
       return `<div class="tt-col"><div class="tt-h">${dl(d)}</div>${list.length ? list.map(g => `<div class="tt-item lv-${g.level}"><b>${esc(g.code)}</b><span>${g.start}–${g.end}</span><small>${esc(roomName(g.roomId))}</small><small>${esc(teacherName(g.teacherId))}</small></div>`).join('') : `<div class="tt-empty">${t('t_closed')}</div>`}</div>`; }).join('')}</div>`;
     const sched = u.studentId ? E.studentSchedule(S, u.studentId, u.month) : [];
-    return teacherWeekCard() + dayCalendar() + `<div class="card"><div class="spaced"><h3>${t('t_week')}</h3><div class="flex">
+    return wbCard() + teacherWeekCard() + dayCalendar() + `<div class="card"><div class="spaced"><h3>${t('t_week')}</h3><div class="flex">
       ${sel('timetable.room', [['', t('all') + ' ' + t('room')]].concat(S.rooms.map(r => [r.id, r.name])))}
       ${sel('timetable.teacher', [['', t('all') + ' ' + t('teacher')]].concat(S.teachers.map(r => [r.id, r.name])))}</div></div>${grid}</div>
       <div class="card"><div class="spaced"><h3>${t('t_student')}</h3><div class="flex">
@@ -5887,10 +6428,7 @@ Object.assign(window.SummitI18n, {
     // finance
     savePay: () => { const u = ui.finance; const r = E.recordPayment(S, { enrollmentId: u.payFor, ...u.pay }, today()); if (r.ok) { save(); u.payFor = null; u.receipt = r.payment.id; if (u.slipPending && r.payment.method !== 'cash') attachSlip(r.payment.id, u.slipPending); u.slipPending = null; toast(r.heldForRequest ? t('w_held2') : r.toWallet > 0 ? t('w_toWallet', { a: money(r.toWallet) }) : t('saved')); } else u.payErr = r.errors; },
     closePay: () => { ui.finance.payFor = null; ui.finance.slipPending = null; }, receipt: d => { ui.finance.receipt = d.id; window.scrollTo(0, 0); }, closeReceipt: () => { ui.finance.receipt = null; },
-    printReceipt: () => { // v0.62 80 mm slip: page height measured from the receipt itself (Chrome ignores "auto"), so Save as PDF gives an 80 mm-wide page that fits
-      if ((PREF.rc || {}).paper !== 'slip') return printNow('@page{size:A4;margin:12mm}');
-      const el = document.getElementById('print-area'), h = el ? Math.ceil(el.scrollHeight * 25.4 / 96) + 10 : 200;
-      document.body.classList.add('pr-slip'); printNow(`@page{size:80mm ${Math.max(60, h)}mm;margin:4mm}`); setTimeout(() => document.body.classList.remove('pr-slip'), 900); },
+    printReceipt: () => printNow((PREF.rc || {}).paper === 'slip' ? '@page{size:80mm auto;margin:3mm}' : '@page{size:A4;margin:12mm}'),
     leadAdd: () => { const u = ui.leads, r = E.addLead(S, { ...u.f, level: u.f.level || 'P13', source: u.f.source || 'walkin' }, today()); if (!r.ok) { u.f.err = r.errors; return; } save(); u.f = { level: u.f.level, source: u.f.source }; toast(t('saved')); },
     leadShow: d => { ui.leads.show = d.k; },
     leadStep: d => { const r = E.setLeadStep(S, d.id, 'contacted', {}, today()); showResult(r, t('saved')); },
@@ -5972,6 +6510,8 @@ Object.assign(window.SummitI18n, {
     dcPhone: () => { PREF.rosterPhone = !PREF.rosterPhone; savePref(); },
     dcPrint: d => { ui.timetable.prGid = d.id || 'all'; render(); setTimeout(() => { printNow('@page{size:A4;margin:12mm}'); setTimeout(() => { ui.timetable.prGid = null; render(); }, 900); }, 60); },
     twWeek: d => { const u = ui.timetable; u.twW = +d.n ? E.addDays(u.twW || twStart(), +d.n) : twStart(); },
+    wbWeek: d => { const u = ui.timetable, n = +d.n; u.wbW = n === 0 ? monOf(today()) : E.addDays(u.wbW || monOf(today()), n); },
+    wbPrint: () => { document.body.classList.add('pr-wb'); render(); setTimeout(() => { printNow('@page{size:A4 landscape;margin:8mm}'); setTimeout(() => { document.body.classList.remove('pr-wb'); render(); }, 900); }, 60); },
     twNames: () => { ui.timetable.twNames = ui.timetable.twNames === false; },
     twPrint: () => { const u = ui.timetable; u.twPrAll = (u.twT ?? 'x') === ''; document.body.classList.add('pr-tw'); render(); setTimeout(() => { printNow('@page{size:A4 landscape;margin:10mm}'); setTimeout(() => { document.body.classList.remove('pr-tw'); u.twPrAll = false; render(); }, 900); }, 60); },
     dcAttend: d => { ui.page = 'attendance'; ui.attendance.date = ui.timetable.day || today(); window.scrollTo(0, 0); },
@@ -6088,6 +6628,7 @@ Object.assign(window.SummitI18n, {
   }
   let hkNotice = '';
   function runHousekeeping() {
+    if (CL.role() === 'teacher') return;
     const r = E.housekeeping(S, today(), new Date().toISOString());
     if (r.changed) { save(); hkNotice = t('wl_hk', { p: r.promoted.length, e: r.expiredOffers.length, c: r.expiredCredits.length }); }
   }
@@ -6117,24 +6658,28 @@ Object.assign(window.SummitI18n, {
         ${u.err ? `<div class="alert err">${t('pin_rule')}</div>` : ''}<button class="btn primary" data-act="pinSet">${t('pin_setBtn')}</button>`}</div>`;
   }
   function render() {
+    const cg = CL.gate();
+    if (cg) { document.body.classList.add('locked'); applyTheme(); $('#view').innerHTML = cg; return; }
+    if (!CL.allowPage(ui.page)) ui.page = CL.homePage();
     if (locked) { document.body.classList.add('locked'); applyTheme(); $('#view').innerHTML = lockHtml(); const pi = $('#pin-in'); if (pi && document.activeElement !== pi) pi.focus(); return; }
     document.body.classList.remove('locked');
     runHousekeeping();
     document.documentElement.lang = lang() ? 'en' : 'th';
     applyTheme();
     const hid = (PREF.hideNav || []).filter(p => !['dashboard', 'settings'].includes(p));
-    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.62</small>`;
+    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.66</small>`;
     const ai = allActions(), cnt = keys => ai.filter(i => keys.includes(i.key)).reduce((a, i) => a + i.n, 0), urgent = keys => ai.some(i => keys.includes(i.key) && i.sev === 3);
     const BADGE = { enroll: ['pending', 'review', 'offerSoon'], attendance: ['attendance'], leads: ['leadsNew', 'trialFollow', 'trialMoved', 'trialToday'], finance: ['overdue', 'refundLeft'], tax: ['txWht', 'txSso', 'txCert', 'txPnd1k', 'txPnd50', 'txPnd51', 'txVat', 'txSetup', 'txClose'], books: ['bkUnpaid', 'bkAccrOld', 'bkReview'] };
-    const easy = isEasy(), EASY = ['dashboard', 'attendance', 'students', 'enroll', 'finance', 'shop', 'books'];
-    const SECT = [['nv_today', ['dashboard', 'attendance', 'timetable']], ['nv_people', ['students', 'leads', 'enroll', 'messages', 'parent']], ['nv_money', ['finance', 'shop', 'books', 'reports', 'tax']], ['nv_setup', ['classes', 'academic', 'settings']]];
+    const easy = isEasy(), EASY = ['dashboard', 'attendance', 'students', 'enroll', 'finance', 'shop', 'books', 'cloud'];
+    const SECT = [['nv_today', ['dashboard', 'attendance', 'timetable']], ['nv_people', ['students', 'leads', 'enroll', 'messages', 'parent']], ['nv_money', ['finance', 'shop', 'books', 'reports', 'tax']], ['nv_setup', ['classes', 'academic', 'settings', 'cloud']]];
     const btn = p => { const n = BADGE[p] ? cnt(BADGE[p]) : 0; return `<button data-act="go" data-page="${p}" class="${ui.page === p ? 'on' : ''}"><i>${ICON[p]}</i><span>${t('nav_' + p)}</span>${n ? `<b class="nv-b ${urgent(BADGE[p]) ? 'hot' : ''}">${n > 99 ? '99+' : n}</b>` : ''}</button>`; };
-    const show = p => NAV.includes(p) && ((easy ? EASY.includes(p) : !hid.includes(p)) || ui.page === p);
+    const show = p => NAV.includes(p) && CL.allowPage(p) && ((easy ? EASY.includes(p) : !hid.includes(p)) || ui.page === p);
     $('#nav').innerHTML = SECT.map(([k, ps]) => { const vis = ps.filter(show); return vis.length ? `<div class="nv-h">${t(k)}</div>` + vis.map(btn).join('') : ''; }).join('')
       + NAV.filter(p => !SECT.some(x => x[1].includes(p)) && show(p)).map(btn).join('')
       + `<button data-act="setMode" class="nv-mode" title="${esc(easy ? t('em_more') : '')}"><i>${easy ? '☰' : '✦'}</i><span>${t(easy ? 'em_toFull' : 'em_toEasy')}</span></button>`;
-    const mb = $('#mbar'); if (mb) mb.innerHTML = [['dashboard', '▦', 'mb_today'], ['attendance', '☑', 'qa_att'], ['enroll', '✎', 'qa_enroll'], ['finance', '฿', 'qa_pay']].map(([pg, ic, k]) => `<button data-act="go" data-page="${pg}" class="${ui.page === pg ? 'on' : ''}"><i>${ic}</i><span>${t(k)}</span></button>`).join('') + `<button data-act="mbMenu"><i>☰</i><span>${t('mb_menu')}</span></button>`;
+    const mb = $('#mbar'); if (mb) mb.innerHTML = [['dashboard', '▦', 'mb_today'], ['attendance', '☑', 'qa_att'], ['enroll', '✎', 'qa_enroll'], ['finance', '฿', 'qa_pay']].filter(x => CL.allowPage(x[0])).map(([pg, ic, k]) => `<button data-act="go" data-page="${pg}" class="${ui.page === pg ? 'on' : ''}"><i>${ic}</i><span>${t(k)}</span></button>`).join('') + `<button data-act="mbMenu"><i>☰</i><span>${t('mb_menu')}</span></button>`;
     $('#title').textContent = t('nav_' + ui.page); if ($('#qs')) $('#qs').placeholder = t('qs_ph');
+    let cs = $('#cloudst'); if (!cs) { $('#lab').insertAdjacentHTML('beforebegin', '<span id="cloudst" class="noprint"></span>'); cs = $('#cloudst'); } cs.innerHTML = CL.chip();
     $('#lab').textContent = isLive() ? t('lab_live') : t('lab'); $('#lab').className = 'tag labtag' + (isLive() ? ' live' : ''); $('#sub').textContent = t('sub') + ' · ' + dd(today());
     const L = S.settings.lang || 'th';
     $('#lang').innerHTML = [['th', 'ไทย'], ['en', 'EN'], ['both', 'ไทย/EN']].map(([k, n]) => `<button data-act="setLang" data-l="${k}" class="${L === k ? 'on' : ''}" aria-pressed="${L === k}">${n}</button>`).join('');
@@ -6163,8 +6708,11 @@ Object.assign(window.SummitI18n, {
     const el = ev.target.closest('[data-act]'); if (!el || el.disabled) return;
     const fn = A[el.dataset.act]; if (!fn) return;
     if (el.tagName !== 'INPUT') ev.preventDefault();
-    const act = el.dataset.act, rev0 = S._rev, snap = NO_UNDO.has(act) || locked ? null : JSON.stringify(S);
-    fn(el.dataset, el); render();
+    const act = el.dataset.act, rev0 = S._rev, tch = CL.role() === 'teacher', lk0 = CL.lockedSnap(S), snap = (NO_UNDO.has(act) || locked) && !tch && !lk0 ? null : JSON.stringify(S);
+    fn(el.dataset, el);
+    if (tch && S._rev !== rev0 && !CL.teacherCan(act)) { const r = storedRev(); S = JSON.parse(snap); S._rev = r; save(); toast(t('cl_teacherNo'), 'warn'); render(); return; }
+    if (lk0 && S._rev !== rev0 && CL.lockedSnap(S) !== lk0) { const r = storedRev(); S = JSON.parse(snap); S._rev = r; save(); toast(t('cl_adminNo'), 'warn'); render(); return; }
+    render();
     if (snap && S._rev !== rev0 && !otherTabSaved) { undoSnap = snap; showUndo(); }
   });
   function bind(ev) {
@@ -6227,6 +6775,10 @@ Object.assign(window.SummitI18n, {
     const el = document.elementFromPoint(ev.clientX, ev.clientY), twin = el && el.closest ? el.closest('[data-act]') : null;
     if (twin && twin !== p0 && twin.dataset.act === p0.dataset.act && JSON.stringify(twin.dataset) === JSON.stringify(p0.dataset)) setTimeout(() => twin.click(), 0);
   }, true);
+  pages.cloud = () => CL.pageHtml();
+  Object.assign(A, CL.actions);
+  CL.init({ getS: () => S, setS: v => { S = v; }, commit: () => save(), render: () => render(), toast, lang, ui, key: KEY, storedRev, money, today: localToday,
+    blank: () => window.SummitSeed.liveSeed(localToday().slice(0, 7)), restore: s => { restoreState(s); render(); } });
   render();
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
   window.__summit = { get state() { return S; }, ui, E, save: () => { save(); render(); } }; // test hook (demo only)
