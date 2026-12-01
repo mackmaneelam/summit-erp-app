@@ -183,10 +183,49 @@ body.printing.pr-qr .qr-sheet{display:block}
 .reg-poster{display:none;text-align:center;font-family:inherit}.rp-school{font-size:22px;font-weight:700;color:#2f5be0;margin-top:10mm}.rp-h{font-size:40px;font-weight:800;line-height:1.2;margin:6mm 0}.rp-h span{font-size:26px;font-weight:600;color:#5b6478}
 .rp-qr svg{width:120mm;height:120mm}.rp-t{font-size:22px;font-weight:700;margin-top:6mm}.rp-t span{font-size:17px;font-weight:500;color:#5b6478}.rp-s{font-size:16px;margin-top:5mm;color:#334}.rp-url{font-size:11px;color:#889;margin-top:6mm;word-break:break-all}
 body.printing.pr-poster .reg-poster{display:block}body.printing.pr-poster .main>#view>*{display:none!important}body.printing.pr-poster .main>#view>.card:first-child{display:block!important;border:0;box-shadow:none}body.printing.pr-poster .main>#view>.card:first-child>*:not(.reg-poster){display:none!important}body.printing.pr-qr .main>#view>*:not(#qr-sheet){display:none!important}
+
+/* v0.76 certificate designs (landscape A4; sizes in cqw so the preview and the print match) */
+.cert-wrap{container-type:inline-size;width:100%;max-width:1000px;margin:0 auto 12px}
+.cert2{position:relative;aspect-ratio:297/210;overflow:hidden;background:#fff;color:#1b2338;font-family:Georgia,"Times New Roman","Sarabun",serif;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.1);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cert2 *{box-sizing:border-box}.cert2 .c-body{position:absolute;inset:8% 11%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;z-index:3}
+.c-logo{max-height:8.5cqw;max-width:24cqw;object-fit:contain}.c-mono{font-size:5cqw;line-height:1}
+.c-school{font:700 1.8cqw/1.25 "Sarabun","Noto Sans Thai",system-ui,sans-serif;letter-spacing:.15cqw;text-transform:uppercase}
+.c-head{font-size:4.4cqw;font-weight:700;line-height:1.1}.c-award{font:400 1.55cqw "Sarabun",system-ui,sans-serif;color:#5b6478}
+.c-name{font-size:4.3cqw;font-weight:700;padding:0 4cqw .3cqw;border-bottom:.22cqw solid currentColor;min-width:46cqw;line-height:1.25}
+.c-line{font:400 1.75cqw/1.45 "Sarabun",system-ui,sans-serif;max-width:68cqw}.c-date{font:400 1.35cqw "Sarabun",sans-serif;color:#5b6478}
+.c-signs{display:flex;justify-content:space-around;width:100%;margin-top:2.2cqw;font:400 1.3cqw "Sarabun",sans-serif}.c-signs>div{min-width:22cqw}.c-signs .ln{border-top:.12cqw solid #555;padding-top:.5cqw}.c-signs b{display:block;font-size:1.45cqw}
+.c-deco,.c-seal,.c-corner,.c-star{position:absolute;z-index:1;pointer-events:none}.c-seal,.c-corner,.c-star{display:none}
+/* 1 classic navy */
+.cert-t-classic .c-deco{inset:2.2cqw;border:.7cqw double #2f5be0}.cert-t-classic .c-deco::after{content:"";position:absolute;inset:1.2cqw;border:.12cqw solid #9db1ee}.cert-t-classic .c-head{color:#2f5be0}
+/* 2 gold */
+.cert-t-gold{background:radial-gradient(circle at 50% 40%,#fffdf6 0,#fbf3dc 100%)}.cert-t-gold .c-deco{inset:1.8cqw;border:1.1cqw solid;border-image:linear-gradient(135deg,#9c7200,#f6dc7c,#a77c06,#f8e391,#9c7200) 1}
+.cert-t-gold .c-deco::after{content:"";position:absolute;inset:1cqw;border:.15cqw solid #c9a43c}.cert-t-gold .c-head{color:#8a6510;letter-spacing:.1cqw}.cert-t-gold .c-name{font-style:italic;color:#5a430a;border-color:#c9a43c}
+.cert-t-gold .c-corner{display:block;font-size:3.4cqw;color:#b48a1c;line-height:1}.cert-t-gold .c1{top:3.6cqw;left:4cqw}.cert-t-gold .c2{top:3.6cqw;right:4cqw}.cert-t-gold .c3{bottom:3.6cqw;left:4cqw}.cert-t-gold .c4{bottom:3.6cqw;right:4cqw}
+.cert-t-gold .c-seal{display:flex;right:7cqw;bottom:7.5cqw;width:10cqw;height:10cqw;border-radius:50%;align-items:center;justify-content:center;font:700 1.25cqw/1.15 "Sarabun",sans-serif;color:#5a430a;background:radial-gradient(circle,#f8e391 0,#d4a72c 70%,#9c7200 100%);box-shadow:0 0 0 .5cqw #fff8dc,0 0 0 .7cqw #c9a43c}
+/* 3 modern band */
+.cert-t-modern .c-deco{left:0;top:0;bottom:0;width:27%;background:linear-gradient(160deg,#0f2a42 0,#2f5be0 100%)}.cert-t-modern .c-deco::after{content:"";position:absolute;top:0;bottom:0;right:-3cqw;width:3cqw;background:#ffc542}
+.cert-t-modern .c-body{inset:8% 6% 8% 33%}.cert-t-modern .c-head{font-family:"Sarabun",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.3cqw;font-size:3.6cqw;color:#0f2a42}.cert-t-modern .c-name{color:#2f5be0;border-color:#ffc542}
+.cert-t-modern .c-star{display:block;left:4.5cqw;top:50%;transform:translateY(-50%);font-size:12cqw;color:rgba(255,255,255,.18);line-height:1}
+/* 4 kids rainbow */
+.cert-t-kids{background:radial-gradient(circle at 8% 15%,#ffe3e3 0 3cqw,transparent 3.1cqw),radial-gradient(circle at 92% 18%,#e0f4ff 0 4cqw,transparent 4.1cqw),radial-gradient(circle at 88% 85%,#fff4c2 0 3.5cqw,transparent 3.6cqw),radial-gradient(circle at 10% 86%,#e5f8e1 0 3.2cqw,transparent 3.3cqw),#fffdf7}
+.cert-t-kids .c-deco{inset:1.8cqw;border:1cqw solid;border-radius:3cqw;border-image:linear-gradient(90deg,#ff6b6b,#ffb84d,#ffd93d,#6bcb77,#4d96ff,#c77dff) 1}
+.cert-t-kids .c-head{font-family:"Chalkboard SE","Comic Sans MS","Sarabun",cursive;color:#ff6b6b;font-size:4.8cqw}.cert-t-kids .c-name{color:#4d96ff;border-color:#ffd93d;font-family:"Chalkboard SE","Comic Sans MS","Sarabun",cursive}
+.cert-t-kids .c-star{display:block;font-size:3.6cqw;line-height:1}.cert-t-kids .s1{left:6cqw;top:6cqw}.cert-t-kids .s2{right:6cqw;top:7cqw}.cert-t-kids .s3{left:7cqw;bottom:7cqw}.cert-t-kids .s4{right:7cqw;bottom:6cqw}
+/* 5 award ribbon */
+.cert-t-award .c-deco{inset:0;border-top:5.5cqw solid #0f2a42;border-bottom:5.5cqw solid #0f2a42}.cert-t-award .c-deco::after{content:"";position:absolute;left:0;right:0;top:.9cqw;bottom:.9cqw;border-top:.4cqw solid #c8102e;border-bottom:.4cqw solid #c8102e}
+.cert-t-award .c-body{inset:10% 18% 10% 11%}.cert-t-award .c-head{color:#c8102e}
+.cert-t-award .c-seal{display:flex;right:5cqw;top:50%;transform:translateY(-55%);width:12cqw;height:12cqw;border-radius:50%;background:radial-gradient(circle,#ffd700 0,#f0b400 65%,#b8860b 100%);align-items:center;justify-content:center;font:700 3.8cqw "Sarabun",sans-serif;color:#7a5600;box-shadow:0 0 0 .6cqw #fff,0 0 0 1cqw #c8102e}
+.cert-t-award .c-seal::before,.cert-t-award .c-seal::after{content:"";position:absolute;top:10.5cqw;width:3.2cqw;height:7cqw;background:#c8102e;z-index:-1;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}.cert-t-award .c-seal::before{left:2.4cqw;transform:rotate(14deg)}.cert-t-award .c-seal::after{right:2.4cqw;transform:rotate(-14deg)}
+/* 6 minimal */
+.cert-t-minimal .c-deco{inset:3cqw;border:.12cqw solid #9aa3b5}.cert-t-minimal .c-head{font-family:"Sarabun",system-ui,sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:.7cqw;font-size:2.8cqw;color:#5b6478}
+.cert-t-minimal .c-name{font-style:italic;font-weight:400;font-size:5cqw;border-bottom:.08cqw solid #9aa3b5;color:#1b2338}
+.cert-styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:6px 0 10px}.cert-styles button{all:unset;cursor:pointer;border:2px solid var(--line,#dde);border-radius:10px;padding:4px;text-align:center;font-size:12px}
+.cert-styles button.on{border-color:var(--accent,#2f5be0);background:rgba(47,91,224,.06)}.cert-styles .mini{container-type:inline-size;width:100%;pointer-events:none}.cert-styles .mini .cert2{box-shadow:none}
+body.printing.pr-cert .main,body.printing.pr-cert #view{padding:0!important;margin:0!important}body.printing.pr-cert #print-area.cert-wrap{width:297mm;max-width:none;margin:0}body.printing.pr-cert .cert2{width:297mm;height:210mm;aspect-ratio:auto;box-shadow:none}
 </style>
 </head>
 <body>
-<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.75</small></div><nav id="nav"></nav></aside>
+<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.76</small></div><nav id="nav"></nav></aside>
 <main class="main">
   <div class="head"><div><h1 id="title"></h1><div class="muted tiny" id="sub"></div></div>
     <div class="r"><div class="qs noprint"><input id="qs" type="search" autocomplete="off"><div class="qs-r" id="qsr" hidden></div></div><span class="tag labtag" id="lab"></span><div class="langsw" id="lang" role="group" aria-label="Language / ภาษา"></div></div></div>
@@ -2793,7 +2832,7 @@ window.SummitI18n = {
   cf_title: ['ระดับภาษา (CEFR)', 'English level (CEFR)'], cf_now: ['ระดับปัจจุบัน', 'Current level'], cf_add: ['บันทึกระดับ', 'Record level'], cf_kind: ['ประเภท', 'Type'], cf_place: ['สอบวัดระดับ', 'Placement test'], cf_review: ['ประเมินเลื่อนระดับ', 'Level review'], cf_score: ['คะแนน', 'Score'],
   sx_title: ['ดาวความดี', 'Stars'], sx_give: ['⭐ ให้ดาว', '⭐ Give star'], sx_q: ['ให้ดาวเพราะอะไร (ไม่ใส่ก็ได้)', 'What for? (optional)'], sx_month: ['เดือนนี้ {n} ดวง · ทั้งหมด {t} ดวง', '{n} this month · {t} in total'], sx_given: ['ให้ดาวแล้ว', 'Star given'],
   ct_title: ['บันทึกการติดต่อผู้ปกครอง', 'Parent contact log'], ct_phone: ['โทร', 'Phone'], ct_line: ['LINE', 'LINE'], ct_meet: ['คุยที่โรงเรียน', 'In person'], ct_add: ['บันทึก', 'Save'],
-  ce_btn: ['🏅 ใบประกาศ', '🏅 Certificate'], ce_title: ['ใบประกาศนียบัตร', 'Certificate'], ce_head: ['หัวข้อ', 'Title'], ce_line: ['ข้อความ', 'Text'], ce_print: ['พิมพ์ใบประกาศ', 'Print certificate'],
+  ce_btn: ['🏅 ใบประกาศ', '🏅 Certificate'], ce_style: ['เลือกแบบ', 'Design'], cs_classic: ['คลาสสิก (กรมท่า)', 'Classic navy'], cs_gold: ['ทองหรูหรา', 'Gold'], cs_modern: ['โมเดิร์น', 'Modern'], cs_kids: ['เด็กเล็ก สีสดใส', 'Kids rainbow'], cs_award: ['รางวัล + เหรียญ', 'Award medal'], cs_minimal: ['มินิมอล', 'Minimal'], ce_nameMode: ['ชื่อบนใบ', 'Name shown'], ce_nmFull: ['ชื่อ-นามสกุล', 'Full name'], ce_nmNick: ['ชื่อเล่น', 'Nickname'], ce_nmBoth: ['ชื่อ-นามสกุล (ชื่อเล่น)', 'Full name (nickname)'], ce_awardLbl: ['ข้อความเหนือชื่อ', 'Line above the name'], ce_seal: ['ข้อความในตราทอง', 'Seal text'], ce_s1lbl: ['ผู้ลงนามคนที่ 1 (ชื่อ / ตำแหน่ง)', 'Signer 1 (name / title)'], ce_s2lbl: ['ผู้ลงนามคนที่ 2 (ชื่อ / ตำแหน่ง)', 'Signer 2 (name / title)'], ce_signName: ['ชื่อผู้ลงนาม (ไม่ใส่ก็ได้)', 'Name (optional)'], ce_s1: ['ครูผู้สอน', 'Teacher'], ce_s2: ['ผู้อำนวยการ', 'Director'], ce_tip: ['หัวข้อเลือกจากรายการ หรือพิมพ์เองได้ · ตอนพิมพ์ เลือกกระดาษ A4 แนวนอน และเปิด "กราฟิกพื้นหลัง" (Background graphics) เพื่อให้สีครบ · เลือก Save as PDF เพื่อส่ง LINE ได้', 'Pick a title or type your own · print on A4 landscape with Background graphics on · Save as PDF to send on LINE'], ce_saveDef: ['ตั้งเป็นค่าเริ่มต้น', 'Save as default'], ce_defSaved: ['บันทึกแบบ หัวข้อ และชื่อผู้ลงนามเป็นค่าเริ่มต้นแล้ว', 'Saved as the default'], ce_title: ['ใบประกาศนียบัตร', 'Certificate'], ce_head: ['หัวข้อ', 'Title'], ce_line: ['ข้อความ', 'Text'], ce_print: ['พิมพ์ใบประกาศ', 'Print certificate'],
   ce_defHead: ['Certificate of Achievement', 'Certificate of Achievement'], ce_defLine: ['ได้ผ่านการเรียนระดับ {l} ด้วยความตั้งใจ', 'has successfully completed level {l}'], ce_given: ['ให้ไว้ ณ วันที่ {d}', 'Given on {d}'], ce_award: ['ขอมอบใบประกาศนียบัตรนี้ให้ไว้เพื่อแสดงว่า', 'This certifies that'],
   rk_title: ['เด็กที่ควรโทรคุย (ขาด/ลาบ่อย)', 'Children to call (missing classes)'], rk_row: ['ขาด/ลา {m} จาก {t} ครั้ง ({r}% มาเรียน){s}', 'missed {m} of {t} ({r}% attended){s}'], rk_streak: [' · ไม่มา 2 ครั้งติด', ' · missed 2 in a row'],
   pl_title: ['ชุดเรียนใกล้หมด ยังไม่ต่อ', 'Packs running out, not renewed'], pl_row: ['เหลือ {r} ครั้ง · ถึง {d}', '{r} left · until {d}'],
@@ -3198,7 +3237,7 @@ const QR = (function () {
 })();
 window.SummitQR = QR;
 
-/* SUMMIT School ERP NEXT v0.75 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
+/* SUMMIT School ERP NEXT v0.76 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
 /* v0.49 ease-of-use texts */
 Object.assign(window.SummitI18n, {
   em_easy: ['โหมดง่าย', 'Simple mode'], em_full: ['โหมดเต็ม', 'Full mode'], em_toFull: ['แสดงทุกเมนู (โหมดเต็ม)', 'Show all menus (full mode)'], em_toEasy: ['กลับโหมดง่าย', 'Back to simple mode'],
@@ -3658,7 +3697,7 @@ Object.assign(window.SummitI18n, {
   tx_voidQ: ['ยกเลิกรายการจ่ายนี้? (รายจ่ายที่ผูกไว้จะถูกยกเลิกด้วย) เหตุผล', 'Void this payment? (its linked expense is voided too) Reason'],
   rc_taxId: ['เลขประจำตัวผู้เสียภาษี', 'Tax ID'], rc_vatEx: ['ค่าเรียนได้รับยกเว้นภาษีมูลค่าเพิ่ม', 'Tuition is VAT-exempt'], rc_words: ['จำนวนเงิน (ตัวอักษร)', 'Amount in words']
 });
-/* SUMMIT School ERP NEXT v0.75 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
+/* SUMMIT School ERP NEXT v0.76 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
  * The app keeps working from localStorage exactly as before; this layer copies the data to Firestore and back.
  * Data is split into "parts" so roles can be enforced by Firestore Security Rules:
  *   settings (owner writes) · people · classes · money · misc (owner+admin) · acct (owner only) · att (everyone) · tview (teacher-safe copy).
@@ -5425,15 +5464,35 @@ window.SummitCloud = (function () {
         <button class="btn sm primary" data-act="ctAdd" data-id="${s.id}">${t('ct_add')}</button>${ct.err ? errs(ct.err) : ''}
         ${(s.contacts || []).slice(0, 15).map(c => `<div class="rowline"><span class="tiny">${dd(c.date)} · ${t('ct_' + c.channel)}</span><span>${esc(c.note)}</span></div>`).join('')}</div>` + certCard(s);
   }
+  const CERT_STYLES = [['classic', 'cs_classic'], ['gold', 'cs_gold'], ['modern', 'cs_modern'], ['kids', 'cs_kids'], ['award', 'cs_award'], ['minimal', 'cs_minimal']];
+  const CERT_HEADS = ['Certificate of Achievement', 'Certificate of Completion', 'Certificate of Excellence', 'Star Student Award', 'Perfect Attendance Award', 'Most Improved Student', 'Certificate of Participation'];
+  function certDesign(st, d, mini) {
+    const logo = S.settings.logo ? `<img class="c-logo" src="${S.settings.logo}" alt="">` : '<div class="c-mono">🏔️</div>';
+    const deco = `<div class="c-deco"></div><div class="c-corner c1">✦</div><div class="c-corner c2">✦</div><div class="c-corner c3">✦</div><div class="c-corner c4">✦</div>`
+      + (st === 'kids' ? `<div class="c-star s1">⭐</div><div class="c-star s2">🌟</div><div class="c-star s3">🎉</div><div class="c-star s4">⭐</div>` : st === 'modern' ? `<div class="c-star">★</div>` : '')
+      + (st === 'gold' ? `<div class="c-seal">${esc(d.sealTxt)}</div>` : st === 'award' ? `<div class="c-seal">★</div>` : '');
+    const signs = mini ? '' : `<div class="c-signs"><div><div style="height:3cqw"></div><div class="ln"><b>${esc(d.s1n)}</b>${esc(d.s1)}</div></div><div><div style="height:3cqw"></div><div class="ln"><b>${esc(d.s2n)}</b>${esc(d.s2)}</div></div></div>`;
+    return `<div class="cert2 cert-t-${st}">${deco}<div class="c-body">${logo}<div class="c-school">${esc(d.school)}</div><div class="c-head">${esc(d.head)}</div><div class="c-award">${esc(d.award)}</div>
+      <div class="c-name">${esc(d.name)}</div>${mini ? '' : `<div class="c-line">${esc(d.line)}</div><div class="c-date">${esc(d.given)}</div>`}${signs}</div></div>`;
+  }
   function certCard(s) {
     const u = ui.students; if (u.cert !== s.id) return '';
-    const c = u.certF || {}, head = c.head ?? t('ce_defHead'), line = c.line ?? t('ce_defLine', { l: s.cefr || lv(s.level) }), date = c.date || today();
-    return `<div class="card noprint"><h3>${t('ce_title')}</h3><div class="fields">${fld(t('ce_head'), `<input data-bind="students.certF.head" data-live value="${esc(head)}">`)}${fld(t('ce_line'), `<input data-bind="students.certF.line" data-live value="${esc(line)}">`)}${fld(t('date'), `<input type="date" data-bind="students.certF.date" data-live value="${esc(date)}">`)}</div>
-      <div class="flex"><button class="btn primary" data-act="certPrint">🖨 ${t('ce_print')}</button><button class="btn" data-act="certClose">${t('close')}</button></div></div>
-      <div class="card cert" id="print-area"><div class="cert-in">${S.settings.logo ? `<img src="${S.settings.logo}" alt="" style="max-height:80px;max-width:220px">` : '<div style="font-size:40px">🏔️</div>'}
-        <div class="cert-school">${esc(S.settings.schoolName || '')}</div><div class="cert-head">${esc(head)}</div><div class="cert-small">${t('ce_award')}</div>
-        <div class="cert-name">${esc(s.name)}</div><div class="cert-line">${esc(line)}</div><div class="cert-small">${t('ce_given', { d: dd(date) })}</div>
-        <div class="cert-sign"><span>..............................<br>${t('teacher')}</span><span>..............................<br>${t('sr_sign').split('/')[1] ? t('sr_sign').split('/')[1].replace(/\.+/g, '').trim() : ''}</span></div></div></div>`;
+    const c = u.certF || {}, st = c.style || (PREF.certStyle || 'classic'), head = c.head ?? (PREF.certHead || t('ce_defHead')), date = c.date || today();
+    const nm = c.nameMode || 'full', name = nm === 'nick' ? (s.nickname || s.name) : nm === 'both' && s.nickname ? `${s.name} (${s.nickname})` : s.name;
+    const d = { school: S.settings.schoolName || '', head, award: c.award ?? t('ce_award'), name, line: c.line ?? t('ce_defLine', { l: s.cefr || lv(s.level) }), given: t('ce_given', { d: dd(date) }),
+      s1: c.s1 ?? t('ce_s1'), s1n: c.s1n ?? (PREF.certS1n || ''), s2: c.s2 ?? t('ce_s2'), s2n: c.s2n ?? (PREF.certS2n || ''), sealTxt: c.sealTxt ?? 'SUMMIT\n★' };
+    d.sealTxt = String(d.sealTxt).replace(/\\n/g, ' ');
+    const inp2 = (k, v, extra) => `<input data-bind="students.certF.${k}" data-live value="${esc(v)}" ${extra || ''}>`;
+    return `<div class="card noprint"><h3>🏅 ${t('ce_title')}</h3>
+      <div class="tiny" style="margin-bottom:2px">${t('ce_style')}</div><div class="cert-styles">${CERT_STYLES.map(([k, lab]) => `<button class="${st === k ? 'on' : ''}" data-act="certStyle" data-v="${k}"><div class="mini">${certDesign(k, Object.assign({}, d, { name: s.nickname || s.name }), true)}</div>${t(lab)}</button>`).join('')}</div>
+      <div class="fields two">${fld(t('ce_head'), `<input data-bind="students.certF.head" data-live list="ce-heads" value="${esc(head)}"><datalist id="ce-heads">${CERT_HEADS.map(h => `<option value="${esc(h)}">`).join('')}</datalist>`)}
+        ${fld(t('ce_nameMode'), `<select data-bind="students.certF.nameMode" data-live><option value="full" ${nm === 'full' ? 'selected' : ''}>${t('ce_nmFull')}</option><option value="nick" ${nm === 'nick' ? 'selected' : ''}>${t('ce_nmNick')}</option><option value="both" ${nm === 'both' ? 'selected' : ''}>${t('ce_nmBoth')}</option></select>`)}
+        ${fld(t('ce_awardLbl'), inp2('award', d.award))}${fld(t('ce_line'), inp2('line', d.line))}
+        ${fld(t('date'), `<input type="date" data-bind="students.certF.date" data-live value="${esc(date)}">`)}${st === 'gold' ? fld(t('ce_seal'), inp2('sealTxt', d.sealTxt, 'maxlength="20"')) : '<div></div>'}
+        ${fld(t('ce_s1lbl'), inp2('s1n', d.s1n, `placeholder="${esc(t('ce_signName'))}"`) + inp2('s1', d.s1))}${fld(t('ce_s2lbl'), inp2('s2n', d.s2n, `placeholder="${esc(t('ce_signName'))}"`) + inp2('s2', d.s2))}</div>
+      <p class="tiny muted">${t('ce_tip')}</p>
+      <div class="flex"><button class="btn primary" data-act="certPrint">🖨 ${t('ce_print')}</button><button class="btn" data-act="certSaveDef">${t('ce_saveDef')}</button><button class="btn" data-act="certClose">${t('close')}</button></div></div>
+      <div class="cert-wrap" id="print-area">${certDesign(st, d, false)}</div>`;
   }
   function studentReport(s) {
     const u = ui.students; if (u.report !== s.id) return '';
@@ -6670,7 +6729,9 @@ window.SummitCloud = (function () {
     ctAdd: d => { const c = ui.students.ct || {}; const r = E.logContact(S, d.id, c, today()); if (!r.ok) { ui.students.ct = { ...c, err: r.errors }; return; } save(); ui.students.ct = {}; toast(t('saved')); },
     certOpen: d => { ui.students.cert = d.id; ui.students.certF = {}; ui.students.report = null; },
     certClose: () => { ui.students.cert = null; },
-    certPrint: () => printNow('@page{size:A4 landscape;margin:10mm}'),
+    certPrint: () => { document.body.classList.add('pr-cert'); printNow('@page{size:A4 landscape;margin:0}'); setTimeout(() => document.body.classList.remove('pr-cert'), 900); },
+    certStyle: d => { ui.students.certF = Object.assign(ui.students.certF || {}, { style: d.v }); },
+    certSaveDef: () => { const c = ui.students.certF || {}; PREF.certStyle = c.style || PREF.certStyle || 'classic'; if (c.head) PREF.certHead = c.head; if (c.s1n != null) PREF.certS1n = c.s1n; if (c.s2n != null) PREF.certS2n = c.s2n; savePref(); toast(t('ce_defSaved')); },
     dupOpen: () => { ui.page = 'students'; ui.students.dup = true; window.scrollTo(0, 0); },
     fcM: d => { ui.finance.fcM = d.m; },
     fcOpen: () => { ui.finance.fcOpen = !ui.finance.fcOpen; },
@@ -6899,7 +6960,7 @@ window.SummitCloud = (function () {
     document.documentElement.lang = lang() ? 'en' : 'th';
     applyTheme();
     const hid = (PREF.hideNav || []).filter(p => !['dashboard', 'settings'].includes(p));
-    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.75</small>`;
+    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.76</small>`;
     const ai = allActions(), cnt = keys => ai.filter(i => keys.includes(i.key)).reduce((a, i) => a + i.n, 0), urgent = keys => ai.some(i => keys.includes(i.key) && i.sev === 3);
     const BADGE = { enroll: ['pending', 'review', 'offerSoon'], attendance: ['attendance'], leads: ['leadsNew', 'trialFollow', 'trialMoved', 'trialToday'], finance: ['overdue', 'refundLeft'], tax: ['txWht', 'txSso', 'txCert', 'txPnd1k', 'txPnd50', 'txPnd51', 'txVat', 'txSetup', 'txClose'], books: ['bkUnpaid', 'bkAccrOld', 'bkReview'] };
     const easy = isEasy(), EASY = ['dashboard', 'attendance', 'students', 'enroll', 'finance', 'shop', 'books', 'cloud'];
