@@ -169,10 +169,15 @@ body.dark .bar{background:#2a303b}body.dark .stat.link:hover{border-color:#4d6aa
 @media (max-width:700px){.wb{grid-template-columns:1fr}.wb-col{min-height:0}}
 @media print{.wb-title{display:block;font-size:15px;font-weight:700;margin-bottom:6px}.wb{grid-template-columns:repeat(7,1fr)!important}.wb-col{min-height:0;padding:3px}.wb-kid{font-size:10.5px}.wb-cls{font-size:9.5px;padding:2px 4px;break-inside:avoid}.wb-h{font-size:9.5px}.wb-sub{font-size:8.5px}.wb-sum>div{font-size:10px}.wb-col.wb-today{border:1px solid #999}}
 body.printing.pr-wb .main>#view>*:not(#wb-print){display:none!important}
+
+/* v0.67 slips from LINE */
+.li-row{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:8px 0;border-top:1px solid #e3e7ef}.li-row:first-of-type{border-top:0}
+.li-img{width:100px;max-height:160px;object-fit:cover;border-radius:8px;border:1px solid #d6dce6;cursor:zoom-in}
+.li-zoom img{max-width:100%;max-height:80vh;border-radius:8px}
 </style>
 </head>
 <body>
-<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.66</small></div><nav id="nav"></nav></aside>
+<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.67</small></div><nav id="nav"></nav></aside>
 <main class="main">
   <div class="head"><div><h1 id="title"></h1><div class="muted tiny" id="sub"></div></div>
     <div class="r"><div class="qs noprint"><input id="qs" type="search" autocomplete="off"><div class="qs-r" id="qsr" hidden></div></div><span class="tag labtag" id="lab"></span><div class="langsw" id="lang" role="group" aria-label="Language / ภาษา"></div></div></div>
@@ -3184,7 +3189,7 @@ const QR = (function () {
 })();
 window.SummitQR = QR;
 
-/* SUMMIT School ERP NEXT v0.66 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
+/* SUMMIT School ERP NEXT v0.67 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
 /* v0.49 ease-of-use texts */
 Object.assign(window.SummitI18n, {
   em_easy: ['โหมดง่าย', 'Simple mode'], em_full: ['โหมดเต็ม', 'Full mode'], em_toFull: ['แสดงทุกเมนู (โหมดเต็ม)', 'Show all menus (full mode)'], em_toEasy: ['กลับโหมดง่าย', 'Back to simple mode'],
@@ -3640,11 +3645,11 @@ Object.assign(window.SummitI18n, {
   ai_txVat: ['รายรับใกล้เกณฑ์ VAT 1.8 ล้าน — ตรวจใบอนุญาตโรงเรียน', 'Income near the ฿1.8M VAT level — check the school licence'],
   err_noPayee: ['เลือกผู้รับเงิน', 'Pick a payee'], err_badWht: ['ภาษีที่หักต้องเป็น 0 ถึงจำนวนเงินที่จ่าย', 'Tax must be between 0 and the amount paid'],
   err_taxIdLen: ['เลขประจำตัวผู้เสียภาษีต้องมี 13 หลัก', 'Tax ID must have 13 digits'], err_badKind: ['เลือกประเภทผู้รับเงิน', 'Pick a payee type'], err_nameRequired: ['กรอกชื่อ', 'Enter a name'],
-  cl_teacherNo: ['บัญชีครูแก้ส่วนนี้ไม่ได้ (เช็กชื่อได้อย่างเดียว)', 'Teacher accounts cannot change this (attendance only)'], cl_adminNo: ['บัญชีแอดมินแก้ตั้งค่า ภาษี หรือบัญชี/รายจ่ายไม่ได้ — ให้เจ้าของทำ', 'Admin accounts cannot change settings, tax or accounts — ask the owner'], tx_saved: ['บันทึกแล้ว — ภาษีที่หัก {a}', 'Saved — tax withheld {a}'], tx_warnCheck: ['บันทึกแล้ว แต่เลข 13 หลักอาจพิมพ์ผิด (เลขตรวจสอบไม่ตรง) — ตรวจกับบัตรอีกครั้ง', 'Saved, but the 13-digit number may be mistyped (check digit) — compare with the card'],
+  li_title: ['สลิปจาก LINE รอจับคู่', 'Slips from LINE to match'], li_hint: ['ผู้ปกครองส่งสลิปเข้า LINE OA แล้วมาอยู่ที่นี่ · เลือกนักเรียน แล้วกด "รับเงิน" ระบบจะแนบสลิปให้ในใบเสร็จเอง', 'Parents sent these to the LINE OA · pick the student, then "Receive" — the slip is attached to the receipt'], li_pickStu: ['— เลือกนักเรียน —', '— pick a student —'], li_linked: ['ผูกกับ', 'Linked to'], li_noLink: ['ยังไม่ผูกนักเรียน', 'Not linked yet'], li_pay: ['รับเงิน', 'Receive'], li_owe: ['ค้าง', 'due'], li_noDue: ['ไม่มียอดค้าง — ถ้าไม่ต้องทำอะไร กด "จัดการแล้ว"', 'Nothing due — press "Done" if nothing to do'], li_done: ['จัดการแล้ว (ซ่อน)', 'Done (hide)'], li_doneQ: ['ซ่อนสลิปนี้ออกจากรายการ? (รูปยังอยู่ใน Google Drive)', 'Hide this slip? (the picture stays in Google Drive)'], li_drive: ['เปิดรูปใน Google Drive', 'Open in Google Drive'], li_rules: ['ยังอ่านสลิปจาก LINE ไม่ได้ — ต้องอัปเดตกฎสิทธิ์ใน Firebase', 'Cannot read LINE slips yet — update the Firestore rules'], cl_teacherNo: ['บัญชีครูแก้ส่วนนี้ไม่ได้ (เช็กชื่อได้อย่างเดียว)', 'Teacher accounts cannot change this (attendance only)'], cl_adminNo: ['บัญชีแอดมินแก้ตั้งค่า ภาษี หรือบัญชี/รายจ่ายไม่ได้ — ให้เจ้าของทำ', 'Admin accounts cannot change settings, tax or accounts — ask the owner'], tx_saved: ['บันทึกแล้ว — ภาษีที่หัก {a}', 'Saved — tax withheld {a}'], tx_warnCheck: ['บันทึกแล้ว แต่เลข 13 หลักอาจพิมพ์ผิด (เลขตรวจสอบไม่ตรง) — ตรวจกับบัตรอีกครั้ง', 'Saved, but the 13-digit number may be mistyped (check digit) — compare with the card'],
   tx_voidQ: ['ยกเลิกรายการจ่ายนี้? (รายจ่ายที่ผูกไว้จะถูกยกเลิกด้วย) เหตุผล', 'Void this payment? (its linked expense is voided too) Reason'],
   rc_taxId: ['เลขประจำตัวผู้เสียภาษี', 'Tax ID'], rc_vatEx: ['ค่าเรียนได้รับยกเว้นภาษีมูลค่าเพิ่ม', 'Tuition is VAT-exempt'], rc_words: ['จำนวนเงิน (ตัวอักษร)', 'Amount in words']
 });
-/* SUMMIT School ERP NEXT v0.66 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
+/* SUMMIT School ERP NEXT v0.67 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
  * The app keeps working from localStorage exactly as before; this layer copies the data to Firestore and back.
  * Data is split into "parts" so roles can be enforced by Firestore Security Rules:
  *   settings (owner writes) · people · classes · money · misc (owner+admin) · acct (owner only) · att (everyone) · tview (teacher-safe copy).
@@ -3686,7 +3691,7 @@ window.SummitCloud = (function () {
   const CH = 250000; // characters per Firestore document (≤ ~750 KB even if every character is Thai)
   const PKEY = 'summit_next_cloud';
 
-  let H = null, fb = null, user = null, role = null, linked = false, base = { parts: {} }, unsub = [], tm = null, retryT = null, myRev = {};
+  let H = null, fb = null, user = null, role = null, linked = false, inbox = [], inboxErr = '', base = { parts: {} }, unsub = [], tm = null, retryT = null, myRev = {};
   const st = { phase: 'loading', err: '', lastSync: null, pending: false, needUpload: false, choice: null, verify: null, users: null, hist: null, busy: '', sdk: '' };
   let P = (() => { try { return JSON.parse(localStorage.getItem(PKEY)) || {}; } catch (e) { return {}; } })();
   if (!P.dev) P.dev = Math.random().toString(36).slice(2, 10);
@@ -3866,13 +3871,18 @@ window.SummitCloud = (function () {
     base.parts[p] = { rev: h.rev, json: rj }; await saveBase();
     st.lastSync = new Date(); if (p !== 'tview' || role === 'teacher') H.commit(); refresh();
   }
-  function stopListeners() { linked = false; unsub.forEach(u => { try { u(); } catch (e) { /* ignore */ } }); unsub = []; }
+  function stopListeners() { linked = false; inbox = []; unsub.forEach(u => { try { u(); } catch (e) { /* ignore */ } }); unsub = []; }
   function startListeners() {
     stopListeners(); linked = true;
     ACCESS[role].read.forEach(p => unsub.push(fb.fs.onSnapshot(hdrRef(p), { includeMetadataChanges: false }, snap => enqueue(() => onRemote(p, snap)), e => fail(e))));
     if (role !== 'owner') unsub.push(fb.fs.onSnapshot(userRef(user.uid), snap => { const r = snap.exists() ? snap.data().role : null; if (r !== role) { if (!r) wipeLocal(); else { P.role = r; savePrefs(); location.reload(); } } }, () => {}));
     st.phase = navigator.onLine ? 'ready' : 'offline'; schedule(300);
     if (role === 'owner') setTimeout(() => enqueue(dailyHistory), 8000);
+    if (role === 'owner' || role === 'admin') { // v0.67 slips sent to the LINE OA (written by the Apps Script webhook)
+      const qy = fb.fs.query(fb.fs.collection(fb.db, 'schools', SCHOOL, 'inbox'), fb.fs.where('status', '==', 'new'));
+      unsub.push(fb.fs.onSnapshot(qy, snap => { inbox = snap.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((a, b) => String(b.at).localeCompare(String(a.at))); inboxErr = ''; refresh(); },
+        e => { inbox = []; inboxErr = (e && e.code) || 'error'; refresh(); }));
+    }
   }
 
   /* ---------- sign-in and first connection ---------- */
@@ -4124,6 +4134,8 @@ window.SummitCloud = (function () {
     homePage: () => (role === 'teacher' ? 'attendance' : 'dashboard'),
     teacherCan: act => TEACHER_ACTS.includes(act),
     /** JSON of the data this role cannot change (admin: settings except language, tax and accounting); '' for the owner or local mode. */
+    inbox: () => inbox, inboxErr: () => inboxErr,
+    inboxDone: id => { if (fb && user) fb.fs.updateDoc(fb.fs.doc(fb.db, 'schools', SCHOOL, 'inbox', id), { status: 'done', doneAt: new Date().toISOString(), doneBy: user.uid }).catch(e => fail(e)); },
     lockedSnap: S => { if (role !== 'admin') return ''; const o = partOf(S, 'acct'); o.settings = Object.assign({}, S.settings, { lang: null, defaultKind: null, attStart: null }); return J(o); },
     _test: { merge3, mergeArr, split, buildTview, partOf, keysOf }
   };
@@ -5293,7 +5305,7 @@ window.SummitCloud = (function () {
     const overdue = S.enrollments.filter(e => e.status === 'approved' && E.balance(S, e) > 0 && (e.sessions[0] || {}).date <= today());
     const remind = overdue.length ? `<div class="card"><div class="spaced"><h3>⏰ ${t('b_overdue')} (${overdue.length})</h3><button class="btn sm" data-act="toggleRemind">${t('b_remind')}</button></div>
       ${u.remind ? `<textarea rows="${Math.min(12, overdue.length * 3)}" style="width:100%" readonly>${esc(overdue.map(e => billText(e, true)).join('\n\n'))}</textarea><button class="btn sm" data-act="copyText" data-txt="${esc(overdue.map(e => billText(e, true)).join('\n\n'))}">${t('wl_copy')}</button>` : ''}</div>` : '';
-    return (u.slipView ? slipViewer() : '') + bill + receipt + payForm + remind + forecastCard() + `<div class="stats"><div class="stat"><span>${t('w_cashIn')}</span><strong>${money(cashIn)}</strong></div></div><div class="stats">
+    return lineInboxCard() + (u.slipView ? slipViewer() : '') + bill + receipt + payForm + remind + forecastCard() + `<div class="stats"><div class="stat"><span>${t('w_cashIn')}</span><strong>${money(cashIn)}</strong></div></div><div class="stats">
       <div class="stat"><span>${t('f_billed')}</span><strong>${money(billed)}</strong></div><div class="stat"><span>${t('f_collected')}</span><strong>${money(collected)}</strong></div>
       <div class="stat"><span>${t('balance')}</span><strong>${money(billed - collected)}</strong></div><div class="stat link" data-act="go" data-page="enroll" data-tab="req"><span>${t('f_pendingPrice')}</span><strong>${pendPrice}</strong></div></div>
       <div class="card"><div class="spaced"><h3>${t('f_title')}</h3><div class="flex">${sel('finance.month', [['', t('all') + ' ' + t('month')]].concat(months.map(m => [m, mm(m)])))}
@@ -5806,6 +5818,27 @@ window.SummitCloud = (function () {
       p.slip.mismatch = amt > 0 && Math.abs(amt - Number(p.amount)) > 0.5; save(); if (p.slip.mismatch) toast(t('sl_mismatch', { a: money(amt), b: money(p.amount) }), 'warn'); render();
     } catch (e) { /* reading is optional */ }
   }
+  /** v0.67 slips the parents sent to the LINE OA (arrive through the Apps Script webhook). Pick the student, then "receive payment" — the slip is attached to the receipt. */
+  function lineInboxCard() {
+    const list = CL.inbox(), u = ui.finance; u.liPick = u.liPick || {};
+    if (!list.length) return CL.inboxErr() === 'permission-denied' ? `<div class="card"><p class="tiny muted">📥 LINE: ${esc(t('li_rules'))}</p></div>` : '';
+    const zoom = u.liZoom && list.find(x => x.id === u.liZoom);
+    const opts = kids => [['', t('li_pickStu')]].concat(kids.map(k => [k.id, `★ ${k.nickname || k.name}`]), S.students.filter(st => st.active !== false && !kids.some(k => k.id === st.id)).map(st => [st.id, `${st.nickname || st.name}${st.code ? ' · ' + st.code : ''}`]));
+    return `<div class="card">${zoom ? `<div class="li-zoom"><div class="spaced"><b>${esc(zoom.lineName || 'LINE')} · ${fmtTs(zoom.at)}</b><button class="btn sm" data-act="liZoom" data-id="">${t('close')}</button></div><img src="${zoom.img}" alt=""></div>` : ''}
+      <h3>📥 ${t('li_title')} (${list.length})</h3><p class="note">${t('li_hint')}</p>${list.map(x => {
+      const kids = (x.students || []).map(k => S.students.find(st => st.id === k.id)).filter(Boolean);
+      const pid = u.liPick[x.id] || (kids.length === 1 ? kids[0].id : ''), stu = S.students.find(st => st.id === pid);
+      const ens = stu ? S.enrollments.filter(e => e.studentId === stu.id && !['cancelled', 'rejected', 'waitlisted', 'expired'].includes(e.status))
+        .map(e => ({ e, bal: e.status === 'approved' ? E.balance(S, e) : Math.max(0, E.priceAfterDiscount(e) - E.paidFor(S, e.id)) })).filter(o => o.bal > 0) : [];
+      if (stu && !u.liPick[x.id]) u.liPick[x.id] = stu.id;
+      return `<div class="li-row"><div>${x.img ? `<img class="li-img" src="${x.img}" alt="" data-act="liZoom" data-id="${esc(x.id)}">` : x.driveUrl ? `<a class="btn sm" href="${esc(x.driveUrl)}" target="_blank" rel="noopener">${t('li_drive')}</a>` : ''}</div>
+        <div><b>${esc(x.lineName || 'LINE')}</b> <span class="tiny muted">${fmtTs(x.at)}${x.kb ? ' · ' + x.kb + ' KB' : ''}</span><br>
+        ${kids.length ? `<span class="tiny">${t('li_linked')}: ${kids.map(k => esc(k.nickname || k.name)).join(', ')}</span>` : `<span class="tag">${t('li_noLink')}</span>`}
+        <div style="margin:4px 0">${sel('finance.liPick.' + x.id, opts(kids))}</div>
+        <div class="flex wrap">${stu ? (ens.length ? ens.map(o => `<button class="btn sm primary" data-act="liPay" data-id="${esc(x.id)}" data-e="${o.e.id}">฿ ${t('li_pay')} ${esc(o.e.month || '')} · ${t('li_owe')} ${money(o.bal)}</button>`).join('') : `<span class="tiny muted">${t('li_noDue')}</span>`) : ''}
+        <button class="btn sm" data-act="liDone" data-id="${esc(x.id)}">✓ ${t('li_done')}</button></div></div></div>`; }).join('')}</div>`;
+  }
+  function slipFromLine(x) { return fetch(x.img).then(r => r.blob()).then(b => prepSlip(b)); }
   function slipViewer() {
     const u = ui.finance, p = S.payments.find(x => x.id === u.slipView); if (!p) return '';
     if (u.slipImg === undefined || u.slipImgFor !== p.id) { u.slipImgFor = p.id; u.slipImg = null; slipDB.get(p.id).then(v => { u.slipImg = v && v.dataUrl ? v.dataUrl : ''; render(); }); }
@@ -6426,8 +6459,12 @@ window.SummitCloud = (function () {
     allPresent: d => { if (ui.attendance.date > today()) { toast(t('ab_future'), 'warn'); return; } E.rosterFor(S, d.id, ui.attendance.date).forEach(sid => A.mark({ sid, gid: d.id, st: 'present' })); toast(t('saved')); },
     exportAtt: () => csv([['date', 'group', 'student_code', 'student', 'status']].concat(S.attendance.map(a => [a.date, G(a.groupId).code, STU(a.studentId).code, STU(a.studentId).name, a.status])), 'SUMMIT_NEXT_attendance.csv'),
     // finance
-    savePay: () => { const u = ui.finance; const r = E.recordPayment(S, { enrollmentId: u.payFor, ...u.pay }, today()); if (r.ok) { save(); u.payFor = null; u.receipt = r.payment.id; if (u.slipPending && r.payment.method !== 'cash') attachSlip(r.payment.id, u.slipPending); u.slipPending = null; toast(r.heldForRequest ? t('w_held2') : r.toWallet > 0 ? t('w_toWallet', { a: money(r.toWallet) }) : t('saved')); } else u.payErr = r.errors; },
-    closePay: () => { ui.finance.payFor = null; ui.finance.slipPending = null; }, receipt: d => { ui.finance.receipt = d.id; window.scrollTo(0, 0); }, closeReceipt: () => { ui.finance.receipt = null; },
+    savePay: () => { const u = ui.finance; const r = E.recordPayment(S, { enrollmentId: u.payFor, ...u.pay }, today()); if (r.ok) { save(); u.payFor = null; u.receipt = r.payment.id; if (u.lineInbox) { CL.inboxDone(u.lineInbox); u.lineInbox = null; } if (u.slipPending && r.payment.method !== 'cash') attachSlip(r.payment.id, u.slipPending); u.slipPending = null; toast(r.heldForRequest ? t('w_held2') : r.toWallet > 0 ? t('w_toWallet', { a: money(r.toWallet) }) : t('saved')); } else u.payErr = r.errors; },
+    closePay: () => { ui.finance.payFor = null; ui.finance.slipPending = null; ui.finance.lineInbox = null; },
+    liZoom: d => { ui.finance.liZoom = d.id || null; window.scrollTo(0, 0); },
+    liDone: d => { if (confirm(t('li_doneQ'))) CL.inboxDone(d.id); },
+    liPay: d => { const x = CL.inbox().find(v => v.id === d.id); if (!x) return; A.payReq({ id: d.e }); ui.finance.lineInbox = x.id; ui.finance.slipPending = null;
+      if (x.img) slipFromLine(x).then(sl => { if (ui.finance.lineInbox === x.id) { ui.finance.slipPending = sl; render(); } }).catch(() => toast(t('sl_notImage'), 'err')); }, receipt: d => { ui.finance.receipt = d.id; window.scrollTo(0, 0); }, closeReceipt: () => { ui.finance.receipt = null; },
     printReceipt: () => printNow((PREF.rc || {}).paper === 'slip' ? '@page{size:80mm auto;margin:3mm}' : '@page{size:A4;margin:12mm}'),
     leadAdd: () => { const u = ui.leads, r = E.addLead(S, { ...u.f, level: u.f.level || 'P13', source: u.f.source || 'walkin' }, today()); if (!r.ok) { u.f.err = r.errors; return; } save(); u.f = { level: u.f.level, source: u.f.source }; toast(t('saved')); },
     leadShow: d => { ui.leads.show = d.k; },
@@ -6667,7 +6704,7 @@ window.SummitCloud = (function () {
     document.documentElement.lang = lang() ? 'en' : 'th';
     applyTheme();
     const hid = (PREF.hideNav || []).filter(p => !['dashboard', 'settings'].includes(p));
-    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.66</small>`;
+    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.67</small>`;
     const ai = allActions(), cnt = keys => ai.filter(i => keys.includes(i.key)).reduce((a, i) => a + i.n, 0), urgent = keys => ai.some(i => keys.includes(i.key) && i.sev === 3);
     const BADGE = { enroll: ['pending', 'review', 'offerSoon'], attendance: ['attendance'], leads: ['leadsNew', 'trialFollow', 'trialMoved', 'trialToday'], finance: ['overdue', 'refundLeft'], tax: ['txWht', 'txSso', 'txCert', 'txPnd1k', 'txPnd50', 'txPnd51', 'txVat', 'txSetup', 'txClose'], books: ['bkUnpaid', 'bkAccrOld', 'bkReview'] };
     const easy = isEasy(), EASY = ['dashboard', 'attendance', 'students', 'enroll', 'finance', 'shop', 'books', 'cloud'];
