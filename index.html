@@ -225,7 +225,7 @@ body.printing.pr-cert .main,body.printing.pr-cert #view{padding:0!important;marg
 </style>
 </head>
 <body>
-<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.78</small></div><nav id="nav"></nav></aside>
+<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.79</small></div><nav id="nav"></nav></aside>
 <main class="main">
   <div class="head"><div><h1 id="title"></h1><div class="muted tiny" id="sub"></div></div>
     <div class="r"><div class="qs noprint"><input id="qs" type="search" autocomplete="off"><div class="qs-r" id="qsr" hidden></div></div><span class="tag labtag" id="lab"></span><div class="langsw" id="lang" role="group" aria-label="Language / ภาษา"></div></div></div>
@@ -3085,7 +3085,7 @@ window.SummitI18n = {
   e_editing: ['กำลังแก้ไขคำขอเดิม', 'Editing existing request'], e_seatNote: ['ส่งคำขอยังไม่ยืนยันที่นั่ง ต้องอนุมัติก่อน', 'A request does not confirm a seat until approved'],
   e_fullList: ['คาบที่เต็ม', 'Full sessions'], e_quickStudent: ['+ นักเรียนใหม่', '+ New student'],
   e_approve: ['อนุมัติ', 'Approve'], e_reject: ['ไม่อนุมัติ', 'Reject'], e_toWait: ['ย้ายไปรายการรอ', 'Move to waitlist'],
-  e_change: ['เปลี่ยนวัน', 'Change days'], e_cancelE: ['ยกเลิกการลงทะเบียน', 'Cancel enrollment'], e_queue: ['ลำดับ', 'Queue #'],
+  e_change: ['เปลี่ยนวัน', 'Change days'], e_cancelE: ['ยกเลิกการลงทะเบียน', 'Cancel enrollment'], ep_paid: ['จ่ายแล้ว {a}', 'Paid {a}'], ep_unpaid: ['ยังไม่จ่าย', 'Unpaid'], ep_paidWarn: ['รายการนี้รับเงินไปแล้ว {a} — แน่ใจหรือว่าจะยกเลิกรายการนี้? ถ้าจะลบยอดที่ซ้ำ ให้ยกเลิกรายการที่ขึ้นว่า “ยังไม่จ่าย”', 'This one is already paid ({a}). Cancel anyway? To remove a duplicate, cancel the one marked “Unpaid”.'], e_queue: ['ลำดับ', 'Queue #'],
   e_priceAsk: ['กรอกราคาที่เจ้าของอนุมัติสำหรับคำขอนี้ (บาท)', 'Enter the owner-approved price for this request (THB)'],
   e_promoted: ['เลื่อนจากรายการรอ: {n} คำขอ (ถือที่นั่งรออนุมัติ)', 'Promoted from waiting list: {n} (seat held for approval)'],
   e_reason: ['เหตุผล (ถ้ามี)', 'Reason (optional)'], e_quote: ['ราคาเสนอ', 'Quote'], e_final: ['ราคาอนุมัติ', 'Final price'],
@@ -3237,7 +3237,7 @@ const QR = (function () {
 })();
 window.SummitQR = QR;
 
-/* SUMMIT School ERP NEXT v0.78 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
+/* SUMMIT School ERP NEXT v0.79 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
 /* v0.49 ease-of-use texts */
 Object.assign(window.SummitI18n, {
   em_easy: ['โหมดง่าย', 'Simple mode'], em_full: ['โหมดเต็ม', 'Full mode'], em_toFull: ['แสดงทุกเมนู (โหมดเต็ม)', 'Show all menus (full mode)'], em_toEasy: ['กลับโหมดง่าย', 'Back to simple mode'],
@@ -3697,7 +3697,7 @@ Object.assign(window.SummitI18n, {
   tx_voidQ: ['ยกเลิกรายการจ่ายนี้? (รายจ่ายที่ผูกไว้จะถูกยกเลิกด้วย) เหตุผล', 'Void this payment? (its linked expense is voided too) Reason'],
   rc_taxId: ['เลขประจำตัวผู้เสียภาษี', 'Tax ID'], rc_vatEx: ['ค่าเรียนได้รับยกเว้นภาษีมูลค่าเพิ่ม', 'Tuition is VAT-exempt'], rc_words: ['จำนวนเงิน (ตัวอักษร)', 'Amount in words']
 });
-/* SUMMIT School ERP NEXT v0.78 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
+/* SUMMIT School ERP NEXT v0.79 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
  * The app keeps working from localStorage exactly as before; this layer copies the data to Firestore and back.
  * Data is split into "parts" so roles can be enforced by Firestore Security Rules:
  *   settings (owner writes) · people · classes · money · misc (owner+admin) · acct (owner only) · att (everyone) · tview (teacher-safe copy).
@@ -5051,7 +5051,7 @@ window.SummitCloud = (function () {
       <div class="overflow"><table><thead><tr><th>${t('student')}</th><th>${t('month')}</th><th>${t('groups')}</th><th>${t('e_quote')}</th><th>${t('e_final')}</th><th>${t('status')}</th><th>${t('actions')}</th></tr></thead><tbody>
       ${list.map(e => `<tr><td><b>${esc(STU(e.studentId).name)}</b><br><span class="tiny muted">${esc(STU(e.studentId).code)}</span>${dateLine(e)}</td><td>${monthLabel(e)}</td>
         <td class="tiny">${groupSummary(e.sessions)}<br>${e.sessions.length} ${t('sessions')}</td><td>${e.quote === null ? t('e_review') : money(e.quote)}${E.discountOf(e) ? `<br><span class="badge b-offered" title="${esc(e.discountReason || '')}">${t('dis_tag', { a: money(E.discountOf(e)) })}</span> <b>${money(E.priceAfterDiscount(e))}</b>` : ''}</td>
-        <td>${money(e.finalPrice)}</td><td>${stl(e.status)}</td><td class="acts">${reqActions(e)}</td></tr>`).join('') || `<tr><td colspan="7">${t('none')}</td></tr>`}
+        <td>${money(e.finalPrice)}</td><td>${stl(e.status)}${(() => { const pd = E.paidFor(S, e.id); return ['cancelled', 'rejected'].includes(e.status) ? '' : pd > 0 ? `<br><span class="badge b-approved">💵 ${t('ep_paid', { a: money(pd) })}</span>` : `<br><span class="badge b-pending">${t('ep_unpaid')}</span>`; })()}</td><td class="acts">${reqActions(e)}</td></tr>`).join('') || `<tr><td colspan="7">${t('none')}</td></tr>`}
       </tbody></table></div></div>`;
   }
   const callName = st => st.nickname || String(st.name || '').replace(/^(ด\.ช\.|ด\.ญ\.|เด็กชาย|เด็กหญิง|นาย|นางสาว|นาง)\s*/, '');
@@ -6525,7 +6525,7 @@ window.SummitCloud = (function () {
     },
     toWait: d => showResult(E.moveToWaitlist(S, d.id, today()), t('st_waitlisted')),
     reject: d => askBox(t('e_reject') + '?', why => showResult(E.rejectEnrollment(S, d.id, today(), why), t('st_rejected')), { input: t('e_reason'), danger: true }),
-    cancelReq: d => askBox(t('confirmQ'), why => showResult(E.cancelEnrollment(S, d.id, today(), why || ''), t('st_cancelled')), { input: t('e_reason'), danger: true }),
+    cancelReq: d => askBox(E.paidFor(S, d.id) > 0 ? '⚠ ' + t('ep_paidWarn', { a: money(E.paidFor(S, d.id)) }) : t('confirmQ'), why => showResult(E.cancelEnrollment(S, d.id, today(), why || ''), t('st_cancelled')), { input: t('e_reason'), danger: true }),
     bkTab: d => { ui.books.tab = d.tab; window.scrollTo(0, 0); },
     bkManual: () => { ui.books.d = emptyDraft(); ui.books.readErr = ''; ui.books.err = null; if (billImgURL) { URL.revokeObjectURL(billImgURL); billImgURL = null; } },
     bkAddLine: () => { ui.books.d.lines.push(blankLine()); },
@@ -6966,7 +6966,7 @@ window.SummitCloud = (function () {
     document.documentElement.lang = lang() ? 'en' : 'th';
     applyTheme();
     const hid = (PREF.hideNav || []).filter(p => !['dashboard', 'settings'].includes(p));
-    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.78</small>`;
+    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.79</small>`;
     const ai = allActions(), cnt = keys => ai.filter(i => keys.includes(i.key)).reduce((a, i) => a + i.n, 0), urgent = keys => ai.some(i => keys.includes(i.key) && i.sev === 3);
     const BADGE = { enroll: ['pending', 'review', 'offerSoon'], attendance: ['attendance'], leads: ['leadsNew', 'trialFollow', 'trialMoved', 'trialToday'], finance: ['overdue', 'refundLeft'], tax: ['txWht', 'txSso', 'txCert', 'txPnd1k', 'txPnd50', 'txPnd51', 'txVat', 'txSetup', 'txClose'], books: ['bkUnpaid', 'bkAccrOld', 'bkReview'] };
     const easy = isEasy(), EASY = ['dashboard', 'attendance', 'students', 'enroll', 'finance', 'shop', 'books', 'cloud'];
