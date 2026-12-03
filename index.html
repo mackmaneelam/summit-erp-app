@@ -225,7 +225,7 @@ body.printing.pr-cert .main,body.printing.pr-cert #view{padding:0!important;marg
 </style>
 </head>
 <body>
-<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.80</small></div><nav id="nav"></nav></aside>
+<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.81</small></div><nav id="nav"></nav></aside>
 <main class="main">
   <div class="head"><div><h1 id="title"></h1><div class="muted tiny" id="sub"></div></div>
     <div class="r"><div class="qs noprint"><input id="qs" type="search" autocomplete="off"><div class="qs-r" id="qsr" hidden></div></div><span class="tag labtag" id="lab"></span><div class="langsw" id="lang" role="group" aria-label="Language / ภาษา"></div></div></div>
@@ -2792,7 +2792,7 @@ window.SummitI18n = {
   // v0.25 make-up credits
   cr_title: ['เครดิตเรียนชดเชย', 'Make-up credits'], cr_open: ['เครดิตที่ใช้ได้', 'Usable credits'], cr_none: ['ไม่มีเครดิตค้าง', 'No open credits'],
   cr_issued: ['ลา → ได้เครดิตชดเชย 1 ครั้ง (ใช้ได้ถึง {d})', 'Leave → 1 make-up credit (use by {d})'], cr_from: ['จากคาบ {g} {d}', 'from {g} {d}'], cr_exp: ['ใช้ได้ถึง {d}', 'use by {d}'],
-  cr_book: ['นัดเรียนชดเชย', 'Book make-up'], cr_pick: ['เลือกคลาสและวันที่ (ระดับเดียวกัน คลาสไหนก็ได้ที่มีที่ว่าง)', 'Pick a class and date (same level, any class with room)'],
+  cr_book: ['นัดเรียนชดเชย', 'Book make-up'], mk_round: ['รอบนี้เรียนคาบสุดท้าย {d} (รวม {n} คาบ) → แนะนำให้เรียนชดเชยหลังจบรอบ', 'Last class of this round: {d} ({n} classes) → make-up suggested after the round'], mk_noRound: ['ไม่พบรอบเรียนของคาบที่ลา → แนะนำวันที่ว่างที่ใกล้ที่สุด', 'Round not found → nearest free classes'], mk_late: ['เครดิตหมดอายุ {d} ก่อนจบรอบ จึงแนะนำวันที่ใกล้ที่สุดแทน', 'Credit expires {d} before the round ends, so the nearest classes are suggested'], mk_sug: ['แนะนำ:', 'Suggested:'], mk_none: ['ไม่มีคลาสว่างก่อนเครดิตหมดอายุ — เลือกวันเองได้', 'No free class before the credit expires — pick a date yourself'], cr_pick: ['เลือกคลาสและวันที่ (ระดับเดียวกัน คลาสไหนก็ได้ที่มีที่ว่าง)', 'Pick a class and date (same level, any class with room)'],
   cr_booked: ['นัดเรียนชดเชยแล้ว', 'Make-up booked'], cr_upcoming: ['นัดชดเชยที่จะถึง', 'Upcoming make-ups'], cr_cancel: ['ยกเลิกนัด (คืนเครดิต)', 'Cancel (credit returned)'],
   cr_policy: ['ลา = ได้เครดิต • ขาดโดยไม่แจ้ง = {a} • เครดิตใช้ได้ {d} วันหลังวันที่ขาด', 'Leave = credit • No-show = {a} • credits last {d} days after the missed class'], cr_yes: ['ได้เครดิต', 'credit'], cr_no: ['ไม่ได้เครดิต', 'no credit'],
   cr_mkTag: ['ชดเชย', 'make-up'], cr_badge: ['มีเครดิต', 'credit'],
@@ -3237,7 +3237,7 @@ const QR = (function () {
 })();
 window.SummitQR = QR;
 
-/* SUMMIT School ERP NEXT v0.80 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
+/* SUMMIT School ERP NEXT v0.81 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
 /* v0.49 ease-of-use texts */
 Object.assign(window.SummitI18n, {
   em_easy: ['โหมดง่าย', 'Simple mode'], em_full: ['โหมดเต็ม', 'Full mode'], em_toFull: ['แสดงทุกเมนู (โหมดเต็ม)', 'Show all menus (full mode)'], em_toEasy: ['กลับโหมดง่าย', 'Back to simple mode'],
@@ -3697,7 +3697,7 @@ Object.assign(window.SummitI18n, {
   tx_voidQ: ['ยกเลิกรายการจ่ายนี้? (รายจ่ายที่ผูกไว้จะถูกยกเลิกด้วย) เหตุผล', 'Void this payment? (its linked expense is voided too) Reason'],
   rc_taxId: ['เลขประจำตัวผู้เสียภาษี', 'Tax ID'], rc_vatEx: ['ค่าเรียนได้รับยกเว้นภาษีมูลค่าเพิ่ม', 'Tuition is VAT-exempt'], rc_words: ['จำนวนเงิน (ตัวอักษร)', 'Amount in words']
 });
-/* SUMMIT School ERP NEXT v0.80 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
+/* SUMMIT School ERP NEXT v0.81 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
  * The app keeps working from localStorage exactly as before; this layer copies the data to Firestore and back.
  * Data is split into "parts" so roles can be enforced by Firestore Security Rules:
  *   settings (owner writes) · people · classes · money · misc (owner+admin) · acct (owner only) · att (everyone) · tview (teacher-safe copy).
@@ -5332,6 +5332,23 @@ window.SummitCloud = (function () {
           return `<div class="att-row"><span><b>${esc(STU(sid).name)}</b> <span class="tiny muted">${esc(STU(sid).code)}</span>${isMk ? ` <span class="tag mk">${t('cr_mkTag')}</span>` : ''}${E.openCredits(S, sid, today()).length ? ` <span class="badge b-offered">${t('cr_badge')} ${E.openCredits(S, sid, today()).length}</span>` : ''}</span><span class="flex">${statuses.map(s => `<button class="chip sm ${cur === s ? 'on a-' + s : ''}" data-act="mark" data-sid="${sid}" data-gid="${g.id}" data-st="${s}">${t('a_' + s)}</button>`).join('')}<button class="chip sm" data-act="starGive" data-id="${sid}" data-date="${d}" title="${t('sx_give')}">⭐${(S.stars || []).filter(x => x.studentId === sid && x.date === d).length || ''}</button></span></div>`; }).join('')
           : `<p class="muted">${t('a_noRoster')}</p>`}</div>`; }).join('') : `<div class="card"><p class="muted">${t('a_none')}</p></div>`}` + creditsCard();
   };
+  /** v0.81 make-up suggestion: the first free classes after the last class of the round the credit came from */
+  function mkSuggest(c) {
+    const td = today(), stu = STU(c.studentId) || {};
+    const e = S.enrollments.filter(x => x.status === 'approved' && x.studentId === c.studentId && x.sessions.some(y => y.date === c.fromDate && y.groupId === c.groupId))[0];
+    const ds = e ? e.sessions.map(x => x.date).sort() : [], last = ds[ds.length - 1] || '';
+    const later = (S.makeups || []).filter(m => m.status === 'booked' && m.studentId === c.studentId && last && m.date > last).map(m => m.date).sort();
+    const after = later.length ? later[later.length - 1] : last;
+    let from = after ? E.addDays(after, 1) : td; if (from < td) from = td; const late = from > c.expiresOn; if (late) from = td;
+    const C = JSON.parse(JSON.stringify(S)), cc = (C.credits || []).find(x => x.id === c.id), out = [];
+    const gs = C.groups.filter(g => g.active && g.level === stu.level).sort((a, b) => (b.id === c.groupId) - (a.id === c.groupId) || a.start.localeCompare(b.start));
+    for (let d = from; d <= c.expiresOn && out.length < 4; d = E.addDays(d, 1)) {
+      for (const g of gs) { if (!g.days.includes(E.dowOf(d)) || out.length >= 4) continue;
+        const r = E.bookMakeup(C, c.id, g.id, d, td);
+        if (r.ok) { C.makeups.pop(); cc.status = 'open'; cc.usedFor = null; out.push({ groupId: g.id, date: d }); } }
+    }
+    return { last, n: ds.length, after, late, sug: out, own: e && e.sessions.some(x => x.date === last) ? (G(e.sessions.find(x => x.date === last).groupId) || {}).code : '' };
+  }
   function creditsCard() {
     const td = today(), open = (S.credits || []).filter(c => c.status === 'open' && c.expiresOn >= td).sort((a, b) => a.expiresOn.localeCompare(b.expiresOn));
     const up = (S.makeups || []).filter(m => m.status === 'booked' && m.date >= td).sort((a, b) => a.date.localeCompare(b.date));
@@ -5341,6 +5358,8 @@ window.SummitCloud = (function () {
       <h4>${t('cr_open')} (${open.length})</h4>${open.map(c => { const stu = STU(c.studentId), gs = S.groups.filter(g => g.active && g.level === stu.level);
         return `<div class="rowline" style="flex-wrap:wrap;gap:6px"><span><b>${esc(stu.name)}</b> · <span class="tiny">${t('cr_from', { g: G(c.groupId).code, d: fmtDate(c.fromDate) })} · ${t('cr_exp', { d: dd(c.expiresOn) })}</span></span>
         ${b.id === c.id ? `<span class="flex wrap"><select data-bind="attendance.book.groupId">${gs.map(g => `<option value="${g.id}" ${b.groupId === g.id ? 'selected' : ''}>${esc(g.code)} (${g.days.map(dn).join('/')} ${g.start})</option>`).join('')}</select>
+          ${b.sg ? `<div class="alert info" style="width:100%;padding:8px">${b.sg.last ? t('mk_round', { d: fmtDate(b.sg.last), n: b.sg.n }) : t('mk_noRound')}${b.sg.late ? ' · <b>' + t('mk_late', { d: dd(c.expiresOn) }) + '</b>' : ''}
+            <div class="flex wrap" style="margin-top:6px">${b.sg.sug.length ? '💡 <b>' + t('mk_sug') + '</b> ' + b.sg.sug.map((x, i) => `<button class="chip ${b.groupId === x.groupId && b.date === x.date ? 'on' : ''}" data-act="mkUse" data-g="${x.groupId}" data-d="${x.date}">${i === 0 ? '⭐ ' : ''}${esc(fmtDate(x.date))} · ${esc(G(x.groupId).code)} ${G(x.groupId).start}</button>`).join('') : t('mk_none')}</div></div>` : ''}
           <input type="date" data-bind="attendance.book.date" value="${esc(b.date || '')}" min="${td}" max="${c.expiresOn}"><button class="btn sm primary" data-act="doBookMk" data-id="${c.id}">${t('save')}</button><button class="btn sm" data-act="cancelBookMk">${t('cancel')}</button></span>
           ${b.err ? `<div class="alert err" style="width:100%">${esc(b.err)}</div>` : ''}` : `<button class="btn sm" data-act="askBookMk" data-id="${c.id}">${t('cr_book')}</button>`}</div>`; }).join('') || `<p class="muted">${t('cr_none')}</p>`}
       <h4>${t('cr_upcoming')} (${up.length})</h4>${up.map(m => `<div class="rowline"><span><b>${esc(STU(m.studentId).name)}</b> · ${esc(G(m.groupId).code)} ${esc(fmtDate(m.date))} ${G(m.groupId).start}</span><button class="btn sm danger" data-act="cancelMk" data-id="${m.id}">${t('cr_cancel')}</button></div>`).join('') || `<p class="muted">${t('none')}</p>`}</div>`;
@@ -6515,7 +6534,9 @@ window.SummitCloud = (function () {
     renewAll: d => { const r = E.runRenewals(S, d.m, today()); save(); ui.enroll.renewResult = { c: r.created.length, w: r.waitlisted.length, f: r.failed.length }; },
     renewOne: d => { const r = E.runRenewals(S, d.m, today(), [d.id]); save(); ui.enroll.renewResult = { c: r.created.length, w: r.waitlisted.length, f: r.failed.length }; },
     approveAll: () => { let n = 0; S.enrollments.filter(e => e.status === 'pending' && !e.needsReview).forEach(e => { if (E.approveEnrollment(S, e.id, today()).ok) n++; }); save(); toast(t('e_approvedN', { n })); },
-    askBookMk: d => { const c = (S.credits || []).find(x => x.id === d.id); const g = S.groups.find(x => x.active && x.level === STU(c.studentId).level); ui.attendance.book = { id: d.id, groupId: g ? g.id : '', date: '', err: '' }; },
+    askBookMk: d => { const c = (S.credits || []).find(x => x.id === d.id); const g = S.groups.find(x => x.active && x.level === STU(c.studentId).level); let sg = null; try { sg = mkSuggest(c); } catch (er) { console.warn(er); }
+      const f = sg && sg.sug[0]; ui.attendance.book = { id: d.id, groupId: f ? f.groupId : g ? g.id : '', date: f ? f.date : '', err: '', sg }; },
+    mkUse: d => { const b = ui.attendance.book; if (b) { b.groupId = d.g; b.date = d.d; b.err = ''; } },
     cancelBookMk: () => { ui.attendance.book = null; },
     doBookMk: d => { const b = ui.attendance.book; const r = E.bookMakeup(S, d.id, b.groupId, b.date, today()); if (!r.ok) { b.err = r.errors.map(k => t('err_' + k)).join(' · '); return; } save(); ui.attendance.book = null; toast(t('cr_booked')); },
     cancelMk: d => { const r = E.cancelMakeup(S, d.id, today()); if (r.ok) { save(); toast(t('saved')); } },
@@ -6991,7 +7012,7 @@ window.SummitCloud = (function () {
     document.documentElement.lang = lang() ? 'en' : 'th';
     applyTheme();
     const hid = (PREF.hideNav || []).filter(p => !['dashboard', 'settings'].includes(p));
-    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.80</small>`;
+    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.81</small>`;
     const ai = allActions(), cnt = keys => ai.filter(i => keys.includes(i.key)).reduce((a, i) => a + i.n, 0), urgent = keys => ai.some(i => keys.includes(i.key) && i.sev === 3);
     const BADGE = { enroll: ['pending', 'review', 'offerSoon'], attendance: ['attendance'], leads: ['leadsNew', 'trialFollow', 'trialMoved', 'trialToday'], finance: ['overdue', 'refundLeft'], tax: ['txWht', 'txSso', 'txCert', 'txPnd1k', 'txPnd50', 'txPnd51', 'txVat', 'txSetup', 'txClose'], books: ['bkUnpaid', 'bkAccrOld', 'bkReview'] };
     const easy = isEasy(), EASY = ['dashboard', 'attendance', 'students', 'enroll', 'finance', 'shop', 'books', 'cloud'];
