@@ -222,10 +222,15 @@ body.printing.pr-poster .reg-poster{display:block}body.printing.pr-poster .main>
 .cert-styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:6px 0 10px}.cert-styles button{all:unset;cursor:pointer;border:2px solid var(--line,#dde);border-radius:10px;padding:4px;text-align:center;font-size:12px}
 .cert-styles button.on{border-color:var(--accent,#2f5be0);background:rgba(47,91,224,.06)}.cert-styles .mini{container-type:inline-size;width:100%;pointer-events:none}.cert-styles .mini .cert2{box-shadow:none}
 body.printing.pr-cert .main,body.printing.pr-cert #view{padding:0!important;margin:0!important}body.printing.pr-cert #print-area.cert-wrap{width:297mm;max-width:none;margin:0}body.printing.pr-cert .cert2{width:297mm;height:210mm;aspect-ratio:auto;box-shadow:none}
+
+.hol-n{display:block;font-size:9px;line-height:1.1;color:#c62828;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.cal.hol{box-shadow:inset 0 0 0 2px #ef9a9a;background-image:linear-gradient(#fff5f5,#fff5f5)}.cal.hol.sel{background-image:none}
+.sc-d.sc-hol{background:#fff5f5;box-shadow:inset 0 0 0 1px #ef9a9a}
+.hol-box{border:1px solid #f3c2c2;background:#fff7f7;border-radius:10px;padding:8px 10px;margin:8px 0}.hol-box .hl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:3px 0;border-top:1px dashed #f1d0d0}.hol-box .hl:first-of-type{border-top:0}
 </style>
 </head>
 <body>
-<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.81</small></div><nav id="nav"></nav></aside>
+<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.83</small></div><nav id="nav"></nav></aside>
 <main class="main">
   <div class="head"><div><h1 id="title"></h1><div class="muted tiny" id="sub"></div></div>
     <div class="r"><div class="qs noprint"><input id="qs" type="search" autocomplete="off"><div class="qs-r" id="qsr" hidden></div></div><span class="tag labtag" id="lab"></span><div class="langsw" id="lang" role="group" aria-label="Language / ภาษา"></div></div></div>
@@ -2792,7 +2797,7 @@ window.SummitI18n = {
   // v0.25 make-up credits
   cr_title: ['เครดิตเรียนชดเชย', 'Make-up credits'], cr_open: ['เครดิตที่ใช้ได้', 'Usable credits'], cr_none: ['ไม่มีเครดิตค้าง', 'No open credits'],
   cr_issued: ['ลา → ได้เครดิตชดเชย 1 ครั้ง (ใช้ได้ถึง {d})', 'Leave → 1 make-up credit (use by {d})'], cr_from: ['จากคาบ {g} {d}', 'from {g} {d}'], cr_exp: ['ใช้ได้ถึง {d}', 'use by {d}'],
-  cr_book: ['นัดเรียนชดเชย', 'Book make-up'], mk_round: ['รอบนี้เรียนคาบสุดท้าย {d} (รวม {n} คาบ) → แนะนำให้เรียนชดเชยหลังจบรอบ', 'Last class of this round: {d} ({n} classes) → make-up suggested after the round'], mk_noRound: ['ไม่พบรอบเรียนของคาบที่ลา → แนะนำวันที่ว่างที่ใกล้ที่สุด', 'Round not found → nearest free classes'], mk_late: ['เครดิตหมดอายุ {d} ก่อนจบรอบ จึงแนะนำวันที่ใกล้ที่สุดแทน', 'Credit expires {d} before the round ends, so the nearest classes are suggested'], mk_sug: ['แนะนำ:', 'Suggested:'], mk_none: ['ไม่มีคลาสว่างก่อนเครดิตหมดอายุ — เลือกวันเองได้', 'No free class before the credit expires — pick a date yourself'], cr_pick: ['เลือกคลาสและวันที่ (ระดับเดียวกัน คลาสไหนก็ได้ที่มีที่ว่าง)', 'Pick a class and date (same level, any class with room)'],
+  cr_book: ['นัดเรียนชดเชย', 'Book make-up'], mk_round: ['รอบนี้เรียนคาบสุดท้าย {d} (รวม {n} คาบ) → แนะนำให้เรียนชดเชยหลังจบรอบ', 'Last class of this round: {d} ({n} classes) → make-up suggested after the round'], mk_noRound: ['ไม่พบรอบเรียนของคาบที่ลา → แนะนำวันที่ว่างที่ใกล้ที่สุด', 'Round not found → nearest free classes'], mk_late: ['เครดิตหมดอายุ {d} ก่อนจบรอบ จึงแนะนำวันที่ใกล้ที่สุดแทน', 'Credit expires {d} before the round ends, so the nearest classes are suggested'], mk_sug: ['แนะนำ:', 'Suggested:'], hol_title: ['วันหยุดราชการในช่วงนี้', 'Public holidays in this period'], hol_hint: ['(โรงเรียนยังเปิดตามปกติ ถ้าจะหยุดสอน กด “ปิดเรียนวันนี้”)', '(school stays open unless you close the day)'], hol_weekend: ['ตรงเสาร์-อาทิตย์', 'weekend'], hol_inSel: ['มีคาบที่เลือก {n} คาบ', '{n} selected class(es)'], hol_closed: ['ปิดเรียนแล้ว', 'School closed'], hol_close: ['ปิดเรียนวันนี้', 'Close school this day'], hol_closeQ: ['ตั้ง {d} ({n}) เป็นวันหยุดโรงเรียนใช่ไหม? คาบที่ลงไว้แล้ววันนั้นจะถูกงด และนักเรียนได้เครดิตเรียนชดเชย', 'Close school on {d} ({n})? Booked classes that day are cancelled and students get make-up credits.'], hol_done: ['ตั้ง {d} เป็นวันหยุดโรงเรียนแล้ว', '{d} is now a school holiday'], mk_okAfter: ['นัดนี้อยู่หลังจบรอบแล้ว (คาบสุดท้าย {d})', 'After the round (last class {d})'], mk_before: ['นัดนี้อยู่ก่อนจบรอบ (คาบสุดท้ายของรอบ {d}) — แนะนำให้ย้ายไปหลังจบรอบ', 'Booked before the round ends (last class {d}) — move it after the round'], mk_moveTo: ['ย้ายไป:', 'Move to:'], mk_moveQ: ['ย้ายนัดชดเชยของ {n} จาก {a} ไปเป็น {b} ใช่ไหม?', 'Move {n}’s make-up from {a} to {b}?'], mk_moved: ['ย้ายนัดชดเชยแล้ว', 'Make-up moved'], mk_moveFail: ['ย้ายไปวันนั้นไม่ได้ (ที่เต็มหรือชนคลาสอื่น)', 'Cannot move to that class (full or clash)'], mk_none: ['ไม่มีคลาสว่างก่อนเครดิตหมดอายุ — เลือกวันเองได้', 'No free class before the credit expires — pick a date yourself'], cr_pick: ['เลือกคลาสและวันที่ (ระดับเดียวกัน คลาสไหนก็ได้ที่มีที่ว่าง)', 'Pick a class and date (same level, any class with room)'],
   cr_booked: ['นัดเรียนชดเชยแล้ว', 'Make-up booked'], cr_upcoming: ['นัดชดเชยที่จะถึง', 'Upcoming make-ups'], cr_cancel: ['ยกเลิกนัด (คืนเครดิต)', 'Cancel (credit returned)'],
   cr_policy: ['ลา = ได้เครดิต • ขาดโดยไม่แจ้ง = {a} • เครดิตใช้ได้ {d} วันหลังวันที่ขาด', 'Leave = credit • No-show = {a} • credits last {d} days after the missed class'], cr_yes: ['ได้เครดิต', 'credit'], cr_no: ['ไม่ได้เครดิต', 'no credit'],
   cr_mkTag: ['ชดเชย', 'make-up'], cr_badge: ['มีเครดิต', 'credit'],
@@ -3237,7 +3242,7 @@ const QR = (function () {
 })();
 window.SummitQR = QR;
 
-/* SUMMIT School ERP NEXT v0.81 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
+/* SUMMIT School ERP NEXT v0.83 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
 /* v0.49 ease-of-use texts */
 Object.assign(window.SummitI18n, {
   em_easy: ['โหมดง่าย', 'Simple mode'], em_full: ['โหมดเต็ม', 'Full mode'], em_toFull: ['แสดงทุกเมนู (โหมดเต็ม)', 'Show all menus (full mode)'], em_toEasy: ['กลับโหมดง่าย', 'Back to simple mode'],
@@ -3697,7 +3702,7 @@ Object.assign(window.SummitI18n, {
   tx_voidQ: ['ยกเลิกรายการจ่ายนี้? (รายจ่ายที่ผูกไว้จะถูกยกเลิกด้วย) เหตุผล', 'Void this payment? (its linked expense is voided too) Reason'],
   rc_taxId: ['เลขประจำตัวผู้เสียภาษี', 'Tax ID'], rc_vatEx: ['ค่าเรียนได้รับยกเว้นภาษีมูลค่าเพิ่ม', 'Tuition is VAT-exempt'], rc_words: ['จำนวนเงิน (ตัวอักษร)', 'Amount in words']
 });
-/* SUMMIT School ERP NEXT v0.81 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
+/* SUMMIT School ERP NEXT v0.83 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
  * The app keeps working from localStorage exactly as before; this layer copies the data to Firestore and back.
  * Data is split into "parts" so roles can be enforced by Firestore Security Rules:
  *   settings (owner writes) · people · classes · money · misc (owner+admin) · acct (owner only) · att (everyone) · tview (teacher-safe copy).
@@ -4813,7 +4818,7 @@ window.SummitCloud = (function () {
     const calGrid = month => {
       const ds = E.monthDates(month), first = ds.length ? ds[0].dow : 0;
       let cal = D.dow[0].map((d, i) => `<div class="cal-h">${both() ? d + '<br><small>' + D.dow[1][i] + '</small>' : D.dow[lang()][i]}</div>`).join('') + '<span></span>'.repeat(first);
-      cal += ds.map(d => {
+      cal += ds.map(d => holMark(d.key, (() => {
         const sls = u.slots.filter(s => s.dow === d.dow);
         const mks = u.sessions.filter(s => s.makeup && s.date === d.key);
         if (mks.length && !closed.has(d.key)) return `<button class="cal sel mk" data-act="removeMakeup" data-date="${d.key}" aria-pressed="true" title="${t('e_mkRemove')}">${d.day}<small>${t('mk')}</small></button>`;
@@ -4822,7 +4827,7 @@ window.SummitCloud = (function () {
         const selAll = sls.every(s => u.sessions.some(x => x.groupId === s.groupId && x.date === d.key));
         const free = Math.min(...sls.map(s => E.seatInfo(S, s.groupId, d.key, { studentId: u.studentId, today: td, excludeId: u.editingId }).free));
         return `<button class="cal ${selAll ? 'sel' : ''} ${free <= 0 ? 'fullc' : ''}" data-act="toggleDate" data-date="${d.key}" aria-pressed="${selAll}">${d.day}<small>${free <= 0 ? t('full') : free}</small></button>`;
-      }).join('');
+      })())).join('');
       return `${calMonths.length > 1 ? `<h4 style="margin:10px 0 0">${mm(month)}${!isPack && month !== u.month ? ` <span class="tiny muted">· ${t('cal_crossHint')}</span>` : ''}</h4>` : ''}<div class="cal-grid">${cal}</div>`;
     };
     // summary
@@ -4888,7 +4893,7 @@ window.SummitCloud = (function () {
       </div>${dateErr ? `<div class="alert err">${t('e_dateErr')}</div>` : ''}</div>`}${editing ? '' : `<button class="btn sm" data-act="go" data-page="students" data-new="1">${t('e_quickStudent')}</button>`}</div>
       ${weekPicker()}
       <div class="card"><div class="spaced"><h3>${t('e_step4')} · ${isPack && u.sessions.length ? dd(u.sessions[0].date) + ' – ' + dd(u.sessions[u.sessions.length - 1].date) : mm(u.month)}</h3><div class="flex">${editing || isPack ? '' : `<button class="btn sm" data-act="calMonth" data-d="-1">${t('cal_prev')}</button><button class="btn sm" data-act="calMonth" data-d="1">${t('cal_next')}</button>`}<button class="btn sm" data-act="autofill">${t('e_autofill')}</button></div></div><p class="note">${t('e_calNote')}</p>${!editing && u.slots.length ? firstDayBox() : ''}
-        ${calMonths.map(calGrid).join('')}${!u.slots.length ? `<p class="note">${t('cal_needSlot')}</p>` : ''}<p class="note">${u.sessions.length} ${t('sessions')}${p.makeupSessions ? ` · ${p.makeupSessions} ${t('mk')}` : ''}</p>${cntBox(u.sessions)}
+        ${holNotice(calMonths, u.sessions)}${calMonths.map(calGrid).join('')}${!u.slots.length ? `<p class="note">${t('cal_needSlot')}</p>` : ''}<p class="note">${u.sessions.length} ${t('sessions')}${p.makeupSessions ? ` · ${p.makeupSessions} ${t('mk')}` : ''}</p>${cntBox(u.sessions)}
         ${u.groups.length ? `<div class="mk-box"><h4>${t('e_mkTitle')}</h4><p class="note">${t('e_mkNote')}</p><div class="fields two">
           ${fld(t('group'), sel('enroll.mkGroup', u.groups.map(id => [id, G(id).code + ' · ' + G(id).start + '–' + G(id).end]), false))}
           ${fld(t('date'), `<input type="date" data-bind="enroll.mkDate" value="${esc(u.mkDate || '')}" min="${u.month}-01" max="${isPack ? E.shiftMonth(u.month, 1) + '-' + E.pad(E.monthDates(E.shiftMonth(u.month, 1)).length) : u.month + '-' + E.pad(dates.length)}">`)}</div>
@@ -5039,7 +5044,7 @@ window.SummitCloud = (function () {
     const [y, mo] = m.split('-').map(Number), first = new Date(Date.UTC(y, mo - 1, 1)).getUTCDay(), days = new Date(Date.UTC(y, mo, 0)).getUTCDate();
     let cells = ''; for (let i = 0; i < first; i++) cells += '<div class="sc-d sc-x"></div>';
     for (let d = 1; d <= days; d++) { const key = m + '-' + E.pad(d), list = byDate[key] || [];
-      cells += `<div class="sc-d ${key === td ? 'sc-today' : ''}"><span class="sc-n">${d}</span>${list.map(x => { const [k, l] = stat(x); return `<span class="sc-c sc-${k}" title="${esc(G(x.groupId).code + ' ' + G(x.groupId).start + ' · ' + l)}">${esc(G(x.groupId).code)}${x.makeup ? '*' : ''}</span>`; }).join('')}</div>`; }
+      cells += `<div class="sc-d ${key === td ? 'sc-today' : ''} ${TH_HOL[key] ? 'sc-hol' : ''}" ${TH_HOL[key] ? `title="🎌 ${esc(TH_HOL[key])}"` : ''}><span class="sc-n">${d}</span>${holTag(key)}${list.map(x => { const [k, l] = stat(x); return `<span class="sc-c sc-${k}" title="${esc(G(x.groupId).code + ' ' + G(x.groupId).start + ' · ' + l)}">${esc(G(x.groupId).code)}${x.makeup ? '*' : ''}</span>`; }).join('')}</div>`; }
     const monthCount = sched.filter(x => x.date.slice(0, 7) === m).length;
     return `<h4 id="s-cal">📅 ${t('sc_title')}</h4>
       ${courses.length ? `<div class="sc-courses">${courses.map(c => `<div class="sc-course ${c.left <= 2 && c.left > 0 && !renewedAfter(c) ? 'warn' : ''}"><b>${monthLabel(c.e)}</b> <span class="tiny muted">${dd(c.pr.from)} – ${dd(c.pr.to)}</span><br>
@@ -5283,9 +5288,9 @@ window.SummitCloud = (function () {
     const closed = new Set(S.settings.closedDates || []), ds = E.monthDates(m), first = ds.length ? ds[0].dow : 0;
     const gOn = (date, ix) => { const gs = E.groupsOnDate(S, date).map(g => g.id); Object.keys(ix).forEach(k => { const [gid, d] = k.split('|'); if (d === date && !gs.includes(gid)) gs.push(gid); }); return gs.filter(g => !E.classOff(S, g, date)); };
     let cal = D.dow[0].map((d, i) => `<div class="cal-h">${both() ? d + '<br><small>' + D.dow[1][i] + '</small>' : D.dow[lang()][i]}</div>`).join('') + '<span></span>'.repeat(first);
-    cal += ds.map(d => { if (closed.has(d.key)) return `<div class="cal off dc"><span class="n">${d.day}</span><small>${t('t_closed')}</small></div>`;
+    cal += ds.map(d => { if (closed.has(d.key)) return `<div class="cal off dc"><span class="n">${d.day}</span><small>${t('t_closed')}</small>${holTag(d.key)}</div>`;
       const gs = gOn(d.key, idx), kids = gs.reduce((a, g) => a + (idx[g + '|' + d.key] || []).length + E.trialsOn(S, g, d.key).length, 0);
-      return `<button class="cal dc ${d.key === td ? 'today' : ''} ${d.key === day ? 'pick' : ''}" data-act="dcDay" data-date="${d.key}"><span class="n">${d.day}</span>${gs.length ? `<small>${t('dc_classes', { n: gs.length })}</small><small>${t('dc_kids', { n: kids })}</small>` : ''}</button>`; }).join('');
+      return `<button class="cal dc ${d.key === td ? 'today' : ''} ${d.key === day ? 'pick' : ''}" data-act="dcDay" data-date="${d.key}" ${TH_HOL[d.key] ? `title="🎌 ${esc(TH_HOL[d.key])}" style="box-shadow:inset 0 0 0 2px #ef9a9a"` : ''}><span class="n">${d.day}</span>${holTag(d.key)}${gs.length ? `<small>${t('dc_classes', { n: gs.length })}</small><small>${t('dc_kids', { n: kids })}</small>` : ''}</button>`; }).join('');
     const gsDay = closed.has(day) ? [] : gOn(day, dayIdx).map(G).filter(Boolean).sort((a, b) => a.start.localeCompare(b.start));
     const phone = !!PREF.rosterPhone, pr = u.prGid;
     const pend = gid => S.enrollments.filter(e => ['pending', 'offered'].includes(e.status) && e.sessions.some(x => x.groupId === gid && x.date === day)).length;
@@ -5332,15 +5337,33 @@ window.SummitCloud = (function () {
           return `<div class="att-row"><span><b>${esc(STU(sid).name)}</b> <span class="tiny muted">${esc(STU(sid).code)}</span>${isMk ? ` <span class="tag mk">${t('cr_mkTag')}</span>` : ''}${E.openCredits(S, sid, today()).length ? ` <span class="badge b-offered">${t('cr_badge')} ${E.openCredits(S, sid, today()).length}</span>` : ''}</span><span class="flex">${statuses.map(s => `<button class="chip sm ${cur === s ? 'on a-' + s : ''}" data-act="mark" data-sid="${sid}" data-gid="${g.id}" data-st="${s}">${t('a_' + s)}</button>`).join('')}<button class="chip sm" data-act="starGive" data-id="${sid}" data-date="${d}" title="${t('sx_give')}">⭐${(S.stars || []).filter(x => x.studentId === sid && x.date === d).length || ''}</button></span></div>`; }).join('')
           : `<p class="muted">${t('a_noRoster')}</p>`}</div>`; }).join('') : `<div class="card"><p class="muted">${t('a_none')}</p></div>`}` + creditsCard();
   };
-  /** v0.81 make-up suggestion: the first free classes after the last class of the round the credit came from */
-  function mkSuggest(c) {
-    const td = today(), stu = STU(c.studentId) || {};
-    const e = S.enrollments.filter(x => x.status === 'approved' && x.studentId === c.studentId && x.sessions.some(y => y.date === c.fromDate && y.groupId === c.groupId))[0];
+  /** v0.83 Thai public holidays (government list; Dec 2569 per cabinet, 2570 per Bank of Thailand notice 37/2569 + news). Weekend holidays are kept because Summit teaches on Sundays. */
+  const TH_HOL = { '2026-12-05': 'วันพ่อแห่งชาติ / วันชาติ', '2026-12-07': 'ชดเชยวันพ่อแห่งชาติ', '2026-12-10': 'วันรัฐธรรมนูญ', '2026-12-16': 'วันหยุดพิเศษ (ถวายพระเพลิงพระบรมศพ)', '2026-12-31': 'วันสิ้นปี',
+    '2027-01-01': 'วันขึ้นปีใหม่', '2027-02-21': 'วันมาฆบูชา', '2027-02-22': 'ชดเชยวันมาฆบูชา', '2027-04-06': 'วันจักรี', '2027-04-13': 'วันสงกรานต์', '2027-04-14': 'วันสงกรานต์', '2027-04-15': 'วันสงกรานต์',
+    '2027-05-01': 'วันแรงงาน', '2027-05-03': 'ชดเชยวันแรงงาน (เอกชน/ธนาคาร)', '2027-05-04': 'วันฉัตรมงคล', '2027-05-20': 'วันวิสาขบูชา', '2027-06-03': 'วันเฉลิมฯ พระราชินี', '2027-07-18': 'วันอาสาฬหบูชา', '2027-07-19': 'วันเข้าพรรษา / ชดเชยอาสาฬหบูชา',
+    '2027-07-28': 'วันเฉลิมฯ ร.10', '2027-08-12': 'วันแม่แห่งชาติ', '2027-10-13': 'วันนวมินทรมหาราช', '2027-10-23': 'วันปิยมหาราช', '2027-10-25': 'ชดเชยวันปิยมหาราช', '2027-12-05': 'วันพ่อแห่งชาติ / วันชาติ', '2027-12-06': 'ชดเชยวันพ่อแห่งชาติ',
+    '2027-12-10': 'วันรัฐธรรมนูญ', '2027-12-31': 'วันสิ้นปี' };
+  const holName = k => TH_HOL[k] || '';
+  const holTag = k => TH_HOL[k] ? `<span class="hol-n" title="🎌 ${esc(TH_HOL[k])}">🎌 ${esc(TH_HOL[k])}</span>` : '';
+  /** add the holiday mark to a calendar cell's html (button or div starting with class="cal ...") */
+  const holMark = (k, html) => !TH_HOL[k] ? html : html.replace(/^<(button|div) class="cal/, `<$1 title="🎌 ${esc(TH_HOL[k])}" class="cal hol`).replace(/<\/(button|div)>$/, m => holTag(k) + m);
+  const canClose = () => { try { const r = typeof CL !== 'undefined' && CL.role ? CL.role() : null; return !r || r === 'owner'; } catch (e) { return true; } };
+  function holNotice(months, sessions) {
+    const closed = new Set(S.settings.closedDates || []), list = Object.keys(TH_HOL).filter(k => months.includes(k.slice(0, 7))).sort();
+    if (!list.length) return '';
+    return `<div class="hol-box"><b>🎌 ${t('hol_title')}</b> <span class="tiny muted">${t('hol_hint')}</span>${list.map(k => { const n = (sessions || []).filter(x => x.date === k).length, isC = closed.has(k), wk = [0, 6].includes(E.dowOf(k));
+      return `<div class="hl"><b>${esc(fmtDate(k))}</b> ${esc(TH_HOL[k])}${wk ? ` <span class="tiny muted">(${t('hol_weekend')})</span>` : ''}${n ? ` <span class="badge b-pending">${t('hol_inSel', { n })}</span>` : ''}
+        ${isC ? `<span class="badge b-approved">✓ ${t('hol_closed')}</span>` : canClose() ? `<button class="btn sm" data-act="holClose" data-date="${k}">${t('hol_close')}</button>` : ''}</div>`; }).join('')}</div>`;
+  }
+  /** v0.82 make-up suggestion: the first free classes after the last class of the round the credit came from */
+  function mkSuggest(c, B) {
+    B = B || S; const td = today(), stu = STU(c.studentId) || {};
+    const e = B.enrollments.filter(x => x.status === 'approved' && x.studentId === c.studentId && x.sessions.some(y => y.date === c.fromDate && y.groupId === c.groupId))[0];
     const ds = e ? e.sessions.map(x => x.date).sort() : [], last = ds[ds.length - 1] || '';
-    const later = (S.makeups || []).filter(m => m.status === 'booked' && m.studentId === c.studentId && last && m.date > last).map(m => m.date).sort();
+    const later = (B.makeups || []).filter(m => m.status === 'booked' && m.studentId === c.studentId && last && m.date > last).map(m => m.date).sort();
     const after = later.length ? later[later.length - 1] : last;
     let from = after ? E.addDays(after, 1) : td; if (from < td) from = td; const late = from > c.expiresOn; if (late) from = td;
-    const C = JSON.parse(JSON.stringify(S)), cc = (C.credits || []).find(x => x.id === c.id), out = [];
+    const C = JSON.parse(JSON.stringify(B)), cc = (C.credits || []).find(x => x.id === c.id), out = [];
     const gs = C.groups.filter(g => g.active && g.level === stu.level).sort((a, b) => (b.id === c.groupId) - (a.id === c.groupId) || a.start.localeCompare(b.start));
     for (let d = from; d <= c.expiresOn && out.length < 4; d = E.addDays(d, 1)) {
       for (const g of gs) { if (!g.days.includes(E.dowOf(d)) || out.length >= 4) continue;
@@ -5348,6 +5371,15 @@ window.SummitCloud = (function () {
         if (r.ok) { C.makeups.pop(); cc.status = 'open'; cc.usedFor = null; out.push({ groupId: g.id, date: d }); } }
     }
     return { last, n: ds.length, after, late, sug: out, own: e && e.sessions.some(x => x.date === last) ? (G(e.sessions.find(x => x.date === last).groupId) || {}).code : '' };
+  }
+  /** v0.82 hint on a booked make-up: is it after the round? if not, the suggested dates to move it to */
+  function mkHint(m) {
+    const c = (S.credits || []).find(x => x.id === m.creditId); if (!c) return '';
+    let sg; try { const C = JSON.parse(JSON.stringify(S)); E.cancelMakeup(C, m.id, today()); const c2 = C.credits.find(x => x.id === c.id); if (!c2 || c2.status !== 'open') return ''; sg = mkSuggest(c2, C); } catch (er) { return ''; }
+    if (!sg.last) return '';
+    if (m.date > sg.last) return `<div class="tiny" style="width:100%;color:var(--good,#1a7f37)">✓ ${t('mk_okAfter', { d: fmtDate(sg.last) })}</div>`;
+    return `<div class="alert warn" style="width:100%;padding:6px 8px;margin:0"><span class="tiny">⚠ ${t('mk_before', { d: fmtDate(sg.last) })}</span>
+      <div class="flex wrap" style="margin-top:4px">${sg.sug.length ? '💡 ' + t('mk_moveTo') + ' ' + sg.sug.slice(0, 3).map((x, j) => `<button class="chip sm" data-act="mkMove" data-id="${m.id}" data-g="${x.groupId}" data-d="${x.date}">${j === 0 ? '⭐ ' : ''}${esc(fmtDate(x.date))} · ${esc(G(x.groupId).code)} ${G(x.groupId).start}</button>`).join('') : `<span class="tiny">${t('mk_none')}</span>`}</div></div>`;
   }
   function creditsCard() {
     const td = today(), open = (S.credits || []).filter(c => c.status === 'open' && c.expiresOn >= td).sort((a, b) => a.expiresOn.localeCompare(b.expiresOn));
@@ -5362,7 +5394,7 @@ window.SummitCloud = (function () {
             <div class="flex wrap" style="margin-top:6px">${b.sg.sug.length ? '💡 <b>' + t('mk_sug') + '</b> ' + b.sg.sug.map((x, i) => `<button class="chip ${b.groupId === x.groupId && b.date === x.date ? 'on' : ''}" data-act="mkUse" data-g="${x.groupId}" data-d="${x.date}">${i === 0 ? '⭐ ' : ''}${esc(fmtDate(x.date))} · ${esc(G(x.groupId).code)} ${G(x.groupId).start}</button>`).join('') : t('mk_none')}</div></div>` : ''}
           <input type="date" data-bind="attendance.book.date" value="${esc(b.date || '')}" min="${td}" max="${c.expiresOn}"><button class="btn sm primary" data-act="doBookMk" data-id="${c.id}">${t('save')}</button><button class="btn sm" data-act="cancelBookMk">${t('cancel')}</button></span>
           ${b.err ? `<div class="alert err" style="width:100%">${esc(b.err)}</div>` : ''}` : `<button class="btn sm" data-act="askBookMk" data-id="${c.id}">${t('cr_book')}</button>`}</div>`; }).join('') || `<p class="muted">${t('cr_none')}</p>`}
-      <h4>${t('cr_upcoming')} (${up.length})</h4>${up.map(m => `<div class="rowline"><span><b>${esc(STU(m.studentId).name)}</b> · ${esc(G(m.groupId).code)} ${esc(fmtDate(m.date))} ${G(m.groupId).start}</span><button class="btn sm danger" data-act="cancelMk" data-id="${m.id}">${t('cr_cancel')}</button></div>`).join('') || `<p class="muted">${t('none')}</p>`}</div>`;
+      <h4>${t('cr_upcoming')} (${up.length})</h4>${up.map((m, i) => { const hint = i < 12 ? mkHint(m) : ''; return `<div class="rowline" style="flex-wrap:wrap;gap:6px"><span><b>${esc(STU(m.studentId).name)}</b> · ${esc(G(m.groupId).code)} ${esc(fmtDate(m.date))} ${G(m.groupId).start}</span><button class="btn sm danger" data-act="cancelMk" data-id="${m.id}">${t('cr_cancel')}</button>${hint}</div>`; }).join('') || `<p class="muted">${t('none')}</p>`}</div>`;
   }
 
   /* ---- Finance ---- */
@@ -6536,6 +6568,16 @@ window.SummitCloud = (function () {
     approveAll: () => { let n = 0; S.enrollments.filter(e => e.status === 'pending' && !e.needsReview).forEach(e => { if (E.approveEnrollment(S, e.id, today()).ok) n++; }); save(); toast(t('e_approvedN', { n })); },
     askBookMk: d => { const c = (S.credits || []).find(x => x.id === d.id); const g = S.groups.find(x => x.active && x.level === STU(c.studentId).level); let sg = null; try { sg = mkSuggest(c); } catch (er) { console.warn(er); }
       const f = sg && sg.sug[0]; ui.attendance.book = { id: d.id, groupId: f ? f.groupId : g ? g.id : '', date: f ? f.date : '', err: '', sg }; },
+    mkMove: d => { const m = (S.makeups || []).find(x => x.id === d.id); if (!m) return; const C = JSON.parse(JSON.stringify(S));
+      if (!E.cancelMakeup(C, m.id, today()).ok || !E.bookMakeup(C, m.creditId, d.g, d.d, today()).ok) { toast(t('mk_moveFail'), 'err'); return; }
+      askBox(t('mk_moveQ', { n: STU(m.studentId).name, a: fmtDate(m.date), b: fmtDate(d.d) + ' ' + G(d.g).code }), () => { E.cancelMakeup(S, m.id, today()); const r = E.bookMakeup(S, m.creditId, d.g, d.d, today()); if (showResult(r)) { save(); toast(t('mk_moved')); } }); },
+    holClose: d => { const k = d.date; if (!/^\d{4}-\d\d-\d\d$/.test(k || '') || (S.settings.closedDates || []).includes(k)) return;
+      askBox(t('hol_closeQ', { d: fmtDate(k), n: TH_HOL[k] || '' }), () => {
+        S.settings.closedDates = (S.settings.closedDates || []).concat(k).sort(); E.audit(S, 'settings', { changed: ['closedDates'], add: k, why: TH_HOL[k] || '' }, today());
+        const msgs = [t('hol_done', { d: fmtDate(k) })];
+        if (k >= today()) { const r = E.cancelClassDate(S, null, k, 'วันหยุด', today()); if (r.ok && (r.requests || r.makeups)) msgs.push(t('cc_hol', { d: dd(k), c: r.credits })); }
+        if (ui.enroll && Array.isArray(ui.enroll.sessions)) { ui.enroll.sessions = ui.enroll.sessions.filter(x => x.date !== k); ui.enroll.confirmed = false; }
+        save(); toast(msgs.join(' • ')); }); },
     mkUse: d => { const b = ui.attendance.book; if (b) { b.groupId = d.g; b.date = d.d; b.err = ''; } },
     cancelBookMk: () => { ui.attendance.book = null; },
     doBookMk: d => { const b = ui.attendance.book; const r = E.bookMakeup(S, d.id, b.groupId, b.date, today()); if (!r.ok) { b.err = r.errors.map(k => t('err_' + k)).join(' · '); return; } save(); ui.attendance.book = null; toast(t('cr_booked')); },
@@ -7012,7 +7054,7 @@ window.SummitCloud = (function () {
     document.documentElement.lang = lang() ? 'en' : 'th';
     applyTheme();
     const hid = (PREF.hideNav || []).filter(p => !['dashboard', 'settings'].includes(p));
-    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.81</small>`;
+    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.83</small>`;
     const ai = allActions(), cnt = keys => ai.filter(i => keys.includes(i.key)).reduce((a, i) => a + i.n, 0), urgent = keys => ai.some(i => keys.includes(i.key) && i.sev === 3);
     const BADGE = { enroll: ['pending', 'review', 'offerSoon'], attendance: ['attendance'], leads: ['leadsNew', 'trialFollow', 'trialMoved', 'trialToday'], finance: ['overdue', 'refundLeft'], tax: ['txWht', 'txSso', 'txCert', 'txPnd1k', 'txPnd50', 'txPnd51', 'txVat', 'txSetup', 'txClose'], books: ['bkUnpaid', 'bkAccrOld', 'bkReview'] };
     const easy = isEasy(), EASY = ['dashboard', 'attendance', 'students', 'enroll', 'finance', 'shop', 'books', 'cloud'];
