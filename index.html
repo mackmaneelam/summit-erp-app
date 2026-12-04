@@ -230,7 +230,7 @@ body.printing.pr-cert .main,body.printing.pr-cert #view{padding:0!important;marg
 </style>
 </head>
 <body>
-<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.83</small></div><nav id="nav"></nav></aside>
+<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.84</small></div><nav id="nav"></nav></aside>
 <main class="main">
   <div class="head"><div><h1 id="title"></h1><div class="muted tiny" id="sub"></div></div>
     <div class="r"><div class="qs noprint"><input id="qs" type="search" autocomplete="off"><div class="qs-r" id="qsr" hidden></div></div><span class="tag labtag" id="lab"></span><div class="langsw" id="lang" role="group" aria-label="Language / ภาษา"></div></div></div>
@@ -2797,7 +2797,7 @@ window.SummitI18n = {
   // v0.25 make-up credits
   cr_title: ['เครดิตเรียนชดเชย', 'Make-up credits'], cr_open: ['เครดิตที่ใช้ได้', 'Usable credits'], cr_none: ['ไม่มีเครดิตค้าง', 'No open credits'],
   cr_issued: ['ลา → ได้เครดิตชดเชย 1 ครั้ง (ใช้ได้ถึง {d})', 'Leave → 1 make-up credit (use by {d})'], cr_from: ['จากคาบ {g} {d}', 'from {g} {d}'], cr_exp: ['ใช้ได้ถึง {d}', 'use by {d}'],
-  cr_book: ['นัดเรียนชดเชย', 'Book make-up'], mk_round: ['รอบนี้เรียนคาบสุดท้าย {d} (รวม {n} คาบ) → แนะนำให้เรียนชดเชยหลังจบรอบ', 'Last class of this round: {d} ({n} classes) → make-up suggested after the round'], mk_noRound: ['ไม่พบรอบเรียนของคาบที่ลา → แนะนำวันที่ว่างที่ใกล้ที่สุด', 'Round not found → nearest free classes'], mk_late: ['เครดิตหมดอายุ {d} ก่อนจบรอบ จึงแนะนำวันที่ใกล้ที่สุดแทน', 'Credit expires {d} before the round ends, so the nearest classes are suggested'], mk_sug: ['แนะนำ:', 'Suggested:'], hol_title: ['วันหยุดราชการในช่วงนี้', 'Public holidays in this period'], hol_hint: ['(โรงเรียนยังเปิดตามปกติ ถ้าจะหยุดสอน กด “ปิดเรียนวันนี้”)', '(school stays open unless you close the day)'], hol_weekend: ['ตรงเสาร์-อาทิตย์', 'weekend'], hol_inSel: ['มีคาบที่เลือก {n} คาบ', '{n} selected class(es)'], hol_closed: ['ปิดเรียนแล้ว', 'School closed'], hol_close: ['ปิดเรียนวันนี้', 'Close school this day'], hol_closeQ: ['ตั้ง {d} ({n}) เป็นวันหยุดโรงเรียนใช่ไหม? คาบที่ลงไว้แล้ววันนั้นจะถูกงด และนักเรียนได้เครดิตเรียนชดเชย', 'Close school on {d} ({n})? Booked classes that day are cancelled and students get make-up credits.'], hol_done: ['ตั้ง {d} เป็นวันหยุดโรงเรียนแล้ว', '{d} is now a school holiday'], mk_okAfter: ['นัดนี้อยู่หลังจบรอบแล้ว (คาบสุดท้าย {d})', 'After the round (last class {d})'], mk_before: ['นัดนี้อยู่ก่อนจบรอบ (คาบสุดท้ายของรอบ {d}) — แนะนำให้ย้ายไปหลังจบรอบ', 'Booked before the round ends (last class {d}) — move it after the round'], mk_moveTo: ['ย้ายไป:', 'Move to:'], mk_moveQ: ['ย้ายนัดชดเชยของ {n} จาก {a} ไปเป็น {b} ใช่ไหม?', 'Move {n}’s make-up from {a} to {b}?'], mk_moved: ['ย้ายนัดชดเชยแล้ว', 'Make-up moved'], mk_moveFail: ['ย้ายไปวันนั้นไม่ได้ (ที่เต็มหรือชนคลาสอื่น)', 'Cannot move to that class (full or clash)'], mk_none: ['ไม่มีคลาสว่างก่อนเครดิตหมดอายุ — เลือกวันเองได้', 'No free class before the credit expires — pick a date yourself'], cr_pick: ['เลือกคลาสและวันที่ (ระดับเดียวกัน คลาสไหนก็ได้ที่มีที่ว่าง)', 'Pick a class and date (same level, any class with room)'],
+  cr_book: ['นัดเรียนชดเชย', 'Book make-up'], mk_round: ['รอบนี้เรียนคาบสุดท้าย {d} (รวม {n} คาบ) → แนะนำให้เรียนชดเชยหลังจบรอบ', 'Last class of this round: {d} ({n} classes) → make-up suggested after the round'], mk_noRound: ['ไม่พบรอบเรียนของคาบที่ลา → แนะนำวันที่ว่างที่ใกล้ที่สุด', 'Round not found → nearest free classes'], mk_late: ['เครดิตหมดอายุ {d} ก่อนจบรอบ จึงแนะนำวันที่ใกล้ที่สุดแทน', 'Credit expires {d} before the round ends, so the nearest classes are suggested'], mk_sug: ['แนะนำ:', 'Suggested:'], hol_title: ['วันหยุดราชการในช่วงนี้', 'Public holidays in this period'], hol_hint: ['(โรงเรียนยังเปิดตามปกติ ถ้าจะหยุดสอน กด “ปิดเรียนวันนี้”)', '(school stays open unless you close the day)'], hol_weekend: ['ตรงเสาร์-อาทิตย์', 'weekend'], hol_inSel: ['มีคาบที่เลือก {n} คาบ', '{n} selected class(es)'], hol_closed: ['ปิดเรียนแล้ว', 'School closed'], hol_close: ['ปิดเรียนวันนี้', 'Close school this day'], hol_closeQ: ['ตั้ง {d} ({n}) เป็นวันหยุดโรงเรียนใช่ไหม? คาบที่ลงไว้แล้ววันนั้นจะถูกงด และนักเรียนได้เครดิตเรียนชดเชย', 'Close school on {d} ({n})? Booked classes that day are cancelled and students get make-up credits.'], hol_done: ['ตั้ง {d} เป็นวันหยุดโรงเรียนแล้ว', '{d} is now a school holiday'], hol_cardT: ['วันหยุดราชการ / วันหยุดพิเศษ', 'Public and special holidays'], hol_cardH: ['รายการนี้แสดงบนปฏิทินทุกหน้า (ยังไม่ปิดโรงเรียนจนกว่าจะกด “ปิดเรียนวันนี้”) · มีประกาศวันหยุดพิเศษใหม่ กรอกเพิ่มได้ด้านล่าง ทุกเครื่องเห็นทันที', 'Shown on every calendar (school stays open until you close the day). Add a newly announced day below.'], hol_autoAt: ['ดึงจาก Google ล่าสุด {d}', 'Google list updated {d}'], hol_name: ['ชื่อวันหยุด', 'Name'], hol_namePh: ['เช่น วันหยุดพิเศษ (ครม.)', 'e.g. Special holiday'], hol_add: ['เพิ่มวันหยุดพิเศษ', 'Add special holiday'], hol_srcB: ['ในระบบ', 'built-in'], hol_srcM: ['เพิ่มเอง', 'added'], hol_hide: ['ซ่อน', 'Hide'], hol_hiddenL: ['วันที่ซ่อนไว้ (กดเพื่อแสดงอีกครั้ง)', 'Hidden (tap to show again)'], hol_needDate: ['เลือกวันที่ก่อน', 'Pick a date first'], hol_added: ['เพิ่ม {d} แล้ว', '{d} added'], hol_saveFail: ['บันทึกขึ้นคลาวด์ไม่ได้ (ต้องเป็นบัญชีเจ้าของและออนไลน์ · ตรวจว่าเผยแพร่ Rules ใหม่แล้ว)', 'Could not save (owner, online, new rules published?)'], hol_delQ: ['ลบวันหยุด {d} ({n}) ใช่ไหม?', 'Delete {d} ({n})?'], hol_hideQ: ['ซ่อน {d} ({n}) จากปฏิทินใช่ไหม? (ไม่ได้เปิด/ปิดโรงเรียน)', 'Hide {d} ({n}) from calendars?'], mk_okAfter: ['นัดนี้อยู่หลังจบรอบแล้ว (คาบสุดท้าย {d})', 'After the round (last class {d})'], mk_before: ['นัดนี้อยู่ก่อนจบรอบ (คาบสุดท้ายของรอบ {d}) — แนะนำให้ย้ายไปหลังจบรอบ', 'Booked before the round ends (last class {d}) — move it after the round'], mk_moveTo: ['ย้ายไป:', 'Move to:'], mk_moveQ: ['ย้ายนัดชดเชยของ {n} จาก {a} ไปเป็น {b} ใช่ไหม?', 'Move {n}’s make-up from {a} to {b}?'], mk_moved: ['ย้ายนัดชดเชยแล้ว', 'Make-up moved'], mk_moveFail: ['ย้ายไปวันนั้นไม่ได้ (ที่เต็มหรือชนคลาสอื่น)', 'Cannot move to that class (full or clash)'], mk_none: ['ไม่มีคลาสว่างก่อนเครดิตหมดอายุ — เลือกวันเองได้', 'No free class before the credit expires — pick a date yourself'], cr_pick: ['เลือกคลาสและวันที่ (ระดับเดียวกัน คลาสไหนก็ได้ที่มีที่ว่าง)', 'Pick a class and date (same level, any class with room)'],
   cr_booked: ['นัดเรียนชดเชยแล้ว', 'Make-up booked'], cr_upcoming: ['นัดชดเชยที่จะถึง', 'Upcoming make-ups'], cr_cancel: ['ยกเลิกนัด (คืนเครดิต)', 'Cancel (credit returned)'],
   cr_policy: ['ลา = ได้เครดิต • ขาดโดยไม่แจ้ง = {a} • เครดิตใช้ได้ {d} วันหลังวันที่ขาด', 'Leave = credit • No-show = {a} • credits last {d} days after the missed class'], cr_yes: ['ได้เครดิต', 'credit'], cr_no: ['ไม่ได้เครดิต', 'no credit'],
   cr_mkTag: ['ชดเชย', 'make-up'], cr_badge: ['มีเครดิต', 'credit'],
@@ -3242,7 +3242,7 @@ const QR = (function () {
 })();
 window.SummitQR = QR;
 
-/* SUMMIT School ERP NEXT v0.83 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
+/* SUMMIT School ERP NEXT v0.84 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
 /* v0.49 ease-of-use texts */
 Object.assign(window.SummitI18n, {
   em_easy: ['โหมดง่าย', 'Simple mode'], em_full: ['โหมดเต็ม', 'Full mode'], em_toFull: ['แสดงทุกเมนู (โหมดเต็ม)', 'Show all menus (full mode)'], em_toEasy: ['กลับโหมดง่าย', 'Back to simple mode'],
@@ -3702,7 +3702,7 @@ Object.assign(window.SummitI18n, {
   tx_voidQ: ['ยกเลิกรายการจ่ายนี้? (รายจ่ายที่ผูกไว้จะถูกยกเลิกด้วย) เหตุผล', 'Void this payment? (its linked expense is voided too) Reason'],
   rc_taxId: ['เลขประจำตัวผู้เสียภาษี', 'Tax ID'], rc_vatEx: ['ค่าเรียนได้รับยกเว้นภาษีมูลค่าเพิ่ม', 'Tuition is VAT-exempt'], rc_words: ['จำนวนเงิน (ตัวอักษร)', 'Amount in words']
 });
-/* SUMMIT School ERP NEXT v0.83 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
+/* SUMMIT School ERP NEXT v0.84 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
  * The app keeps working from localStorage exactly as before; this layer copies the data to Firestore and back.
  * Data is split into "parts" so roles can be enforced by Firestore Security Rules:
  *   settings (owner writes) · people · classes · money · misc (owner+admin) · acct (owner only) · att (everyone) · tview (teacher-safe copy).
@@ -3936,8 +3936,13 @@ window.SummitCloud = (function () {
     st.lastSync = new Date(); if (p !== 'tview' || role === 'teacher') H.commit(); refresh();
   }
   function stopListeners() { linked = false; inbox = []; apps = []; unsub.forEach(u => { try { u(); } catch (e) { /* ignore */ } }); unsub = []; }
+  /* v0.84 holidays: auto list from the Apps Script (Google holiday calendar) + the owner's own special days, cached for offline */
+  let hol = (() => { try { return JSON.parse(localStorage.getItem('summit_hol') || 'null'); } catch (e) { return null; } })() || { auto: [], manual: [], hidden: [] };
   function startListeners() {
     stopListeners(); linked = true;
+    unsub.push(fb.fs.onSnapshot(fb.fs.doc(fb.db, 'schools', SCHOOL, 'meta', 'holidays'), snap => { const d = snap.exists() ? snap.data() : {};
+      hol = { auto: Array.isArray(d.auto) ? d.auto : [], manual: Array.isArray(d.manual) ? d.manual : [], hidden: Array.isArray(d.hidden) ? d.hidden : [], autoAt: d.autoAt || '' };
+      try { localStorage.setItem('summit_hol', JSON.stringify(hol)); } catch (e) { /* ignore */ } refresh(); }, () => {}));
     ACCESS[role].read.forEach(p => unsub.push(fb.fs.onSnapshot(hdrRef(p), { includeMetadataChanges: false }, snap => enqueue(() => onRemote(p, snap)), e => fail(e))));
     if (role !== 'owner') unsub.push(fb.fs.onSnapshot(userRef(user.uid), snap => { const r = snap.exists() ? snap.data().role : null; if (r !== role) { if (!r) wipeLocal(); else { P.role = r; savePrefs(); location.reload(); } } }, () => {}));
     st.phase = navigator.onLine ? 'ready' : 'offline'; schedule(300);
@@ -4202,6 +4207,10 @@ window.SummitCloud = (function () {
     homePage: () => (role === 'teacher' ? 'attendance' : 'dashboard'),
     teacherCan: act => TEACHER_ACTS.includes(act),
     /** JSON of the data this role cannot change (admin: settings except language, tax and accounting); '' for the owner or local mode. */
+    holidays: () => hol,
+    holSave: (manual, hidden) => { hol = Object.assign({}, hol, { manual, hidden }); try { localStorage.setItem('summit_hol', JSON.stringify(hol)); } catch (e) { /* ignore */ }
+      if (fb && user && role === 'owner') return fb.fs.setDoc(fb.fs.doc(fb.db, 'schools', SCHOOL, 'meta', 'holidays'), { manual, hidden, at: new Date().toISOString(), by: user.uid }, { merge: true }).then(() => true).catch(e => { fail(e); return false; });
+      return Promise.resolve(!user); },
     inbox: () => inbox, inboxErr: () => inboxErr, apps: () => apps, appsErr: () => appsErr, staffOnline: () => !!user && (role === 'owner' || role === 'admin'),
     appDone: (id, how) => { if (fb && user) fb.fs.updateDoc(fb.fs.doc(fb.db, 'schools', SCHOOL, 'applications', id), { status: 'done', how: how || '', doneAt: new Date().toISOString(), doneBy: user.uid }).catch(e => fail(e)); },
     inboxDone: id => { if (fb && user) fb.fs.updateDoc(fb.fs.doc(fb.db, 'schools', SCHOOL, 'inbox', id), { status: 'done', doneAt: new Date().toISOString(), doneBy: user.uid }).catch(e => fail(e)); },
@@ -5337,19 +5346,40 @@ window.SummitCloud = (function () {
           return `<div class="att-row"><span><b>${esc(STU(sid).name)}</b> <span class="tiny muted">${esc(STU(sid).code)}</span>${isMk ? ` <span class="tag mk">${t('cr_mkTag')}</span>` : ''}${E.openCredits(S, sid, today()).length ? ` <span class="badge b-offered">${t('cr_badge')} ${E.openCredits(S, sid, today()).length}</span>` : ''}</span><span class="flex">${statuses.map(s => `<button class="chip sm ${cur === s ? 'on a-' + s : ''}" data-act="mark" data-sid="${sid}" data-gid="${g.id}" data-st="${s}">${t('a_' + s)}</button>`).join('')}<button class="chip sm" data-act="starGive" data-id="${sid}" data-date="${d}" title="${t('sx_give')}">⭐${(S.stars || []).filter(x => x.studentId === sid && x.date === d).length || ''}</button></span></div>`; }).join('')
           : `<p class="muted">${t('a_noRoster')}</p>`}</div>`; }).join('') : `<div class="card"><p class="muted">${t('a_none')}</p></div>`}` + creditsCard();
   };
-  /** v0.83 Thai public holidays (government list; Dec 2569 per cabinet, 2570 per Bank of Thailand notice 37/2569 + news). Weekend holidays are kept because Summit teaches on Sundays. */
-  const TH_HOL = { '2026-12-05': 'วันพ่อแห่งชาติ / วันชาติ', '2026-12-07': 'ชดเชยวันพ่อแห่งชาติ', '2026-12-10': 'วันรัฐธรรมนูญ', '2026-12-16': 'วันหยุดพิเศษ (ถวายพระเพลิงพระบรมศพ)', '2026-12-31': 'วันสิ้นปี',
+  /** v0.84 Thai public holidays (government list; Dec 2569 per cabinet, 2570 per Bank of Thailand notice 37/2569 + news). Weekend holidays are kept because Summit teaches on Sundays. */
+  const TH_BUILTIN = { '2026-12-05': 'วันพ่อแห่งชาติ / วันชาติ', '2026-12-07': 'ชดเชยวันพ่อแห่งชาติ', '2026-12-10': 'วันรัฐธรรมนูญ', '2026-12-16': 'วันหยุดพิเศษ (ถวายพระเพลิงพระบรมศพ)', '2026-12-31': 'วันสิ้นปี',
     '2027-01-01': 'วันขึ้นปีใหม่', '2027-02-21': 'วันมาฆบูชา', '2027-02-22': 'ชดเชยวันมาฆบูชา', '2027-04-06': 'วันจักรี', '2027-04-13': 'วันสงกรานต์', '2027-04-14': 'วันสงกรานต์', '2027-04-15': 'วันสงกรานต์',
     '2027-05-01': 'วันแรงงาน', '2027-05-03': 'ชดเชยวันแรงงาน (เอกชน/ธนาคาร)', '2027-05-04': 'วันฉัตรมงคล', '2027-05-20': 'วันวิสาขบูชา', '2027-06-03': 'วันเฉลิมฯ พระราชินี', '2027-07-18': 'วันอาสาฬหบูชา', '2027-07-19': 'วันเข้าพรรษา / ชดเชยอาสาฬหบูชา',
     '2027-07-28': 'วันเฉลิมฯ ร.10', '2027-08-12': 'วันแม่แห่งชาติ', '2027-10-13': 'วันนวมินทรมหาราช', '2027-10-23': 'วันปิยมหาราช', '2027-10-25': 'ชดเชยวันปิยมหาราช', '2027-12-05': 'วันพ่อแห่งชาติ / วันชาติ', '2027-12-06': 'ชดเชยวันพ่อแห่งชาติ',
     '2027-12-10': 'วันรัฐธรรมนูญ', '2027-12-31': 'วันสิ้นปี' };
-  const holName = k => TH_HOL[k] || '';
-  const holTag = k => TH_HOL[k] ? `<span class="hol-n" title="🎌 ${esc(TH_HOL[k])}">🎌 ${esc(TH_HOL[k])}</span>` : '';
+  let _hk = null, TH_HOL = {}, TH_SRC = {};
+  /** all holidays: built-in list + Google list from the Apps Script + the owner's own days, minus the ones the owner hid */
+  function holRefresh() { const h = (CL && CL.holidays) ? CL.holidays() : {}, key = JSON.stringify(h || {}); if (key === _hk) return; _hk = key;
+    const hid = new Set((h && h.hidden) || []), m = {}, src = {};
+    Object.keys(TH_BUILTIN).forEach(k => { m[k] = TH_BUILTIN[k]; src[k] = 'b'; });
+    ((h && h.auto) || []).forEach(x => { if (x && /^\d{4}-\d\d-\d\d$/.test(x.date) && !m[x.date]) { m[x.date] = String(x.name || '').slice(0, 60); src[x.date] = 'g'; } });
+    ((h && h.manual) || []).forEach(x => { if (x && /^\d{4}-\d\d-\d\d$/.test(x.date)) { m[x.date] = String(x.name || '').slice(0, 60) || 'วันหยุดพิเศษ'; src[x.date] = 'm'; } });
+    hid.forEach(k => { if (src[k] !== 'm') { delete m[k]; delete src[k]; } });
+    TH_HOL = m; TH_SRC = src; }
+  const holTagFn = k => TH_HOL[k] ? `<span class="hol-n" title="🎌 ${esc(TH_HOL[k])}">🎌 ${esc(TH_HOL[k])}</span>` : '';
+  const holTag = k => { holRefresh(); return holTagFn(k); };
+  function holCard() {
+    holRefresh(); const td = today(), end = E.addDays(td, 400), closed = new Set(S.settings.closedDates || []), h = (CL && CL.holidays) ? CL.holidays() : {}, f = ui.holF || {};
+    const list = Object.keys(TH_HOL).filter(k => k >= td && k <= end).sort(), hiddenB = ((h && h.hidden) || []).filter(k => k >= td).sort();
+    const tag = k => ({ b: t('hol_srcB'), g: '🌐 Google', m: '✍️ ' + t('hol_srcM') })[TH_SRC[k]] || '';
+    return `<div class="card"><h3>🎌 ${t('hol_cardT')}</h3><p class="tiny muted">${t('hol_cardH')}${h && h.autoAt ? ' · ' + t('hol_autoAt', { d: dd(String(h.autoAt).slice(0, 10)) }) : ''}</p>
+      <div class="fields two">${fld(t('date'), `<input type="date" data-bind="holF.date" value="${esc(f.date || '')}">`)}${fld(t('hol_name'), `<input data-bind="holF.name" maxlength="60" placeholder="${esc(t('hol_namePh'))}" value="${esc(f.name || '')}">`)}</div>
+      <div class="flex"><button class="btn primary" data-act="holAdd">＋ ${t('hol_add')}</button></div>
+      <div class="hol-box" style="max-height:340px;overflow:auto">${list.map(k => `<div class="hl"><b>${esc(fmtDate(k))}</b> ${esc(TH_HOL[k])} <span class="tiny muted">${tag(k)}</span>
+        ${closed.has(k) ? `<span class="badge b-approved">✓ ${t('hol_closed')}</span>` : `<button class="btn sm" data-act="holClose" data-date="${k}">${t('hol_close')}</button>`}
+        <button class="btn sm" data-act="holDel" data-date="${k}">${TH_SRC[k] === 'm' ? '🗑 ' + t('del') : t('hol_hide')}</button></div>`).join('') || `<p class="muted">${t('none')}</p>`}</div>
+      ${hiddenB.length ? `<p class="tiny muted">${t('hol_hiddenL')}: ${hiddenB.map(k => `<button class="chip sm" data-act="holUnhide" data-date="${k}">${esc(fmtDate(k))} ↩</button>`).join(' ')}</p>` : ''}</div>`;
+  }
   /** add the holiday mark to a calendar cell's html (button or div starting with class="cal ...") */
-  const holMark = (k, html) => !TH_HOL[k] ? html : html.replace(/^<(button|div) class="cal/, `<$1 title="🎌 ${esc(TH_HOL[k])}" class="cal hol`).replace(/<\/(button|div)>$/, m => holTag(k) + m);
+  const holMark = (k, html) => (holRefresh(), !TH_HOL[k]) ? html : html.replace(/^<(button|div) class="cal/, `<$1 title="🎌 ${esc(TH_HOL[k])}" class="cal hol`).replace(/<\/(button|div)>$/, m => holTag(k) + m);
   const canClose = () => { try { const r = typeof CL !== 'undefined' && CL.role ? CL.role() : null; return !r || r === 'owner'; } catch (e) { return true; } };
   function holNotice(months, sessions) {
-    const closed = new Set(S.settings.closedDates || []), list = Object.keys(TH_HOL).filter(k => months.includes(k.slice(0, 7))).sort();
+    holRefresh(); const closed = new Set(S.settings.closedDates || []), list = Object.keys(TH_HOL).filter(k => months.includes(k.slice(0, 7))).sort();
     if (!list.length) return '';
     return `<div class="hol-box"><b>🎌 ${t('hol_title')}</b> <span class="tiny muted">${t('hol_hint')}</span>${list.map(k => { const n = (sessions || []).filter(x => x.date === k).length, isC = closed.has(k), wk = [0, 6].includes(E.dowOf(k));
       return `<div class="hl"><b>${esc(fmtDate(k))}</b> ${esc(TH_HOL[k])}${wk ? ` <span class="tiny muted">(${t('hol_weekend')})</span>` : ''}${n ? ` <span class="badge b-pending">${t('hol_inSel', { n })}</span>` : ''}
@@ -6337,7 +6367,7 @@ window.SummitCloud = (function () {
       ${E.OWNER_PRICED.map(l => `<div class="fields three"><div class="field"><label><b>${esc(lv(l))}</b> · ${t('qp_pkg', { n: 1 })}</label>${inp(p + '.lvR.' + l + '.p1', 'number', 'min="0"')}</div>${fld(t('qp_pkg', { n: 3 }), inp(p + '.lvR.' + l + '.p3', 'number', 'min="0"'))}<div class="field"><label>${t('lvp_pkg2')}</label>${inp(p + '.lvR.' + l + '.p2', 'number', 'min="0"')}</div>${fld(t('lvp_pkg4'), inp(p + '.lvR.' + l + '.p4', 'number', 'min="0"'))}${fld(t('lvp_per'), inp(p + '.lvR.' + l + '.per', 'number', 'min="0"'))}</div>`).join('')}</div>
       <div class="card"><h3>${t('set_policy')}</h3><div class="fields two">${fld(t('set_renewal'), inp(p + '.renewalDay', 'number', 'min="1" max="28"'))}${fld(t('set_advDays'), inp(p + '.sundayAdvanceDays', 'number', 'min="0"'))}
       ${fld(t('set_year'), sel(p + '.yearBE', [['', t('set_yearCE')], ['1', t('set_yearBE')]], false))}
-      ${isLive() ? '' : fld(t('set_today'), inp(p + '.demoToday', 'date'))}${fld('School', inp(p + '.schoolName'))}${fld(t('set_closed'), inp(p + '.closedText'), 'wide')}</div></div></div>
+      ${isLive() ? '' : fld(t('set_today'), inp(p + '.demoToday', 'date'))}${fld('School', inp(p + '.schoolName'))}${fld(t('set_closed'), inp(p + '.closedText'), 'wide')}</div></div></div>${holCard()}
       <div class="grid2"><div class="card"><h3>⚙️ ${t('set_auto')}</h3><div class="fields two">${fld(t('set_offerH'), inp(p + '.offerHours', 'number', 'min="1" max="240"'))}${fld(t('set_crDays'), inp(p + '.creditDays', 'number', 'min="1" max="365"'))}${fld(t('set_sib'), inp(p + '.siblingPct', 'number', 'min="0" max="50"'))}</div>
         <label class="check"><input type="checkbox" data-act="toggleSet" data-k="creditOnLeave" ${ui.settingsDraft.creditOnLeave !== false ? 'checked' : ''}> ${t('set_crLeave')}</label>
         <label class="check"><input type="checkbox" data-act="toggleSet" data-k="creditOnAbsent" ${ui.settingsDraft.creditOnAbsent ? 'checked' : ''}> ${t('set_crAbsent')}</label></div>
@@ -6571,9 +6601,17 @@ window.SummitCloud = (function () {
     mkMove: d => { const m = (S.makeups || []).find(x => x.id === d.id); if (!m) return; const C = JSON.parse(JSON.stringify(S));
       if (!E.cancelMakeup(C, m.id, today()).ok || !E.bookMakeup(C, m.creditId, d.g, d.d, today()).ok) { toast(t('mk_moveFail'), 'err'); return; }
       askBox(t('mk_moveQ', { n: STU(m.studentId).name, a: fmtDate(m.date), b: fmtDate(d.d) + ' ' + G(d.g).code }), () => { E.cancelMakeup(S, m.id, today()); const r = E.bookMakeup(S, m.creditId, d.g, d.d, today()); if (showResult(r)) { save(); toast(t('mk_moved')); } }); },
+    holAdd: () => { const f = ui.holF || {}, h = CL.holidays ? CL.holidays() : {}; if (!/^\d{4}-\d\d-\d\d$/.test(f.date || '')) { toast(t('hol_needDate'), 'err'); return; }
+      const man = ((h && h.manual) || []).filter(x => x.date !== f.date).concat({ date: f.date, name: String(f.name || '').trim().slice(0, 60) || 'วันหยุดพิเศษ' }).sort((a, b) => a.date.localeCompare(b.date));
+      const dd0 = f.date; CL.holSave(man, ((h && h.hidden) || []).filter(x => x !== dd0)).then(ok => { toast(ok ? t('hol_added', { d: fmtDate(dd0) }) : t('hol_saveFail'), ok ? '' : 'err'); render(); }); ui.holF = {}; _hk = null; },
+    holDel: d => { const k = d.date, h = CL.holidays ? CL.holidays() : {}; holRefresh(); const isM = TH_SRC[k] === 'm';
+      askBox(t(isM ? 'hol_delQ' : 'hol_hideQ', { d: fmtDate(k), n: TH_HOL[k] || '' }), () => {
+        const man = ((h && h.manual) || []).filter(x => x.date !== k), hid = ((h && h.hidden) || []).filter(x => x !== k).concat(isM && !TH_BUILTIN[k] ? [] : [k]);
+        CL.holSave(man, hid).then(ok => { if (!ok) toast(t('hol_saveFail'), 'err'); render(); }); _hk = null; }); },
+    holUnhide: d => { const h = CL.holidays ? CL.holidays() : {}; CL.holSave((h && h.manual) || [], ((h && h.hidden) || []).filter(x => x !== d.date)).then(() => render()); _hk = null; },
     holClose: d => { const k = d.date; if (!/^\d{4}-\d\d-\d\d$/.test(k || '') || (S.settings.closedDates || []).includes(k)) return;
       askBox(t('hol_closeQ', { d: fmtDate(k), n: TH_HOL[k] || '' }), () => {
-        S.settings.closedDates = (S.settings.closedDates || []).concat(k).sort(); E.audit(S, 'settings', { changed: ['closedDates'], add: k, why: TH_HOL[k] || '' }, today());
+        S.settings.closedDates = (S.settings.closedDates || []).concat(k).sort(); if (ui.settingsDraft) ui.settingsDraft.closedText = S.settings.closedDates.join(', '); E.audit(S, 'settings', { changed: ['closedDates'], add: k, why: TH_HOL[k] || '' }, today());
         const msgs = [t('hol_done', { d: fmtDate(k) })];
         if (k >= today()) { const r = E.cancelClassDate(S, null, k, 'วันหยุด', today()); if (r.ok && (r.requests || r.makeups)) msgs.push(t('cc_hol', { d: dd(k), c: r.credits })); }
         if (ui.enroll && Array.isArray(ui.enroll.sessions)) { ui.enroll.sessions = ui.enroll.sessions.filter(x => x.date !== k); ui.enroll.confirmed = false; }
@@ -7054,7 +7092,7 @@ window.SummitCloud = (function () {
     document.documentElement.lang = lang() ? 'en' : 'th';
     applyTheme();
     const hid = (PREF.hideNav || []).filter(p => !['dashboard', 'settings'].includes(p));
-    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.83</small>`;
+    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.84</small>`;
     const ai = allActions(), cnt = keys => ai.filter(i => keys.includes(i.key)).reduce((a, i) => a + i.n, 0), urgent = keys => ai.some(i => keys.includes(i.key) && i.sev === 3);
     const BADGE = { enroll: ['pending', 'review', 'offerSoon'], attendance: ['attendance'], leads: ['leadsNew', 'trialFollow', 'trialMoved', 'trialToday'], finance: ['overdue', 'refundLeft'], tax: ['txWht', 'txSso', 'txCert', 'txPnd1k', 'txPnd50', 'txPnd51', 'txVat', 'txSetup', 'txClose'], books: ['bkUnpaid', 'bkAccrOld', 'bkReview'] };
     const easy = isEasy(), EASY = ['dashboard', 'attendance', 'students', 'enroll', 'finance', 'shop', 'books', 'cloud'];
