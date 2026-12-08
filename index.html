@@ -230,7 +230,7 @@ body.printing.pr-cert .main,body.printing.pr-cert #view{padding:0!important;marg
 </style>
 </head>
 <body>
-<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.84</small></div><nav id="nav"></nav></aside>
+<aside><div class="brand" id="brand"><b>🏔️ SUMMIT NEXT</b><small>School ERP v0.85</small></div><nav id="nav"></nav></aside>
 <main class="main">
   <div class="head"><div><h1 id="title"></h1><div class="muted tiny" id="sub"></div></div>
     <div class="r"><div class="qs noprint"><input id="qs" type="search" autocomplete="off"><div class="qs-r" id="qsr" hidden></div></div><span class="tag labtag" id="lab"></span><div class="langsw" id="lang" role="group" aria-label="Language / ภาษา"></div></div></div>
@@ -2837,7 +2837,7 @@ window.SummitI18n = {
   cf_title: ['ระดับภาษา (CEFR)', 'English level (CEFR)'], cf_now: ['ระดับปัจจุบัน', 'Current level'], cf_add: ['บันทึกระดับ', 'Record level'], cf_kind: ['ประเภท', 'Type'], cf_place: ['สอบวัดระดับ', 'Placement test'], cf_review: ['ประเมินเลื่อนระดับ', 'Level review'], cf_score: ['คะแนน', 'Score'],
   sx_title: ['ดาวความดี', 'Stars'], sx_give: ['⭐ ให้ดาว', '⭐ Give star'], sx_q: ['ให้ดาวเพราะอะไร (ไม่ใส่ก็ได้)', 'What for? (optional)'], sx_month: ['เดือนนี้ {n} ดวง · ทั้งหมด {t} ดวง', '{n} this month · {t} in total'], sx_given: ['ให้ดาวแล้ว', 'Star given'],
   ct_title: ['บันทึกการติดต่อผู้ปกครอง', 'Parent contact log'], ct_phone: ['โทร', 'Phone'], ct_line: ['LINE', 'LINE'], ct_meet: ['คุยที่โรงเรียน', 'In person'], ct_add: ['บันทึก', 'Save'],
-  ce_btn: ['🏅 ใบประกาศ', '🏅 Certificate'], ce_style: ['เลือกแบบ', 'Design'], cs_classic: ['คลาสสิก (กรมท่า)', 'Classic navy'], cs_gold: ['ทองหรูหรา', 'Gold'], cs_modern: ['โมเดิร์น', 'Modern'], cs_kids: ['เด็กเล็ก สีสดใส', 'Kids rainbow'], cs_award: ['รางวัล + เหรียญ', 'Award medal'], cs_minimal: ['มินิมอล', 'Minimal'], ce_nameMode: ['ชื่อบนใบ', 'Name shown'], ce_nmFull: ['ชื่อ-นามสกุล', 'Full name'], ce_nmNick: ['ชื่อเล่น', 'Nickname'], ce_nmBoth: ['ชื่อ-นามสกุล (ชื่อเล่น)', 'Full name (nickname)'], ce_awardLbl: ['ข้อความเหนือชื่อ', 'Line above the name'], ce_seal: ['ข้อความในตราทอง', 'Seal text'], ce_s1lbl: ['ผู้ลงนามคนที่ 1 (ชื่อ / ตำแหน่ง)', 'Signer 1 (name / title)'], ce_s2lbl: ['ผู้ลงนามคนที่ 2 (ชื่อ / ตำแหน่ง)', 'Signer 2 (name / title)'], ce_signName: ['ชื่อผู้ลงนาม (ไม่ใส่ก็ได้)', 'Name (optional)'], ce_s1: ['ครูผู้สอน', 'Teacher'], ce_s2: ['ผู้อำนวยการ', 'Director'], ce_tip: ['หัวข้อเลือกจากรายการ หรือพิมพ์เองได้ · ตอนพิมพ์ เลือกกระดาษ A4 แนวนอน และเปิด "กราฟิกพื้นหลัง" (Background graphics) เพื่อให้สีครบ · เลือก Save as PDF เพื่อส่ง LINE ได้', 'Pick a title or type your own · print on A4 landscape with Background graphics on · Save as PDF to send on LINE'], ce_saveDef: ['ตั้งเป็นค่าเริ่มต้น', 'Save as default'], ce_defSaved: ['บันทึกแบบ หัวข้อ และชื่อผู้ลงนามเป็นค่าเริ่มต้นแล้ว', 'Saved as the default'], ce_title: ['ใบประกาศนียบัตร', 'Certificate'], ce_head: ['หัวข้อ', 'Title'], ce_line: ['ข้อความ', 'Text'], ce_print: ['พิมพ์ใบประกาศ', 'Print certificate'],
+  ce_btn: ['🏅 ใบประกาศ', '🏅 Certificate'], mg_btn: ['รวมกับนักเรียนเดิม (ชื่อซ้ำ)', 'Merge into an existing student'], mg_title: ['รวมรายชื่อซ้ำเข้ากับนักเรียนเดิม', 'Merge this duplicate into an existing student'], mg_hint: ['ใช้เมื่อ {n} คือเด็กคนเดียวกับนักเรียนที่มีอยู่แล้ว (เช่น ผู้ปกครองสมัครเข้ามาเป็นนักเรียนใหม่) ระบบจะย้ายทุกอย่างไปไว้ที่นักเรียนเดิม แล้วลบรายชื่อนี้', 'Use when {n} is the same child as an existing student. Everything moves to the existing record and this one is removed.'], mg_to: ['นักเรียนเดิมคือ', 'The existing student is'], mg_pick: ['เลือกชื่อ (⭐ = ระบบคิดว่าน่าจะใช่)', 'pick (⭐ = likely match)'], mg_copy: ['อัปเดตข้อมูลติดต่อของนักเรียนเดิม ด้วยข้อมูลใหม่จากรายชื่อนี้', 'Update the existing student’s contact details with the newer ones from this record'], mg_same: ['ข้อมูลติดต่อเหมือนกันอยู่แล้ว', 'Contact details are already the same'], mg_what: ['ย้ายจาก {a} ไปที่ {b}: การลงทะเบียน ใบเสร็จ การเช็กชื่อ เครดิต ดาว · รหัสนักเรียนใช้ของเดิม', 'Moves enrollments, receipts, attendance, credits and stars from {a} to {b}; the old student code is kept'], mg_go: ['รวมเข้ากับ {b}', 'Merge into {b}'], mg_q: ['รวม {a} เข้ากับ {b} แล้วลบรายชื่อ {a}? (ย้อนกลับไม่ได้)', 'Merge {a} into {b} and remove {a}? (cannot be undone)'], mg_done: ['รวมรายชื่อแล้ว · ตอนนี้อยู่ที่ {b}', 'Merged into {b}'], mg_fail: ['รวมไม่ได้', 'Could not merge'], mg_clash: ['รวมไม่ได้: ทั้งสองรายชื่อจองคลาสเดียวกันวันที่ {n} → ยกเลิกการลงทะเบียนของรายชื่อใหม่ก่อน แล้วค่อยรวม', 'Both records are booked in the same class on {n}; cancel the new one first'], mg_f_parentName: ['ผู้ปกครอง', 'Parent'], mg_f_parentPhone: ['เบอร์โทร', 'Phone'], mg_f_lineId: ['LINE ID', 'LINE ID'], mg_f_address: ['ที่อยู่', 'Address'], mg_f_schoolName: ['โรงเรียน', 'School'], mg_f_birthDate: ['วันเกิด', 'Birth date'], mg_f_photoConsent: ['ยินยอมใช้รูป', 'Photo consent'], ce_style: ['เลือกแบบ', 'Design'], cs_classic: ['คลาสสิก (กรมท่า)', 'Classic navy'], cs_gold: ['ทองหรูหรา', 'Gold'], cs_modern: ['โมเดิร์น', 'Modern'], cs_kids: ['เด็กเล็ก สีสดใส', 'Kids rainbow'], cs_award: ['รางวัล + เหรียญ', 'Award medal'], cs_minimal: ['มินิมอล', 'Minimal'], ce_nameMode: ['ชื่อบนใบ', 'Name shown'], ce_nmFull: ['ชื่อ-นามสกุล', 'Full name'], ce_nmNick: ['ชื่อเล่น', 'Nickname'], ce_nmBoth: ['ชื่อ-นามสกุล (ชื่อเล่น)', 'Full name (nickname)'], ce_awardLbl: ['ข้อความเหนือชื่อ', 'Line above the name'], ce_seal: ['ข้อความในตราทอง', 'Seal text'], ce_s1lbl: ['ผู้ลงนามคนที่ 1 (ชื่อ / ตำแหน่ง)', 'Signer 1 (name / title)'], ce_s2lbl: ['ผู้ลงนามคนที่ 2 (ชื่อ / ตำแหน่ง)', 'Signer 2 (name / title)'], ce_signName: ['ชื่อผู้ลงนาม (ไม่ใส่ก็ได้)', 'Name (optional)'], ce_s1: ['ครูผู้สอน', 'Teacher'], ce_s2: ['ผู้อำนวยการ', 'Director'], ce_tip: ['หัวข้อเลือกจากรายการ หรือพิมพ์เองได้ · ตอนพิมพ์ เลือกกระดาษ A4 แนวนอน และเปิด "กราฟิกพื้นหลัง" (Background graphics) เพื่อให้สีครบ · เลือก Save as PDF เพื่อส่ง LINE ได้', 'Pick a title or type your own · print on A4 landscape with Background graphics on · Save as PDF to send on LINE'], ce_saveDef: ['ตั้งเป็นค่าเริ่มต้น', 'Save as default'], ce_defSaved: ['บันทึกแบบ หัวข้อ และชื่อผู้ลงนามเป็นค่าเริ่มต้นแล้ว', 'Saved as the default'], ce_title: ['ใบประกาศนียบัตร', 'Certificate'], ce_head: ['หัวข้อ', 'Title'], ce_line: ['ข้อความ', 'Text'], ce_print: ['พิมพ์ใบประกาศ', 'Print certificate'],
   ce_defHead: ['Certificate of Achievement', 'Certificate of Achievement'], ce_defLine: ['ได้ผ่านการเรียนระดับ {l} ด้วยความตั้งใจ', 'has successfully completed level {l}'], ce_given: ['ให้ไว้ ณ วันที่ {d}', 'Given on {d}'], ce_award: ['ขอมอบใบประกาศนียบัตรนี้ให้ไว้เพื่อแสดงว่า', 'This certifies that'],
   rk_title: ['เด็กที่ควรโทรคุย (ขาด/ลาบ่อย)', 'Children to call (missing classes)'], rk_row: ['ขาด/ลา {m} จาก {t} ครั้ง ({r}% มาเรียน){s}', 'missed {m} of {t} ({r}% attended){s}'], rk_streak: [' · ไม่มา 2 ครั้งติด', ' · missed 2 in a row'],
   pl_title: ['ชุดเรียนใกล้หมด ยังไม่ต่อ', 'Packs running out, not renewed'], pl_row: ['เหลือ {r} ครั้ง · ถึง {d}', '{r} left · until {d}'],
@@ -3242,7 +3242,7 @@ const QR = (function () {
 })();
 window.SummitQR = QR;
 
-/* SUMMIT School ERP NEXT v0.84 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
+/* SUMMIT School ERP NEXT v0.85 — UI layer. State lives in localStorage; v0.62 adds the Firebase cloud copy (SummitCloud above). */
 /* v0.49 ease-of-use texts */
 Object.assign(window.SummitI18n, {
   em_easy: ['โหมดง่าย', 'Simple mode'], em_full: ['โหมดเต็ม', 'Full mode'], em_toFull: ['แสดงทุกเมนู (โหมดเต็ม)', 'Show all menus (full mode)'], em_toEasy: ['กลับโหมดง่าย', 'Back to simple mode'],
@@ -3702,7 +3702,7 @@ Object.assign(window.SummitI18n, {
   tx_voidQ: ['ยกเลิกรายการจ่ายนี้? (รายจ่ายที่ผูกไว้จะถูกยกเลิกด้วย) เหตุผล', 'Void this payment? (its linked expense is voided too) Reason'],
   rc_taxId: ['เลขประจำตัวผู้เสียภาษี', 'Tax ID'], rc_vatEx: ['ค่าเรียนได้รับยกเว้นภาษีมูลค่าเพิ่ม', 'Tuition is VAT-exempt'], rc_words: ['จำนวนเงิน (ตัวอักษร)', 'Amount in words']
 });
-/* SUMMIT School ERP NEXT v0.84 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
+/* SUMMIT School ERP NEXT v0.85 — Cloud sync (Firebase Auth + Cloud Firestore, Spark plan, no Cloud Functions).
  * The app keeps working from localStorage exactly as before; this layer copies the data to Firestore and back.
  * Data is split into "parts" so roles can be enforced by Firestore Security Rules:
  *   settings (owner writes) · people · classes · money · misc (owner+admin) · acct (owner only) · att (everyone) · tview (teacher-safe copy).
@@ -5551,7 +5551,7 @@ window.SummitCloud = (function () {
         <div class="flex"><select data-bind="students.famWith" style="max-width:240px"><option value="">—</option>${others.map(x => `<option value="${x.id}">${esc(x.code)} · ${esc(x.name)}</option>`).join('')}</select><button class="btn sm" data-act="famLink" data-id="${s.id}">${t('fm_link')}</button></div>
         <h3 style="margin-top:14px">⭐ ${t('sx_title')}</h3><p>${t('sx_month', { n: starsM.length, t: stars.length })} ${'⭐'.repeat(Math.min(10, starsM.length))}</p>
         ${starsM.slice(-5).reverse().map(x => `<div class="tiny">${dd(x.date)} ${esc(x.reason || '')} <a href="#" data-act="starDel" data-id="${x.id}" class="muted">✕</a></div>`).join('')}
-        <button class="btn sm" data-act="starGive" data-id="${s.id}">${t('sx_give')}</button> <button class="btn sm" data-act="certOpen" data-id="${s.id}">${t('ce_btn')}</button></div>
+        <button class="btn sm" data-act="starGive" data-id="${s.id}">${t('sx_give')}</button> <button class="btn sm" data-act="certOpen" data-id="${s.id}">${t('ce_btn')}</button> <button class="btn sm" data-act="mgOpen" data-id="${s.id}">🔗 ${t('mg_btn')}</button></div>
       <div class="card"><h3>📈 ${t('cf_title')}</h3><p>${t('cf_now')}: <b style="font-size:1.2em">${esc(s.cefr || '—')}</b></p>
         ${(s.cefrHistory || []).slice().reverse().map(r => `<div class="tiny">${dd(r.date)} · <b>${esc(r.cefr)}</b> · ${t(r.kind === 'placement' ? 'cf_place' : 'cf_review')}${r.score != null ? ' · ' + r.score : ''}${r.note ? ' · ' + esc(r.note) : ''}</div>`).join('')}
         <div class="fields">${fld('CEFR', `<select data-bind="students.cf.cefr">${E.CEFR.map(x => `<option ${cf.cefr === x ? 'selected' : ''}>${x}</option>`).join('')}</select>`)}
@@ -5561,7 +5561,7 @@ window.SummitCloud = (function () {
       <div class="card"><h3>📝 ${t('ct_title')}</h3><div class="fields">${fld(t('date'), `<input type="date" data-bind="students.ct.date" value="${esc(ct.date || td)}">`)}
         ${fld(t('f_method'), `<select data-bind="students.ct.channel">${['phone', 'line', 'meet'].map(x => `<option value="${x}" ${ct.channel === x ? 'selected' : ''}>${t('ct_' + x)}</option>`).join('')}</select>`)}${fld(t('note'), `<input data-bind="students.ct.note" value="${esc(ct.note || '')}">`)}</div>
         <button class="btn sm primary" data-act="ctAdd" data-id="${s.id}">${t('ct_add')}</button>${ct.err ? errs(ct.err) : ''}
-        ${(s.contacts || []).slice(0, 15).map(c => `<div class="rowline"><span class="tiny">${dd(c.date)} · ${t('ct_' + c.channel)}</span><span>${esc(c.note)}</span></div>`).join('')}</div>` + certCard(s);
+        ${(s.contacts || []).slice(0, 15).map(c => `<div class="rowline"><span class="tiny">${dd(c.date)} · ${t('ct_' + c.channel)}</span><span>${esc(c.note)}</span></div>`).join('')}</div>` + certCard(s) + mergeCard(s);
   }
   const CERT_STYLES = [['classic', 'cs_classic'], ['gold', 'cs_gold'], ['modern', 'cs_modern'], ['kids', 'cs_kids'], ['award', 'cs_award'], ['minimal', 'cs_minimal']];
   const CERT_HEADS = ['Certificate of Achievement', 'Certificate of Completion', 'Certificate of Excellence', 'Star Student Award', 'Perfect Attendance Award', 'Most Improved Student', 'Certificate of Participation'];
@@ -5573,6 +5573,22 @@ window.SummitCloud = (function () {
     const signs = mini ? '' : `<div class="c-signs"><div><div style="height:3cqw"></div><div class="ln"><b>${esc(d.s1n)}</b>${esc(d.s1)}</div></div><div><div style="height:3cqw"></div><div class="ln"><b>${esc(d.s2n)}</b>${esc(d.s2)}</div></div></div>`;
     return `<div class="cert2 cert-t-${st}">${deco}<div class="c-body">${logo}<div class="c-school">${esc(d.school)}</div><div class="c-head">${esc(d.head)}</div><div class="c-award">${esc(d.award)}</div>
       <div class="c-name">${esc(d.name)}</div>${mini ? '' : `<div class="c-line">${esc(d.line)}</div><div class="c-date">${esc(d.given)}</div>`}${signs}</div></div>`;
+  }
+  /** v0.85 merge this (duplicate) record into an existing student, optionally taking the newer contact details */
+  const MG_FIELDS = ['parentName', 'parentPhone', 'lineId', 'address', 'schoolName', 'birthDate', 'photoConsent', 'pdpaConsentAt'];
+  function mergeCard(s) {
+    const u = ui.students; if (!u.mg || u.mg.id !== s.id) return '';
+    const g = u.mg, opts = S.students.filter(x => x.id !== s.id).sort((a, b) => String(a.nickname || a.name).localeCompare(String(b.nickname || b.name), 'th'));
+    const sug = new Set(E.findDuplicates(S, s).map(x => x.id).concat(opts.filter(x => (s.nickname && x.nickname && x.nickname.toLowerCase() === s.nickname.toLowerCase()) || (String(s.parentPhone || '').replace(/\D/g, '').length >= 9 && String(x.parentPhone || '').replace(/\D/g, '') === String(s.parentPhone || '').replace(/\D/g, ''))).map(x => x.id)));
+    const tgt = g.to ? STU(g.to) : null, lab = x => `${x.nickname ? x.nickname + ' · ' : ''}${x.name} (${x.code})`;
+    const diff = tgt && tgt.id ? MG_FIELDS.filter(f => f !== 'pdpaConsentAt' && s[f] !== undefined && s[f] !== '' && s[f] !== tgt[f]) : [];
+    return `<div class="card noprint" style="border:2px solid #f0b400"><h3>🔗 ${t('mg_title')}</h3><p class="tiny">${t('mg_hint', { n: esc(lab(s)) })}</p>
+      ${fld(t('mg_to'), `<select data-bind="students.mg.to" data-live><option value="">— ${t('mg_pick')} —</option>${[...sug].map(id => STU(id)).filter(x => x && x.id).map(x => `<option value="${x.id}" ${g.to === x.id ? 'selected' : ''}>⭐ ${esc(lab(x))}</option>`).join('')}${opts.filter(x => !sug.has(x.id)).map(x => `<option value="${x.id}" ${g.to === x.id ? 'selected' : ''}>${esc(lab(x))}</option>`).join('')}</select>`)}
+      ${tgt && tgt.id ? `<label class="chk" style="display:block;margin:8px 0"><input type="checkbox" data-act="mgCopy" ${g.copy !== false ? 'checked' : ''}> ${t('mg_copy')}</label>
+        ${diff.length ? `<div class="tiny" style="margin-bottom:6px">${diff.map(f => `${t('mg_f_' + f)}: <s class="muted">${esc(String(tgt[f] ?? '—'))}</s> → <b>${esc(String(s[f]))}</b>`).join('<br>')}</div>` : `<div class="tiny muted">${t('mg_same')}</div>`}
+        <p class="tiny">${t('mg_what', { a: esc(lab(s)), b: esc(lab(tgt)) })}</p>
+        <div class="flex"><button class="btn danger" data-act="mgDo" data-id="${s.id}">🔗 ${t('mg_go', { b: esc(tgt.nickname || tgt.name) })}</button><button class="btn" data-act="mgClose">${t('close')}</button></div>`
+      : `<div class="flex"><button class="btn" data-act="mgClose">${t('close')}</button></div>`}</div>`;
   }
   function certCard(s) {
     const u = ui.students; if (u.cert !== s.id) return '';
@@ -6862,6 +6878,15 @@ window.SummitCloud = (function () {
     certOpen: d => { ui.students.cert = d.id; ui.students.certF = {}; ui.students.report = null; },
     certClose: () => { ui.students.cert = null; },
     certPrint: () => { document.body.classList.add('pr-cert'); printNow('@page{size:A4 landscape;margin:0}'); setTimeout(() => document.body.classList.remove('pr-cert'), 900); },
+    mgOpen: d => { ui.students.mg = { id: d.id, to: '', copy: true }; ui.students.cert = null; },
+    mgClose: () => { ui.students.mg = null; },
+    mgCopy: () => { const g = ui.students.mg; if (g) g.copy = g.copy === false; },
+    mgDo: d => { const g = ui.students.mg, a = STU(d.id), b = g && STU(g.to); if (!a || !a.id || !b || !b.id) return;
+      askBox(t('mg_q', { a: a.name + ' (' + a.code + ')', b: b.name + ' (' + b.code + ')' }), () => {
+        const keep = {}; if (g.copy !== false) MG_FIELDS.forEach(f => { if (a[f] !== undefined && a[f] !== '' && a[f] !== null) keep[f] = a[f]; });
+        const r = E.mergeStudents(S, b.id, a.id, today());
+        if (!r.ok) { toast(r.errors && r.errors[0] === 'mergeClash' ? t('mg_clash', { n: (r.clash || []).map(x => dd(x.split('|')[1])).join(', ') }) : t('mg_fail'), 'err'); return; }
+        Object.assign(b, keep); ui.students.mg = null; ui.students.detail = b.id; save(); toast(t('mg_done', { b: b.nickname || b.name })); }, { danger: true }); },
     certStyle: d => { ui.students.certF = Object.assign(ui.students.certF || {}, { style: d.v }); },
     certSaveDef: () => { const c = ui.students.certF || {}; PREF.certStyle = c.style || PREF.certStyle || 'classic'; if (c.head) PREF.certHead = c.head; if (c.s1n != null) PREF.certS1n = c.s1n; if (c.s2n != null) PREF.certS2n = c.s2n; savePref(); toast(t('ce_defSaved')); },
     dupOpen: () => { ui.page = 'students'; ui.students.dup = true; window.scrollTo(0, 0); },
@@ -7092,7 +7117,7 @@ window.SummitCloud = (function () {
     document.documentElement.lang = lang() ? 'en' : 'th';
     applyTheme();
     const hid = (PREF.hideNav || []).filter(p => !['dashboard', 'settings'].includes(p));
-    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.84</small>`;
+    $('#brand').innerHTML = (S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '') + `<b>${S.settings.logo ? esc(S.settings.schoolName || 'SUMMIT NEXT') : '🏔️ SUMMIT NEXT'}</b><small>School ERP v0.85</small>`;
     const ai = allActions(), cnt = keys => ai.filter(i => keys.includes(i.key)).reduce((a, i) => a + i.n, 0), urgent = keys => ai.some(i => keys.includes(i.key) && i.sev === 3);
     const BADGE = { enroll: ['pending', 'review', 'offerSoon'], attendance: ['attendance'], leads: ['leadsNew', 'trialFollow', 'trialMoved', 'trialToday'], finance: ['overdue', 'refundLeft'], tax: ['txWht', 'txSso', 'txCert', 'txPnd1k', 'txPnd50', 'txPnd51', 'txVat', 'txSetup', 'txClose'], books: ['bkUnpaid', 'bkAccrOld', 'bkReview'] };
     const easy = isEasy(), EASY = ['dashboard', 'attendance', 'students', 'enroll', 'finance', 'shop', 'books', 'cloud'];
